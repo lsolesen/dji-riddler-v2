@@ -4,17 +4,17 @@ export const mission1Data = {
   period: { da: "1943–44 • VORBASSEN / FITTING & KOLDING", en: "1943–44 • FITTING NEAR VORBASSE & KOLDING" },
   title: { da: "Mission 1: Generatorbil, Kogler & Radarpejling", en: "Mission 1: Producer-Gas Truck, Pinecones & Radar Bearing" },
   desc: {
-    da: "På rekognoscering nær Fitting driller både brændslet i generatorbilen og pejlingen mod den tyske radarstation. Løfting og Siegumfeldt må krydse skovkort, patruljemeldinger, radiofrekvens og misvisning for at nå Kolding.",
-    en: "On reconnaissance near Fitting, both producer-gas fuel and bearings toward the German radar station run into trouble. Løfting and Siegumfeldt must cross-reference forest logs, patrol reports, radio frequency and magnetic deviation to reach Kolding."
+    da: "Under rekognosceringen nær Fitting er generatorbilen ved at løbe tør for brænde, mens tyske hundepatruljer spærrer flere af skovvejene. Senere i Kolding skal pejlingerne omsættes på generalstabskortet.",
+    en: "During reconnaissance near Fitting, the producer-gas truck runs low on fuel while German dog patrols block several forest tracks. Later in Kolding, the bearings must be plotted on the staff map."
   },
   hints: {
     da: [
-      "Trin 1: Siegumfeldt fortæller Løfting hvilke to afdelinger der er tørre (19 og 27) og rutens samlede længde (58 + 52 = 110 km). Løfting fortæller Siegumfeldt hvilke to skovspor der er fri for tyske vagthunde (Stenhøj og Gammel Tørvevej).",
-      "Trin 2: Indstil pejlerammen på 42.5 MHz (Støjsender B). Korriger derefter Post A (48° minus +8° = 40°) og Post B (102° minus -12° = 114°), aflæs skæringskvadratet G4, og tast G4 ind på begge telefoner."
+      "Sammenhold skovbundens tilstand med patruljemeldingerne, så både de tørre kogle-afdelinger og den samlede kørelængde ad de frie spor går op.",
+      "Würzburg-radaren sender på 42,5 MHz. Korriger de aflæste vinkler for vognens misvisning (48° minus +8° = 40° og 102° minus -12° = 114°), og aflæs skæringskvadratet G4."
     ],
     en: [
-      "Stage 1: Siegumfeldt tells Løfting which two lots are dry (19 and 27) and the route distance (58 + 52 = 110 km). Løfting tells Siegumfeldt which two forest tracks are clear of German guard dogs (Stenhøj and Old Peat Road).",
-      "Stage 2: Tune the loop antenna to 42.5 MHz (Signal B). Then correct Post A (48° minus +8° = 40°) and Post B (102° minus -12° = 114°), read intersection grid G4, and enter G4 on both phones."
+      "Cross-check forest floor moisture with patrol reports so both the dry cone lots and the combined route length along clear tracks match.",
+      "The Würzburg radar transmits on 42.5 MHz. Correct raw bearings for truck deviation (48° minus +8° = 40° and 102° minus -12° = 114°), reading intersection grid G4."
     ]
   },
   departments: [

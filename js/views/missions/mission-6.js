@@ -28,22 +28,22 @@ export function initMission6(container, char, missionData, onComplete) {
   container.innerHTML = `<div class="asymmetric-playfield">
     <div class="phase-card ${state.myS1Solved ? "phase-solved" : ""}">
       <div class="phase-title-bar">
-        <strong>${lang === "da" ? "TRIN 1 • DOKUMENT-TRIAGE & FLUGTRÆKKEFØLGE FRA SKOVRIDERGAARDEN" : "STAGE 1 • DOCUMENT TRIAGE & ESCAPE SEQUENCE"}</strong>
-        ${state.myS1Solved ? `<span class="badge-ok">${lang === "da" ? "DIN DEL LØST" : "YOUR PART SOLVED"}</span>` : ""}
+        <strong>${lang === "da" ? "TRIN 1 • KONTORETS MAPPER & FLUGTVEJEN MOD ROMS HULE" : "STAGE 1 • OFFICE FOLDERS & ESCAPE TOWARD ROMS HULE"}</strong>
+        ${state.myS1Solved ? `<span class="badge-ok">${lang === "da" ? "KLAR" : "READY"}</span>` : ""}
       </div>
 
       ${!state.myS1Solved ? (isLofting ? `
         <div class="intel-dossier">
-          <span class="intel-dossier-title">${lang === "da" ? "SKOVRIDERGAARDENS SKJULTE STI (LÆS OP FOR SIEGUMFELDT)" : "FORESTER HOUSE ESCAPE ROUTE (READ TO SIEGUMFELDT)"}</span>
+          <span class="intel-dossier-title">${lang === "da" ? "GRUNDPLAN • SKOVRIDERGAARDENS HAVE & SKOVBRYN" : "GROUNDS PLAN • FORESTER'S GARDEN & WOODS"}</span>
           <ul class="intel-list">
-            <li>${lang === "da" ? "Hoveddøren mod Nørremarksvej overvåges allerede. Flugten SKAL gå i denne rækkefølge:" : "Front gate is watched. Escape MUST follow this exact order:"}</li>
-            <li><strong>1.</strong> Ud ad Nordvinduet fra stuen &rarr; <strong>2.</strong> Langs bøgehækken i skyggen &rarr; <strong>3.</strong> Ned i kløften i Roms Hule.</li>
+            <li>${lang === "da" ? "Indkørslen mod Nørremarksvej og gårdspladsen ligger uden dækning." : "Front drive toward Nørremarksvej and courtyard lack cover."}</li>
+            <li>${lang === "da" ? "Dækket linje ud af huset: Fra stuens nordvindue, langs skyggesiden af bøgehækken og ned i kløften i Roms Hule." : "Covered route from the house: Out the living-room north window, along the shaded beech hedge, and down into Roms Hule ravine."}</li>
           </ul>
         </div>
 
         <p class="small-instrux">${lang === "da"
-          ? "Din opgave (Løfting): På mapperne står kun farvekoder. Spørg Siegumfeldt hvilket omslag stadsingeniør Bollerup bad om bud med, hvilket der indeholder sprængskitsen, og hvilket der skal blive liggende som dække!"
-          : "Your task (Løfting): Ask Siegumfeldt which folder Bollerup requested by courier, which holds the blast sketch to burn, and which stays on the desk as cover!"}</p>
+          ? "Ryd kontoret før razziaen: afgør hvilken af de farvekodede mapper der sendes til Bollerup, hvilken der brændes, og hvilken der bliver liggende på skrivebordet."
+          : "Clear the office before the raid: assign each color-coded folder to Bollerup's courier, the stove, or the desk."}</p>
 
         <div class="choice-stack">
           ${missionData.folders.map((f) => {
@@ -51,9 +51,9 @@ export function initMission6(container, char, missionData, onComplete) {
             return `<div class="doc-row-card">
               <strong>${pick(f.name)}</strong>
               <div class="doc-btn-group">
-                <button type="button" class="btn btn-sm ${cur === "BOLLERUP" ? "btn-primary" : "btn-muted"}" data-fld="${f.id}" data-act="BOLLERUP">${lang === "da" ? "Send til Bollerup" : "To Bollerup"}</button>
-                <button type="button" class="btn btn-sm ${cur === "BURN" ? "btn-primary" : "btn-muted"}" data-fld="${f.id}" data-act="BURN">${lang === "da" ? "Brænd i kakkelovn" : "Burn in stove"}</button>
-                <button type="button" class="btn btn-sm ${cur === "DESK" ? "btn-primary" : "btn-muted"}" data-fld="${f.id}" data-act="DESK">${lang === "da" ? "Lad ligge fremme" : "Leave on desk"}</button>
+                <button type="button" class="btn btn-sm ${cur === "BOLLERUP" ? "btn-primary" : "btn-muted"}" data-fld="${f.id}" data-act="BOLLERUP">${lang === "da" ? "Til Bollerup" : "To Bollerup"}</button>
+                <button type="button" class="btn btn-sm ${cur === "BURN" ? "btn-primary" : "btn-muted"}" data-fld="${f.id}" data-act="BURN">${lang === "da" ? "I kakkelovnen" : "Burn in stove"}</button>
+                <button type="button" class="btn btn-sm ${cur === "DESK" ? "btn-primary" : "btn-muted"}" data-fld="${f.id}" data-act="DESK">${lang === "da" ? "På skrivebordet" : "Leave on desk"}</button>
               </div>
             </div>`;
           }).join("")}
@@ -64,17 +64,17 @@ export function initMission6(container, char, missionData, onComplete) {
         </div>
       ` : `
         <div class="intel-dossier field-dossier">
-          <span class="intel-dossier-title">${lang === "da" ? "KURÉR-BESKED FRA BOLLERUP & ARKIVNØGLE (DEL MED LØFTING)" : "COURIER NOTE FROM BOLLERUP (READ TO LØFTING)"}</span>
+          <span class="intel-dossier-title">${lang === "da" ? "ARKIVNØGLE & AFTALE MED STADSINGENIØR BOLLERUP" : "ARCHIVE KEY & AGREEMENT WITH ENGINEER BOLLERUP"}</span>
           <ul class="intel-list">
-            <li><strong>Grønt omslag (Mappe A):</strong> Skovdistriktets regnskaber – sendes straks til stadsingeniør Bollerup!</li>
-            <li><strong>Rødt indlæg (Mappe B):</strong> Munkebjerg-skitsen (500 kg) – brændes i kakkelovnen!</li>
-            <li><strong>Gråt hæfte (Mappe C):</strong> Uskyldigt brændesalg – skal ligge fremme på skrivebordet, så kontoret ser normalt ud.</li>
+            <li><strong>Grønt omslag:</strong> Skovdistriktets regnskaber (bringes i sikkerhed hos stadsingeniør Bollerup).</li>
+            <li><strong>Rødt indlæg:</strong> Sprængningsskitse for Munkebjerg, 500 kg (brændes før evt. husundersøgelse).</li>
+            <li><strong>Gråt hæfte:</strong> Ordinært brændesalg 1943 (efterlades synligt på skrivebordet).</li>
           </ul>
         </div>
 
         <p class="small-instrux">${lang === "da"
-          ? "Din opgave (Siegumfeldt): Mariannes advarsel giver jer kun minutter! Spørg Løfting om den præcise rækkefølge gennem haven mod Roms Hule, og sortér flugttrinnene 1–3."
-          : "Your task (Siegumfeldt): Marianne's warning leaves minutes! Ask Løfting for the exact sequence through the garden toward Roms Hule and sort steps 1–3."}</p>
+          ? "Mariannes varsel ved vinduet efterlader kun få minutter. Læg flugttrinnene ud fra Skovridergården i den rette rækkefølge."
+          : "Marianne's warning at the window leaves mere minutes. Order the escape steps out of the forester's house."}</p>
 
         <div class="sortable-list">
           ${state.escapeOrder.map((eid, idx) => {
@@ -91,11 +91,11 @@ export function initMission6(container, char, missionData, onComplete) {
         </div>
 
         <div style="margin-top:12px;display:flex;justify-content:flex-end;">
-          <button type="button" id="btn-m6-sieg-s1" class="btn btn-primary">${lang === "da" ? "SPRING UD AD VINDUET" : "SLIP OUT WINDOW"}</button>
+          <button type="button" id="btn-m6-sieg-s1" class="btn btn-primary">${lang === "da" ? "FORLAD SKOVRIDERGAARDEN" : "VACATE FORESTER'S HOUSE"}</button>
         </div>
       `) : `<p class="solved-note">${lang === "da"
-        ? "To timer før Gestapo sparker døren op, er regnskaberne hos Bollerup og sporet slettet i Roms Hule! Udveksl feltkode-cifre."
-        : "Two hours before Gestapo arrives, ledgers are safe with Bollerup and you vanish into Roms Hule! Exchange digits."}</p>`}
+        ? "To timer før Gestapo når frem, er regnskaberne hos Bollerup og sporet tabt i Roms Hule."
+        : "Two hours before Gestapo arrives, the ledgers are with Bollerup and the trail vanishes into Roms Hule."}</p>`}
     </div>
 
     ${renderStageLockCard(6, state.myS1Solved, state.stage2Unlocked, s2Code, char.id, lang)}
@@ -108,47 +108,47 @@ export function initMission6(container, char, missionData, onComplete) {
 
       ${!state.myS2Solved ? (isLofting ? `
         <div class="intel-dossier">
-          <span class="intel-dossier-title">${lang === "da" ? "KONTAKTBREV TIL PASTOR SCHOUSBO (DEL MED SIEGUMFELDT)" : "LETTER TO PASTOR SCHOUSBO (SHARE WITH SIEGUMFELDT)"}</span>
+          <span class="intel-dossier-title">${lang === "da" ? "INTRODUKTIONSBREV • PASTOR VAGN SCHOUSBO" : "LETTER OF INTRODUCTION • PASTOR VAGN SCHOUSBO"}</span>
           <ul class="intel-list">
-            <li>${lang === "da" ? "Modtager-kvarter: Ørum Præstegård (bynavn: ØRUM)." : "Safe house: Ørum Parsonage (town: ØRUM)."}</li>
-            <li>${lang === "da" ? "Aftalt dæknavn på legitimationskortet: CHRISTOFFERSEN." : "Agreed alias on ID card: CHRISTOFFERSEN."}</li>
+            <li>${lang === "da" ? "Kvarter under jorden: Ørum Præstegård (by: ØRUM)." : "Underground billet: Ørum Parsonage (town: ØRUM)."}</li>
+            <li>${lang === "da" ? "Aftalt dæknavn i rejsepapirer: CHRISTOFFERSEN." : "Agreed alias in travel papers: CHRISTOFFERSEN."}</li>
           </ul>
         </div>
 
         <p class="small-instrux">${lang === "da"
-          ? "Giv dæknavn og målby til Siegumfeldt, og spørg ham om optikerens forklædning i Horsens samt den stempelkode, trykkeren satte på kortet!"
-          : "Give alias and destination town to Siegumfeldt, and ask him for the Horsens optician disguise and the printer's stamp code!"}</p>
+          ? "Før legitimationskortets stempelkode og valgte signalement ind i sikkerhedsoversigten."
+          : "Record the forged ID card's stamp code and visual disguise in the security log."}</p>
 
         <div class="dispatch-controls">
           <input type="text" id="m6-loft-stamp" class="code-input" value="${state.stampInput}" placeholder="${lang === "da" ? "Stempelkode (f.eks. A-12)" : "Stamp code (e.g. A-12)"}">
           <select id="m6-loft-glass" class="room-select">
             <option value="DARK_SUN" ${state.glassesPick === "DARK_SUN" ? "selected" : ""}>${lang === "da" ? "Mørke solbriller & kasket" : "Dark sunglasses & cap"}</option>
             <option value="PLAIN_HAT" ${state.glassesPick === "PLAIN_HAT" ? "selected" : ""}>${lang === "da" ? "Briller m. vinduesglas & blød hat" : "Window-glass spectacles & soft hat"}</option>
-            <option value="MONOCLE" ${state.glassesPick === "MONOCLE" ? "selected" : ""}>${lang === "da" ? "Stålstel uden hat" : "Steel frames, no hat"}</option>
+            <option value="MONOCLE" ${state.glassesPick === "MONOCLE" ? "selected" : ""}>${lang === "da" ? "Stålstel uden hovedbeklædning" : "Steel frames, bareheaded"}</option>
           </select>
-          <button type="button" id="btn-m6-s2-loft" class="btn btn-primary">${lang === "da" ? "NOTÉR DÆKPROFIL" : "LOG COVER PROFILE"}</button>
+          <button type="button" id="btn-m6-s2-loft" class="btn btn-primary">${lang === "da" ? "REGISTRÉR DÆKPROFIL" : "LOG COVER PROFILE"}</button>
         </div>
       ` : `
         <div class="intel-dossier field-dossier">
-          <span class="intel-dossier-title">${lang === "da" ? "HORSENS OPTIKER & TRYKKER-KVITTERING (DEL MED LØFTING)" : "HORSENS OPTICIAN & PRINTER SLIP (SHARE WITH LØFTING)"}</span>
+          <span class="intel-dossier-title">${lang === "da" ? "UDLEVERING FRA OPTIKER & TRYKKER I HORSENS" : "ISSUED BY OPTICIAN & PRINTER IN HORSENS"}</span>
           <ul class="intel-list">
-            <li>${lang === "da" ? "Forklædning udleveret: 'Sabotørbriller' med almindeligt vinduesglas samt blød hat." : "Disguise issued: 'Saboteur glasses' with plain window glass plus a soft hat."}</li>
-            <li>${lang === "da" ? "Falsk kommune-stempelkode på kortet: H-47." : "Forged municipal stamp code on card: H-47."}</li>
+            <li>${lang === "da" ? "Signalement: 'Sabotørbriller' med almindeligt vinduesglas samt blød hat." : "Disguise: 'Saboteur glasses' with plain window glass plus a soft hat."}</li>
+            <li>${lang === "da" ? "Påtrykt kommune-stempelkode på kortet: H-47." : "Stamped municipal code on card: H-47."}</li>
           </ul>
         </div>
 
         <p class="small-instrux">${lang === "da"
-          ? "Fortæl Løfting om stempelkoden og brillerne, og spørg ham hvilket dæknavn og hvilken præstegårds-by du skal skrive på legitimationskortet!"
-          : "Tell Løfting the stamp code and disguise, and ask him what alias and parsonage town go on your ID card!"}</p>
+          ? "Udfyld dæknavn og bestemmelsesby på det falske legitimationskort inden togafgang."
+          : "Fill in alias and destination town on the forged ID card prior to departure."}</p>
 
         <div class="dispatch-controls">
           <input type="text" id="m6-sieg-alias" class="code-input" value="${state.aliasInput}" placeholder="${lang === "da" ? "Dæknavn..." : "Alias..."}">
-          <input type="text" id="m6-sieg-dest" class="code-input" value="${state.destInput}" placeholder="${lang === "da" ? "Målby..." : "Destination town..."}">
+          <input type="text" id="m6-sieg-dest" class="code-input" value="${state.destInput}" placeholder="${lang === "da" ? "Bestemmelsesby..." : "Destination town..."}">
           <button type="button" id="btn-m6-s2-sieg" class="btn btn-primary">${lang === "da" ? "UNDERSKRIV DÆKKORT" : "SIGN COVER CARD"}</button>
         </div>
       `) : `<p class="solved-note">${lang === "da"
-        ? "Med stempel H-47, vinduesglas-briller og blød hat stiger 'Christoffersen' på toget mod Ørum Præstegård!"
-        : "With stamp H-47, window-glass spectacles and soft hat, 'Christoffersen' boards the train for Ørum Parsonage!"}</p>`}
+        ? "Med stempel H-47, vinduesglas-briller og blød hat rejser 'Christoffersen' videre mod Ørum Præstegård."
+        : "With stamp H-47, window-glass spectacles and soft hat, 'Christoffersen' travels onward to Ørum Parsonage."}</p>`}
     </div>` : ""}
   </div>`;
 
@@ -168,8 +168,8 @@ export function initMission6(container, char, missionData, onComplete) {
         save();
       } else {
         showNotice(lang === "da"
-          ? "Forkert fordeling af mapperne – spørg Siegumfeldt hvad farvekoderne dækker over!"
-          : "Wrong folder triage — ask Siegumfeldt what the color covers mean!");
+          ? "Mappefordelingen efterlader følsomt materiale eller vækker mistanke på bordet."
+          : "Folder assignment leaves sensitive papers exposed or raises suspicion.");
       }
     });
   }
@@ -199,8 +199,8 @@ export function initMission6(container, char, missionData, onComplete) {
         save();
       } else {
         showNotice(lang === "da"
-          ? "Forkert flugtrækkefølge ud af Skovridergården – spørg Løfting!"
-          : "Wrong escape sequence from the forester's house — ask Løfting!");
+          ? "Flugtrækkefølgen fører ud i åbent skudfelt ved gårdspladsen."
+          : "Escape sequence leads into exposed ground.");
       }
     });
   }
@@ -209,7 +209,7 @@ export function initMission6(container, char, missionData, onComplete) {
     state.stage2Unlocked = true;
     save();
   }, () => {
-    showNotice(lang === "da" ? "Forkert 4-cifret feltkode." : "Wrong 4-digit field code.");
+    showNotice(lang === "da" ? "Feltkoden er ufuldstændig eller ukorrekt." : "Field code incomplete or invalid.");
   });
 
   const loftS2 = container.querySelector("#btn-m6-s2-loft");
@@ -224,8 +224,8 @@ export function initMission6(container, char, missionData, onComplete) {
         save();
       } else {
         showNotice(lang === "da"
-          ? "Tjek stempelkode og brille-type hos Siegumfeldt!"
-          : "Verify stamp code and spectacles type with Siegumfeldt!");
+          ? "Stempelkode eller signalement afviger fra de udleverede papirer i Horsens."
+          : "Stamp code or disguise differs from the Horsens papers.");
       }
     });
   }
@@ -245,8 +245,8 @@ export function initMission6(container, char, missionData, onComplete) {
         save();
       } else {
         showNotice(lang === "da"
-          ? "Forkert dæknavn eller målby – få oplysningerne fra Løftings kontaktbrev!"
-          : "Wrong alias or destination — get them from Løfting's contact letter!");
+          ? "Dæknavn eller bestemmelsessted svarer ikke til aftalen med præstegården."
+          : "Alias or destination does not match the parsonage arrangement.");
       }
     });
   }

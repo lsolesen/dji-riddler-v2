@@ -1,5 +1,5 @@
 import { showNotice } from "../../app.js";
-import { getLang, pick, matchesCode } from "../../i18n.js";
+import { getLang, matchesCode } from "../../i18n.js";
 import { deriveStageCode, renderStageLockCard, bindStageLockCard } from "../../stage-gate.js";
 
 export function initMission7(container, char, missionData, onComplete) {
@@ -26,47 +26,47 @@ export function initMission7(container, char, missionData, onComplete) {
   container.innerHTML = `<div class="asymmetric-playfield">
     <div class="phase-card ${state.myS1Solved ? "phase-solved" : ""}">
       <div class="phase-title-bar">
-        <strong>${lang === "da" ? "TRIN 1 • BBC-BØLGELÆNGDE & OPSTILLING VED HOVEDBYGNINGEN" : "STAGE 1 • BBC WAVELENGTH & MAIN BUILDING LINEUP"}</strong>
-        ${state.myS1Solved ? `<span class="badge-ok">${lang === "da" ? "DIN DEL LØST" : "YOUR PART SOLVED"}</span>` : ""}
+        <strong>${lang === "da" ? "TRIN 1 • LONDON-BØLGELÆNGDEN & OPSTILLINGEN VED HOVEDBYGNINGEN" : "STAGE 1 • LONDON WAVELENGTH & MAIN BUILDING LINEUP"}</strong>
+        ${state.myS1Solved ? `<span class="badge-ok">${lang === "da" ? "KLAR" : "READY"}</span>` : ""}
       </div>
 
       ${!state.myS1Solved ? (isLofting ? `
         <div class="intel-dossier">
-          <span class="intel-dossier-title">${lang === "da" ? "FOTOGRAFI VED FLAGSTANGEN FRA VENSTRE MOD HØJRE (LÆS OP FOR SIEGUMFELDT)" : "FLAGPOLE PHOTOGRAPH LEFT-TO-RIGHT (READ TO SIEGUMFELDT)"}</span>
+          <span class="intel-dossier-title">${lang === "da" ? "FOTOGRAFI FORAN HOVEDBYGNINGEN (VENSTRE MOD HØJRE)" : "MAIN BUILDING PHOTOGRAPH (LEFT TO RIGHT)"}</span>
           <ul class="intel-list">
-            <li><strong>Plads 1 (yderst tv.):</strong> Forstander Svend Aage Thomsen</li>
-            <li><strong>Plads 2:</strong> Ingrid Thomsen</li>
-            <li><strong>Plads 3:</strong> Konstruktør &amp; sabotør Willy Steffensen</li>
-            <li><strong>Plads 4 (yderst th.):</strong> Overbetjent Willy Eisfeldt i politiuniform og politihat</li>
+            <li><strong>1. plads (yderst tv.):</strong> Forstander Svend Aage Thomsen</li>
+            <li><strong>2. plads:</strong> Ingrid Thomsen</li>
+            <li><strong>3. plads:</strong> Konstruktør &amp; sabotør Willy Steffensen</li>
+            <li><strong>4. plads (yderst th.):</strong> Overbetjent Willy Eisfeldt i politiuniform og politihat</li>
           </ul>
         </div>
 
         <p class="small-instrux">${lang === "da"
-          ? "Din opgave (Løfting): Fortæl Siegumfeldt rækkefølgen fra venstre mod højre foran hovedbygningen, og spørg ham hvilket kortbølge-meterbånd (m) den danske BBC-særmelding kom ind på!"
-          : "Your task (Løfting): Tell Siegumfeldt the left-to-right lineup before the main building, and ask him what shortwave meter band (m) carried the Danish BBC liberation broadcast!"}</p>
+          ? "Stil kortbølgemodtageren ind på det meterbånd, hvor frihedsbudskabet fra London går klart igennem uden støjsender."
+          : "Tune the shortwave dial to the meter band where the London liberation broadcast comes through clear of jamming."}</p>
 
         <div class="freq-tuner-box">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span>${lang === "da" ? "KORTBØLGE-SKALA (LONDON):" : "SHORTWAVE DIAL (LONDON):"}</span>
+            <span>${lang === "da" ? "KORTBØLGESKALA (BBC LONDON):" : "SHORTWAVE DIAL (BBC LONDON):"}</span>
             <span class="freq-readout">${Number(state.bbcBand).toFixed(1)} m</span>
           </div>
           <input type="range" id="m7-bbc-sl" min="25.0" max="41.0" step="0.5" value="${state.bbcBand}" style="width:100%;margin-top:8px;">
         </div>
 
         <div style="margin-top:12px;display:flex;justify-content:flex-end;">
-          <button type="button" id="btn-m7-loft-s1" class="btn btn-primary">${lang === "da" ? "STIL IND PÅ FRIHEDSBUDSKABET" : "LOCK LIBERATION BROADCAST"}</button>
+          <button type="button" id="btn-m7-loft-s1" class="btn btn-primary">${lang === "da" ? "LÅS KORTBØLGEBÅND" : "LOCK SHORTWAVE BAND"}</button>
         </div>
       ` : `
         <div class="intel-dossier field-dossier">
-          <span class="intel-dossier-title">${lang === "da" ? "RADIOMODTAGER PÅ IDRÆTSSKOLEN (LÆS OP FOR LØFTING)" : "IDRÆTSSKOLEN RECEIVER NOTE (READ TO LØFTING)"}</span>
+          <span class="intel-dossier-title">${lang === "da" ? "MODTAGERNOTAT • DEN JYSKE IDRÆTSSKOLE" : "RECEIVER LOG • DEN JYSKE IDRÆTSSKOLE"}</span>
           <ul class="intel-list">
-            <li>${lang === "da" ? "Johannes G. Sørensens budskab fra London gik klart igennem uden tysk støjsender på præcis 31,5 meterbåndet!" : "The London liberation broadcast came through clear of jamming on the exact 31.5 meter band!"}</li>
+            <li>${lang === "da" ? "Særmeldingen fra London går krystalklart igennem uden tysk støjsender på 31,5 meterbåndet." : "The special broadcast from London comes through crystal clear on the 31.5 meter band."}</li>
           </ul>
         </div>
 
         <p class="small-instrux">${lang === "da"
-          ? "Din opgave (Siegumfeldt): Giv BBC-meterbåndet til Løfting, og spørg ham hvordan de fire kammerater står placeret fra venstre (1) mod højre (4) ved flagstangen foran hovedbygningen!"
-          : "Your task (Siegumfeldt): Give the BBC meter band to Løfting, and ask him how the four comrades stand from left (1) to right (4) by the flagpole!"}</p>
+          ? "Opstil de fire kammerater fra venstre (1) mod højre (4) ved flagstangen foran hovedbygningen."
+          : "Arrange the four comrades from left (1) to right (4) by the flagpole before the main building."}</p>
 
         <div class="sortable-list">
           ${state.lineupOrder.map((pid, idx) => {
@@ -86,29 +86,29 @@ export function initMission7(container, char, missionData, onComplete) {
           <button type="button" id="btn-m7-sieg-s1" class="btn btn-primary">${lang === "da" ? "SAML KAMMERATERNE VED FLAGET" : "GATHER COMRADES AT FLAGPOLE"}</button>
         </div>
       `) : `<p class="solved-note">${lang === "da"
-        ? "Frihedsbudskabet lyder, og kammeraterne står side om side foran hovedbygningen! Udveksl de sidste feltkode-cifre."
-        : "The liberation broadcast rings out and the comrades stand side by side! Exchange the final digits."}</p>`}
+        ? "Frihedsbudskabet har lydt, og kammeraterne står samlet foran hovedbygningen i maj-solen."
+        : "The liberation broadcast has sounded and the comrades stand gathered before the main building in the May sun."}</p>`}
     </div>
 
     ${renderStageLockCard(7, state.myS1Solved, state.stage2Unlocked, s2Code, char.id, lang)}
 
     ${state.myS1Solved && state.stage2Unlocked ? `<div class="phase-card fade-in ${state.myS2Solved ? "phase-solved" : ""}" style="margin-top:14px;">
       <div class="phase-title-bar">
-        <strong>${lang === "da" ? "TRIN 2 • SYNKRONISERET FLAGHEJSNING I MAJ-SOLEN" : "STAGE 2 • SYNCHRONIZED FLAG HOIST IN THE MAY SUN"}</strong>
+        <strong>${lang === "da" ? "TRIN 2 • FLAGHEJSNINGEN I MAJ-SOLEN" : "STAGE 2 • RAISING THE FLAG IN THE MAY SUN"}</strong>
         ${state.myS2Solved ? `<span class="badge-ok">${lang === "da" ? "LØST" : "SOLVED"}</span>` : ""}
       </div>
 
       ${!state.myS2Solved ? `
         <div class="intel-dossier ${isLofting ? "" : "field-dossier"}">
-          <span class="intel-dossier-title">${lang === "da" ? "DELT FRIHEDSSEGL (SAMMENSTIL MED MAKKEREN)" : "SHARED LIBERATION SEAL (COMBINE WITH PARTNER)"}</span>
+          <span class="intel-dossier-title">${lang === "da" ? "INSKRIPTION • BEFRIELSENS SEGL" : "INSCRIPTION • SEAL OF LIBERATION"}</span>
           <p style="margin:0;">${isLofting
-            ? (lang === "da" ? "Første halvdel af løftet på din skærm: <strong>KRONBORG-</strong> (spørg Siegumfeldt om anden halvdel!)" : "First half of the seal on your screen: <strong>KRONBORG-</strong> (ask Siegumfeldt for the second half!)")
-            : (lang === "da" ? "Anden halvdel af løftet på din skærm: <strong>-MAJ</strong> (spørg Løfting om første halvdel!)" : "Second half of the seal on your screen: <strong>-MAJ</strong> (ask Løfting for the first half!)")}</p>
+            ? (lang === "da" ? "Første led: <strong>KRONBORG-</strong>" : "First part: <strong>KRONBORG-</strong>")
+            : (lang === "da" ? "Andet led: <strong>-MAJ</strong>" : "Second part: <strong>-MAJ</strong>")}</p>
         </div>
 
         <p class="small-instrux">${lang === "da"
-          ? "Træk Dannebrog helt til tops (100 %) på begge telefoner og indtast det samlede frihedssegl (med bindestreg) for at fuldføre befrielsen!"
-          : "Hoist the Danish flag all the way to the top (100%) on both phones and enter the combined liberation seal (with hyphen)!"}</p>
+          ? "Hejs Dannebrog helt til tops på flagstangen, og indskriv hele befrielsens segl."
+          : "Hoist the Danish flag all the way to the top of the flagpole and enter the full seal of liberation."}</p>
 
         <div class="slider-pair">
           <label>${lang === "da" ? "Dannebrogs højde på flagstangen:" : "Flag height on flagpole:"} <strong>${state.flagHeight} %</strong>
@@ -117,7 +117,7 @@ export function initMission7(container, char, missionData, onComplete) {
         </div>
 
         <div class="dispatch-controls" style="margin-top:12px;">
-          <input type="text" id="m7-seal-inp" class="code-input" value="${state.sealInput}" placeholder="${lang === "da" ? "Fælles segl..." : "Combined seal..."}">
+          <input type="text" id="m7-seal-inp" class="code-input" value="${state.sealInput}" placeholder="${lang === "da" ? "Fuldt segl..." : "Complete seal..."}">
           <button type="button" id="btn-m7-s2" class="btn btn-primary">${lang === "da" ? "HEJS DANNEBROG TIL TOPS" : "HOIST FLAG TO THE TOP"}</button>
         </div>
       ` : `<div class="epilogue-theatre-card fade-in">
@@ -143,8 +143,8 @@ export function initMission7(container, char, missionData, onComplete) {
         save();
       } else {
         showNotice(lang === "da"
-          ? "Forkert meterbånd – spørg Siegumfeldt hvad modtageren på Idrætsskolen viser!"
-          : "Wrong meter band — ask Siegumfeldt what the Idrætsskolen receiver shows!");
+          ? "Kun støjsendere på dette meterbånd."
+          : "Only jamming static on this meter band.");
       }
     });
   }
@@ -174,8 +174,8 @@ export function initMission7(container, char, missionData, onComplete) {
         save();
       } else {
         showNotice(lang === "da"
-          ? "Rækkefølgen ved flagstangen stemmer ikke – spørg Løfting hvordan de fire står fra venstre mod højre!"
-          : "Lineup order does not match — ask Løfting for left-to-right positions!");
+          ? "Opstillingen ved flagstangen svarer ikke til fotografiet foran hovedbygningen."
+          : "Lineup order does not match the photograph before the main building.");
       }
     });
   }
@@ -184,7 +184,7 @@ export function initMission7(container, char, missionData, onComplete) {
     state.stage2Unlocked = true;
     save();
   }, () => {
-    showNotice(lang === "da" ? "Forkert 4-cifret feltkode." : "Wrong 4-digit field code.");
+    showNotice(lang === "da" ? "Feltkoden er ufuldstændig eller ukorrekt." : "Field code incomplete or invalid.");
   });
 
   const flSl = container.querySelector("#m7-flag");
@@ -200,8 +200,8 @@ export function initMission7(container, char, missionData, onComplete) {
         save();
       } else {
         showNotice(lang === "da"
-          ? "Hejs flaget helt op på 100 % og sammensæt begge halvdele af frihedsløftet med makkeren!"
-          : "Hoist the flag to 100% and combine both halves of the liberation seal with your partner!");
+          ? "Flaget er ikke hejst helt i top, eller befrielsens segl er ufuldstændigt."
+          : "Flag is not hoisted all the way up or the seal of liberation is incomplete.");
       }
     });
   }

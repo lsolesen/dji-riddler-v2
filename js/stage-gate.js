@@ -16,23 +16,22 @@ export function splitStageCode(fullCode, roleId) {
   return `--${s.slice(2, 4)}`;
 }
 
-// Trin 2 er 100% skjult i DOM'en, indtil spillerens egen Trin 1-del er løst OG hele den 4-cifrede feltkode (2 cifre fra Løfting + 2 cifre fra Siegumfeldt) er tastet ind.
 export function renderStageLockCard(missionNum, myStage1Solved, stage2Unlocked, fullCode, roleId, lang) {
   if (!myStage1Solved || stage2Unlocked) return "";
   const partial = splitStageCode(fullCode, roleId);
   const isLofting = roleId === "lofting";
 
   return `<div class="stage-seal-box ready-for-code">
-    <div class="seal-header"><span class="seal-tag">${lang === "da" ? "TRIN 2 • SAMLET 4-CIFRET FELTKODE" : "STAGE 2 • COMBINED 4-DIGIT FIELD CODE"}</span></div>
+    <div class="seal-header"><span class="seal-tag">${lang === "da" ? "TRIN 2 • FORSEGLET FELTKODE" : "STAGE 2 • SEALED FIELD CODE"}</span></div>
     <div class="half-code-banner">
       <span>${lang === "da"
-        ? (isLofting ? "Dine første 2 cifre (sig dem til Siegumfeldt):" : "Dine sidste 2 cifre (sig dem til Løfting):")
-        : (isLofting ? "Your first 2 digits (tell Siegumfeldt):" : "Your last 2 digits (tell Løfting):")}</span>
+        ? (isLofting ? "Kodefragment I:" : "Kodefragment II:")
+        : (isLofting ? "Code Fragment I:" : "Code Fragment II:")}</span>
       <span class="half-code-pill">${partial}</span>
     </div>
     <p class="seal-copy">${lang === "da"
-      ? "Saml dine 2 cifre med makkerens 2 cifre, og tast alle 4 cifre herunder for at åbne Trin 2 på din telefon."
-      : "Combine your 2 digits with your partner's 2 digits, and enter all 4 digits below to unlock Stage 2 on your phone."}</p>
+      ? "Indtast hele den 4-cifrede feltkode for at bryde seglet til Trin 2."
+      : "Enter the complete 4-digit field code to break the seal for Stage 2."}</p>
     <div class="seal-input-row">
       <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" class="seal-code-input" id="stage2-code-input-${missionNum}" placeholder="0000" autocomplete="off">
       <button type="button" class="btn btn-primary btn-sm" id="btn-unlock-stage2-${missionNum}">${lang === "da" ? "ÅBN TRIN 2" : "OPEN STAGE 2"}</button>

@@ -9,12 +9,12 @@ export const mission3Data = {
   },
   hints: {
     da: [
-      "Trin 1: Siegumfeldt styrer rebet gennem røret og må stoppe ved 12 m (tysk skridtpatrulje på broen!) og derefter trække til præcis 20 m (hovedsporet). Samtidig sorterer Løfting Steffensens 4 ladningskasser fra bund til top: 1. Svær bundramme, 2. Hovedsække (200 kg), 3. Tværsække (150 kg), 4. Slagkapsel-kile.",
-      "Trin 2: Løfting har brændetabellen (Rulle B brænder 1,5 sek/cm -> 60 cm giver 90 sek). Siegumfeldt skærer lunten på midten, indstiller 60 cm og vælger Nordmundingen, hvor skovløber-lågen står ulåst."
+      "Afstem Steffensens opbygning af slæden fra bund til top, og tjek dæmningens længdesnit for både brovagtens lyttepunkt og hovedsporets placering.",
+      "Slædelag: Bundramme -> Hovedsække (200 kg) -> Tværsække (150 kg) -> Slagkapsel-kile. Stands ved 12 m og kil fast ved 20 m. Lunte: Rulle B (1,5 s/cm) i 60 cm længde (= 90 sek.) ved Nordmundingen."
     ],
     en: [
-      "Stage 1: Siegumfeldt hauls the rope, pausing at 12 m (German bridge patrol!) and stopping at 20 m (main track). Meanwhile Løfting sorts Steffensen's 4 charge layers bottom-to-top: 1. Base frame, 2. Main sacks (200 kg), 3. Cross sacks (150 kg), 4. Detonator wedge.",
-      "Stage 2: Løfting holds the burn table (Spool B burns 1.5 sec/cm -> 60 cm gives 90 sec). Siegumfeldt slits the fuse at midpoint, sets 60 cm and picks the North Mouth where the forester gate is unlocked."
+      "Match Steffensen's sled layers bottom-to-top, and check the embankment profile for both the sentry listening post and the main track.",
+      "Layers: Base frame -> Main sacks (200 kg) -> Cross sacks (150 kg) -> Detonator wedge. Pause at 12 m, wedge at 20 m. Fuse: Spool B (1.5 s/cm) cut to 60 cm (= 90 sec) at North Mouth."
     ]
   },
   stackItems: [

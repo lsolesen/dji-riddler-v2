@@ -4,17 +4,17 @@ export const mission5Data = {
   period: { da: "SLUTNINGEN AF AUGUST 1944 • SKINNELÆG VED TIRSBAEK", en: "LATE AUGUST 1944 • RAIL LINE NEAR TIRSBAEK" },
   title: { da: "Mission 5: Posttoget i Mørket & Trykladningen", en: "Mission 5: The Mail Train in the Dark & Pressure Charge" },
   desc: {
-    da: "Ved skinnerne venter holdet i nattens mørke med en trykladning. Tre tog meldes på linjen – kun ved at koble skiftelister, aksel-frekvens fra skinnerne og tændkassens modstand rammer I den tunge militærtransport og skåner posttoget.",
-    en: "Beside the rails in the dark, the team waits with a pressure charge. Three trains move along the line — only by combining yard notes, rail axle frequency and firing-box resistance will you hit the troop transport and spare the mail train."
+    da: "Ved skinnerne venter holdet i nattens mørke med en trykladning. Tre tog meldes på linjen – kun ved at koble skiftelister, aksel-frekvens fra skinnerne og tændkassens modstand rammes militærtransporten, mens nat-posttoget går fri.",
+    en: "Beside the rails in the dark, the team waits with a pressure charge. Three trains move along the line — only by combining yard notes, rail axle frequency and firing-box resistance is the troop transport hit while the night mail train passes safely."
   },
   hints: {
     da: [
-      "Trin 1: Siegumfeldt afspiller de 3 unavngivne togspor (Spor X er hurtig/lys let post, Spor Y er ranger-lokomotiv, Spor Z er dyb langsom rytme med ~130 slag/min og tung rumlen). Løfting kobler skiftelisten og udpeger Spor Z som militærtransporten og Spor X som posttoget.",
-      "Trin 2: For at posttoget ikke udløser trykladningen, skal fjedertrykket sættes over posttogets akseltryk (14 ton) men under militærtogets (22 ton) -> vælg 18 ton og Ohm-trin 3 på tændkassen."
+      "Sammenhold klangen og hastigheden på de tre lydspor med banegårdens skifteliste, og afpas derefter trykkontakten mellem de to togs akseltryk.",
+      "Trin 1: Posttog = Lydspor X (afsikres), Militærtog = Lydspor Z. Trin 2: Fjedertærskel 18 ton (midt mellem 14 t og 22 t) samt Ohm-trin 3 (45 m fugtig nat-tråd)."
     ],
     en: [
-      "Stage 1: Siegumfeldt plays the 3 unnamed audio tracks (Track X is fast light mail, Track Y is shunter engine, Track Z is deep slow cadence with heavy rumble). Løfting matches yard logs, marking Track Z as troop train and Track X as mail train.",
-      "Stage 2: Set pressure threshold above mail train axle load (14 t) and below troop locomotive (22 t) -> 18 tons and Ohm step 3."
+      "Compare pitch and cadence across the three audio tracks against the yard log, then set the pressure switch between the two trains' axle loads.",
+      "Stage 1: Mail train = Track X (disarm), Troop train = Track Z. Stage 2: Spring threshold 18 tons (between 14 t and 22 t) and Ohm step 3 (45 m damp wire)."
     ]
   },
   audioTracks: [

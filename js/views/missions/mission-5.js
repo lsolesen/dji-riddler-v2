@@ -70,27 +70,27 @@ export function initMission5(container, char, missionData, onComplete) {
   container.innerHTML = `<div class="asymmetric-playfield">
     <div class="phase-card ${state.myS1Solved ? "phase-solved" : ""}">
       <div class="phase-title-bar">
-        <strong>${lang === "da" ? "TRIN 1 • AKSEL-FREKVENS I NATTEN & BANENS SKIFTELISTE" : "STAGE 1 • NIGHT AXLE FREQUENCY & RAIL YARD LOG"}</strong>
-        ${state.myS1Solved ? `<span class="badge-ok">${lang === "da" ? "DIN DEL LØST" : "YOUR PART SOLVED"}</span>` : ""}
+        <strong>${lang === "da" ? "TRIN 1 • SKINNEKLANG I MØRKET & BANENS SKIFTELISTE" : "STAGE 1 • RAIL CADENCE IN THE DARK & YARD LOG"}</strong>
+        ${state.myS1Solved ? `<span class="badge-ok">${lang === "da" ? "KLAR" : "READY"}</span>` : ""}
       </div>
 
       ${!state.myS1Solved ? (isLofting ? `
         <div class="intel-dossier">
-          <span class="intel-dossier-title">${lang === "da" ? "HEMMELIG SKIFTELISTE FRA BANEGÅRDEN (DEL MED SIEGUMFELDT)" : "COVERT YARD LOG (SHARE WITH SIEGUMFELDT)"}</span>
+          <span class="intel-dossier-title">${lang === "da" ? "BANE-NOTAT FRA UNDERORDNET PERSONALE • VEJLE" : "JUNIOR RAIL STAFF NOTE • VEJLE"}</span>
           <ul class="intel-list">
-            <li><strong>Civilt Nat-posttog (SKAL SKÅNES!):</strong> Høj skinne-tone (~210 Hz), hurtige lette akselslag (ca. 5 slag/sek.). Akseltryk: <strong>14 ton</strong>.</li>
-            <li><strong>Ranger-lokomotiv (tomt):</strong> Mellemtone (~135 Hz), ca. 3 slag/sek.</li>
-            <li><strong>Tysk Militærtransport (MÅLET!):</strong> Dyb rumlen (~72 Hz), tung langsom rytme (ca. 2 slag/sek.). Akseltryk: <strong>22 ton</strong>.</li>
+            <li><strong>Civilt nat-posttog:</strong> Lys skinneklang (~210 Hz), hurtige og lette akselslag (ca. 5 slag/sek.). Akseltryk: <strong>14 ton</strong>.</li>
+            <li><strong>Tomt ranger-lokomotiv:</strong> Mellemtone (~135 Hz), jævn rytme (ca. 3 slag/sek.).</li>
+            <li><strong>Tysk militærtransport:</strong> Dyb rumlen (~72 Hz), tung og langsom akselrytme (ca. 2 slag/sek.). Akseltryk: <strong>22 ton</strong>.</li>
           </ul>
         </div>
 
         <p class="small-instrux">${lang === "da"
-          ? "Din opgave (Løfting): Du har ingen lyd på kontoret! Bed Siegumfeldt afspille Lydspor X, Y og Z ved skinnerne og beskrive tempo og tonehøjde, så du kan udpege både posttoget og militærtransporten."
-          : "Your task (Løfting): You have no audio at the office! Ask Siegumfeldt to play Audio Tracks X, Y and Z by the rails and describe tempo and pitch so you can classify both the mail train and troop transport."}</p>
+          ? "Fastlæg ud fra nattens skinnelyde, hvilket tog på linjen der er det civile nat-posttog, og hvilket der er den tyske militærtransport."
+          : "Identify from the night rail sounds which approaching train is the civilian mail train and which is the German troop transport."}</p>
 
         <div class="dial-grid">
           <div class="dial-card">
-            <label>${lang === "da" ? "Hvilket spor er Nat-posttoget?" : "Which track is the Mail Train?"}</label>
+            <label>${lang === "da" ? "Civilt nat-posttog:" : "Civilian Mail Train:"}</label>
             <select id="m5-mail-sel" class="room-select" style="width:100%;">
               <option value="X" ${state.mailPick === "X" ? "selected" : ""}>Lydspor X</option>
               <option value="Y" ${state.mailPick === "Y" ? "selected" : ""}>Lydspor Y</option>
@@ -98,7 +98,7 @@ export function initMission5(container, char, missionData, onComplete) {
             </select>
           </div>
           <div class="dial-card">
-            <label>${lang === "da" ? "Hvilket spor er Militærtoget?" : "Which track is the Troop Train?"}</label>
+            <label>${lang === "da" ? "Tysk militærtransport:" : "German Troop Train:"}</label>
             <select id="m5-troop-sel" class="room-select" style="width:100%;">
               <option value="X" ${state.troopPick === "X" ? "selected" : ""}>Lydspor X</option>
               <option value="Y" ${state.troopPick === "Y" ? "selected" : ""}>Lydspor Y</option>
@@ -108,28 +108,28 @@ export function initMission5(container, char, missionData, onComplete) {
         </div>
 
         <div style="margin-top:12px;display:flex;justify-content:flex-end;">
-          <button type="button" id="btn-m5-loft-s1" class="btn btn-primary">${lang === "da" ? "LÅS TOG-IDENTIFIKATION" : "LOCK TRAIN ID"}</button>
+          <button type="button" id="btn-m5-loft-s1" class="btn btn-primary">${lang === "da" ? "FASTLÆG TOGPROFILER" : "LOCK TRAIN PROFILES"}</button>
         </div>
       ` : `
         <p class="small-instrux">${lang === "da"
-          ? "Din opgave (Siegumfeldt): Tryk på de tre lydspor fra skinnerne herunder og beskriv rytme og tonehøjde for Løfting. Spørg ham hvilket spor der er det civile nat-posttog, og slå afsikringen til på netop dét spor!"
-          : "Your task (Siegumfeldt): Play the three rail audio tracks below and describe cadence and pitch to Løfting. Ask him which track is the civilian mail train, and engage safety-disarm on that exact track!"}</p>
+          ? "Lyt til vibrationerne i skinnerne fra de tre tog i mørket, og slå sikringspalens spærring til for det civile nat-posttog."
+          : "Listen to the rail vibrations from the three approaching trains in the dark and engage safety-disarm for the civilian mail train."}</p>
 
         <div class="choice-stack">
           ${missionData.audioTracks.map((tr) => `<div class="audio-train-row">
             <button type="button" class="btn btn-sm btn-muted" data-play-tr="${tr.id}">🔊 ${pick(tr.label)}</button>
             <button type="button" class="btn btn-sm ${state.disarmedTrack === tr.id ? "btn-primary" : "btn-muted"}" data-safe-tr="${tr.id}">
-              ${lang === "da" ? `Afsikr posttog (${tr.id})` : `Safety-disarm (${tr.id})`}
+              ${lang === "da" ? `Spær tænding på ${tr.id}` : `Engage safety on ${tr.id}`}
             </button>
           </div>`).join("")}
         </div>
 
         <div style="margin-top:12px;display:flex;justify-content:flex-end;">
-          <button type="button" id="btn-m5-sieg-s1" class="btn btn-primary">${lang === "da" ? "BEKRÆFT POSTTOGS-SIKRING" : "CONFIRM MAIL TRAIN SAFETY"}</button>
+          <button type="button" id="btn-m5-sieg-s1" class="btn btn-primary">${lang === "da" ? "LÅS SIKRINGSPAL" : "LOCK SAFETY LATCH"}</button>
         </div>
       `) : `<p class="solved-note">${lang === "da"
-        ? "Posttoget (Spor X) passerede uskadt gennem mørket! Udveksl feltkode-cifre for at kalibrere trykladningen til Spor Z."
-        : "The mail train (Track X) passed safely in the dark! Exchange field-code digits to calibrate the pressure charge."}</p>`}
+        ? "Sikringspalen holdt, og det lette nat-posttog rullede uskadt forbi skovbrynet."
+        : "The safety latch held and the light night mail train rolled safely past the woods."}</p>`}
     </div>
 
     ${renderStageLockCard(5, state.myS1Solved, state.stage2Unlocked, s2Code, char.id, lang)}
@@ -142,37 +142,38 @@ export function initMission5(container, char, missionData, onComplete) {
 
       ${!state.myS2Solved ? (isLofting ? `
         <div class="intel-dossier">
-          <span class="intel-dossier-title">${lang === "da" ? "AKSELTRYK-KRAV (DEL MED SIEGUMFELDT)" : "AXLE LOAD SPECS (SHARE WITH SIEGUMFELDT)"}</span>
+          <span class="intel-dossier-title">${lang === "da" ? "TEKNISK FORSKRIFT • TRYKKONTAKT & TÆNDKREDSLØB" : "TECHNICAL SPEC • PRESSURE SWITCH & FIRING CIRCUIT"}</span>
           <ul class="intel-list">
-            <li>${lang === "da" ? "Posttogets akseltryk er 14 ton – tærsklen SKAL ligge mindst 3 ton over posttoget!" : "Mail train axle load is 14 tons — threshold MUST be at least 3 tons higher!"}</li>
-            <li>${lang === "da" ? "Militærtransportens lokomotiv trykker med 22 ton – tærsklen SKAL ligge mindst 3 ton under 22 ton for sikker udløsning!" : "Troop locomotive presses at 22 tons — threshold MUST sit at least 3 tons below 22 tons!"}</li>
+            <li>${lang === "da" ? "Trykkontaktens udløsertærskel skal ligge mindst 3 ton over posttogets akseltryk (14 ton) og mindst 3 ton under militærlokomotivets akseltryk (22 ton)." : "Switch threshold must sit at least 3 tons above mail train axle load (14 t) and at least 3 tons below troop locomotive axle load (22 t)."}</li>
+            <li><strong>Ohm-trin 1:</strong> 15 m tør kobbertråd • <strong>Ohm-trin 2:</strong> 30 m tør kobbertråd</li>
+            <li><strong>Ohm-trin 3:</strong> 45 m fugtig nat-tråd • <strong>Ohm-trin 4:</strong> 90 m svær dobbeltledning</li>
           </ul>
         </div>
 
         <p class="small-instrux">${lang === "da"
-          ? "Spørg Siegumfeldt om kabellængden og kulde-modstanden ude ved skinnen, og indstil det rigtige Ohm-trin på kontrolskemaet, mens han sætter fjedertrykket."
-          : "Ask Siegumfeldt for the wire length and frost resistance out by the rail, and select the matching Ohm step."}</p>
+          ? "Indstil det tilsvarende Ohm-trin i kontrolskemaet efter kabelføringen ved skinnerne."
+          : "Set the matching Ohm step on the control log based on the cable run by the rails."}</p>
 
         <div class="dispatch-controls">
           <select id="m5-loft-ohm" class="room-select">
-            <option value="1" ${state.ohmStep === "1" ? "selected" : ""}>Ohm-trin 1 (15 m tør tråd)</option>
-            <option value="2" ${state.ohmStep === "2" ? "selected" : ""}>Ohm-trin 2 (30 m tør tråd)</option>
-            <option value="3" ${state.ohmStep === "3" ? "selected" : ""}>Ohm-trin 3 (45 m fugtig nat-tråd)</option>
-            <option value="4" ${state.ohmStep === "4" ? "selected" : ""}>Ohm-trin 4 (90 m dobbeltkabel)</option>
+            <option value="1" ${state.ohmStep === "1" ? "selected" : ""}>Ohm-trin 1</option>
+            <option value="2" ${state.ohmStep === "2" ? "selected" : ""}>Ohm-trin 2</option>
+            <option value="3" ${state.ohmStep === "3" ? "selected" : ""}>Ohm-trin 3</option>
+            <option value="4" ${state.ohmStep === "4" ? "selected" : ""}>Ohm-trin 4</option>
           </select>
           <button type="button" id="btn-m5-s2-loft" class="btn btn-primary">${lang === "da" ? "GODKEND KREDSLØB" : "APPROVE CIRCUIT"}</button>
         </div>
       ` : `
         <div class="intel-dossier field-dossier">
-          <span class="intel-dossier-title">${lang === "da" ? "KABELMÅLING VED SKINNEN (LÆS OP FOR LØFTING)" : "RAIL WIRE MEASUREMENT (READ TO LØFTING)"}</span>
+          <span class="intel-dossier-title">${lang === "da" ? "FELTMÅLING VED SKINNEFODEN" : "FIELD MEASUREMENT AT RAIL FOOT"}</span>
           <ul class="intel-list">
-            <li>${lang === "da" ? "Tændkablet ind i skovbrynet er rullet ud i 45 meters længde gennem dugvådt græs (fugtig nat-tråd)." : "Firing cable into the woods is unrolled to 45 meters through wet grass (damp night wire)."}</li>
+            <li>${lang === "da" ? "Tændtråden fra skinnekontakten ind til dækningen i skovbrynet måler 45 meter gennem dugvådt græs." : "Firing wire from the rail switch into woodland cover measures 45 meters through dew-soaked grass."}</li>
           </ul>
         </div>
 
         <p class="small-instrux">${lang === "da"
-          ? "Spørg Løfting om akseltrykket på både posttog og militærtog, så du kan indstille fjedertrykket (ton) præcis midt i sikkerhedsvinduet – og få Ohm-trinnet fra ham!"
-          : "Ask Løfting for the axle loads of both trains to set the spring pressure (tons) right inside the safety window — and get the Ohm step from him!"}</p>
+          ? "Indstil trykkontaktens fjedertærskel og tændkassens modstandstrin, før militærtransporten når frem."
+          : "Calibrate the pressure switch threshold and firing-box Ohm step before the troop transport arrives."}</p>
 
         <div class="slider-pair">
           <label>${lang === "da" ? "Trykkontaktens udløsertærskel:" : "Pressure switch threshold:"} <strong>${state.springTons} ton</strong>
@@ -190,12 +191,11 @@ export function initMission5(container, char, missionData, onComplete) {
           <button type="button" id="btn-m5-s2-sieg" class="btn btn-primary">${lang === "da" ? "ARMÉR TRYKLADNINGEN" : "ARM PRESSURE CHARGE"}</button>
         </div>
       `) : `<p class="solved-note">${lang === "da"
-        ? "Trykladningen udløses præcis ved 18 ton på Ohm-trin 3, da det tunge tyske militærtog rammer skinnen!"
-        : "The pressure charge fires cleanly at 18 tons on Ohm step 3 as the heavy German troop train hits the rail!"}</p>`}
+        ? "Trykladningen slutter kredsløbet ved 18 ton på Ohm-trin 3, netop som det tunge militærlokomotiv trykker skinnen ned."
+        : "The pressure charge closes the circuit at 18 tons on Ohm step 3 just as the heavy troop locomotive depresses the rail."}</p>`}
     </div>` : ""}
   </div>`;
 
-  // Audio buttons
   container.querySelectorAll("[data-play-tr]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const id = btn.getAttribute("data-play-tr");
@@ -222,8 +222,8 @@ export function initMission5(container, char, missionData, onComplete) {
         save();
       } else {
         showNotice(lang === "da"
-          ? "Forkert lydspor-kobling – bed Siegumfeldt afspille X, Y og Z igen og sammenlign rytmen!"
-          : "Wrong audio track match — ask Siegumfeldt to replay X, Y and Z!");
+          ? "Togidentifikationen stemmer ikke med akselrytme og klang."
+          : "Train identification does not match axle cadence and pitch.");
       }
     });
   }
@@ -237,8 +237,8 @@ export function initMission5(container, char, missionData, onComplete) {
         save();
       } else {
         showNotice(lang === "da"
-          ? "Du skal afsikre netop dét spor, Løfting identificerer som det civile nat-posttog!"
-          : "You must safety-disarm the exact track Løfting identifies as the mail train!");
+          ? "Sikringspalen er sat på det forkerte togspor."
+          : "Safety latch is set on the wrong train track.");
       }
     });
   }
@@ -247,7 +247,7 @@ export function initMission5(container, char, missionData, onComplete) {
     state.stage2Unlocked = true;
     save();
   }, () => {
-    showNotice(lang === "da" ? "Forkert 4-cifret feltkode." : "Wrong 4-digit field code.");
+    showNotice(lang === "da" ? "Feltkoden er ufuldstændig eller ukorrekt." : "Field code incomplete or invalid.");
   });
 
   const loftS2 = container.querySelector("#btn-m5-s2-loft");
@@ -258,7 +258,7 @@ export function initMission5(container, char, missionData, onComplete) {
         state.myS2Solved = true;
         save();
       } else {
-        showNotice(lang === "da" ? "Spørg Siegumfeldt hvor langt og fugtigt tændkablet ved skinnen er!" : "Ask Siegumfeldt for the rail cable length and dampness!");
+        showNotice(lang === "da" ? "Modstandstrinnet svarer ikke til tændtråden ude ved sporet." : "Resistance step does not match the firing wire at the track.");
       }
     });
   }
@@ -276,8 +276,8 @@ export function initMission5(container, char, missionData, onComplete) {
         save();
       } else {
         showNotice(lang === "da"
-          ? "Forkert fjedertryk (ton) eller Ohm-trin – afstem begge værdier med Løfting!"
-          : "Wrong spring load (tons) or Ohm step — check both values with Løfting!");
+          ? "Fjedertærskel eller modstandstrin ligger uden for sikkerhedsforskriften."
+          : "Spring threshold or Ohm step falls outside safety specifications.");
       }
     });
   }

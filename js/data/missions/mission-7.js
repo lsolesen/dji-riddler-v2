@@ -9,12 +9,12 @@ export const mission7Data = {
   },
   hints: {
     da: [
-      "Trin 1: Løfting ser fotografi-opstillingen fra venstre mod højre og guider Siegumfeldt til at sortere: 1. Svend Aage Thomsen, 2. Ingrid Thomsen, 3. Willy Steffensen, 4. Willy Eisfeldt. Siegumfeldt ser BBC-bølgelængden (31.5 m) på modtageren og giver den til Løfting.",
-      "Trin 2: Indstil både Løftings og Siegumfeldts flagline-træk på præcis 100 % og vælg frihedsløftet KRONBORG-MAJ for at hejse Dannebrog helt til tops."
+      "Afstem kortbølgemodtagerens meterbånd og rækkefølgen ved flagstangen foran hovedbygningen, og saml til sidst begge led af frihedens segl.",
+      "Trin 1: Kortbølge 31,5 m; opstilling fra venstre: 1. Svend Aage Thomsen, 2. Ingrid Thomsen, 3. Willy Steffensen, 4. Willy Eisfeldt. Trin 2: Flaget på 100 % og segl KRONBORG-MAJ."
     ],
     en: [
-      "Stage 1: Løfting sees the photo lineup from left to right and guides Siegumfeldt to sort: 1. Svend Aage Thomsen, 2. Ingrid Thomsen, 3. Willy Steffensen, 4. Willy Eisfeldt. Siegumfeldt reads the BBC wavelength (31.5 m) on the receiver for Løfting.",
-      "Stage 2: Set flag hoist to 100% and select the shared liberation seal KRONBORG-MAJ on both phones."
+      "Match the shortwave meter band and the lineup before the main building, then join both halves of the liberation seal.",
+      "Stage 1: Shortwave 31.5 m; lineup left-to-right: 1. Svend Aage Thomsen, 2. Ingrid Thomsen, 3. Willy Steffensen, 4. Willy Eisfeldt. Stage 2: Flag at 100% and seal KRONBORG-MAJ."
     ]
   },
   lineup: [

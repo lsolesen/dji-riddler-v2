@@ -4,17 +4,17 @@ export const mission4Data = {
   period: { da: "AUGUST 1944 • HATTING, KORNING KIRKEGÅRD & TIRSBAEK SKOV", en: "AUGUST 1944 • HATTING, KORNING CHURCHYARD & TIRSBAEK WOODS" },
   title: { da: `Mission 4: "Pølsepind", Kirkegården & Flugten i Mørket`, en: `Mission 4: "Pølsepind", The Churchyard & Escape in the Dark` },
   desc: {
-    da: `Ved Hatting blinkes lyssignalet for stikordet "pølsepind", men tyske øvelser tvinger holdet mod Korning Kirkegård. Efter tændingen ved Tirsbæk må Siegumfeldt og unge Otto finde op ad skrænten i bælgmørke uden lommelygte.`,
-    en: `At Hatting, a light signal flashes the password, but German exercises force the team toward Korning Churchyard. After lighting the fuse at Tirsbæk, Siegumfeldt and young Otto must climb the slope in pitch darkness without a flashlight.`
+    da: `Ved Hatting blinkes lyssignalet fra vejkanten, men tyske øvelser tvinger holdet mod Korning Kirkegård. Efter tændingen ved Tirsbæk må Siegumfeldt og unge Otto finde op ad skrænten i bælgmørke.`,
+    en: `At Hatting, a light signal flashes from the roadside, but German exercises force the team toward Korning Churchyard. After lighting the fuse at Tirsbæk, Siegumfeldt and young Otto must climb the slope in pitch darkness.`
   },
   hints: {
     da: [
-      "Trin 1: Siegumfeldt ser blink-rytmen Kort-Lang-Lang-Kort (= P i morse, kodeord PØLSEPIND) og gemmestedet ved Korning. Løfting slår rytmen op, indtaster PØLSEPIND og vælger gravstenen ved Nordmuren. Siegumfeldt sorterer cykelruten: Hatting -> Korning Kirkegård -> Bredal Landevej.",
-      "Trin 2: I bælgmørket bruger Siegumfeldt kompas-knapperne uden at se kortet. Løfting guider ham uden om lavningen med den osende lunte: NORD -> ØST -> NORD -> NORDØST."
+      "Aflæs blink-rytmen mod stikordsbogen samt lysforholdene ved kirkegården, og følg derefter skræntkortets kompasstræk op gennem mørket uden brug af lys.",
+      "Trin 1: PØLSEPIND (.--.) og Nordmuren; cykelrute: Hatting -> Korning -> Bredal. Trin 2: Kompasstræk N -> E -> N -> NE fører op til ASSENDRUPVEJEN."
     ],
     en: [
-      "Stage 1: Siegumfeldt sees flash rhythm Short-Long-Long-Short (= P in Morse, keyword PØLSEPIND) and the Korning cache. Løfting decodes the flash, enters PØLSEPIND and selects the North Wall gravestone. Siegumfeldt sorts the bike route: Hatting -> Korning Churchyard -> Bredal Road.",
-      "Stage 2: In pitch darkness Siegumfeldt taps compass steps blind. Løfting guides him clear of the smoking-fuse hollow: N -> E -> N -> NE."
+      "Match the flash rhythm to the codebook and check lighting at the churchyard, then follow the slope map's compass legs in the dark without using a lamp.",
+      "Stage 1: PØLSEPIND (.--.) and North Wall; bike route: Hatting -> Korning -> Bredal. Stage 2: Compass legs N -> E -> N -> NE lead up to ASSENDRUPVEJ."
     ]
   },
   morsePattern: [".", "-", "-", "."],

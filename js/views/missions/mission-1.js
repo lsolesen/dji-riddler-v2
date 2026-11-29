@@ -26,7 +26,6 @@ export function initMission1(container, char, missionData, onComplete) {
     initMission1(container, char, missionData, onComplete);
   };
 
-  // Grid labels A..I (x) and 1..6 (y) on 600x360 map; target (40°, 114°) intersects near x=395, y=215 -> G4
   const cols = ["A", "B", "C", "D", "E", "F", "G", "H", "I"];
   const rows = ["1", "2", "3", "4", "5", "6"];
 
@@ -34,45 +33,45 @@ export function initMission1(container, char, missionData, onComplete) {
     <div class="phase-card ${state.myS1Solved ? "phase-solved" : ""}">
       <div class="phase-title-bar">
         <strong>${lang === "da" ? "TRIN 1 • KOGLER, PATRULJER & KØRELÆNGDE" : "STAGE 1 • PINECONES, PATROLS & ROUTE DISTANCE"}</strong>
-        ${state.myS1Solved ? `<span class="badge-ok">${lang === "da" ? "DIN DEL LØST" : "YOUR PART SOLVED"}</span>` : ""}
+        ${state.myS1Solved ? `<span class="badge-ok">${lang === "da" ? "KLAR" : "READY"}</span>` : ""}
       </div>
 
       ${!state.myS1Solved ? (isLofting ? `
         <div class="intel-dossier">
-          <span class="intel-dossier-title">${lang === "da" ? "SKOVFOGEDENS TELEFONMELDING (LÆS OP FOR SIEGUMFELDT)" : "FORESTER PATROL REPORT (READ TO SIEGUMFELDT)"}</span>
+          <span class="intel-dossier-title">${lang === "da" ? "TELEFONNOTAT FRA SKOVFOGEDEN VED FITTING" : "TELEPHONE NOTE FROM THE FORESTER AT FITTING"}</span>
           <ul class="intel-list">
-            <li>${lang === "da" ? "Tyske hundepatruljer spærrer i dag Brandlinje Vest, Spor Nord om Mosen og Korsvejen ved Bækken." : "German dog patrols block West Firebreak, North Bog Track and Creek Crossroads today."}</li>
-            <li>${lang === "da" ? "Kun Hjulsporet ved Stenhøj og Gammel Tørvevej er meldt frie." : "Only Stenhøj Wheel Track and Old Peat Road are reported clear."}</li>
+            <li>${lang === "da" ? "Tyske hundepatruljer afspærrer i eftermiddag Brandlinje Vest, Spor Nord om Mosen og Korsvejen ved Bækken." : "German dog patrols block West Firebreak, North Bog Track and Creek Crossroads this afternoon."}</li>
+            <li>${lang === "da" ? "Hjulsporet ved Stenhøj og Gammel Tørvevej mod Kolding ligger fortsat uden vagtposter." : "Stenhøj Wheel Track and Old Peat Road toward Kolding remain clear of sentries."}</li>
           </ul>
         </div>
 
         <p class="small-instrux">${lang === "da"
-          ? "Din opgave (Løfting): Spørg Siegumfeldt hvilke 2 skov-afdelinger der ligger tørre i terrænet i dag, og spørg ham om den samlede kørelængde (km) ad de to frie spor, så brændslet rækker."
-          : "Your task (Løfting): Ask Siegumfeldt which 2 forest lots are dry today, and ask him for the combined route distance (km) along the two clear tracks."}</p>
+          ? "Generatorbilen soder til i tjære, hvis koglerne er våde. Udpeg to tørre skovafdelinger til optankning, og anfør rutens samlede kørelængde i brændselsregnskabet."
+          : "The gasifier tars up if the cones are damp. Select two dry forest lots for refueling and enter the total route distance in the fuel ledger."}</p>
 
         <div class="choice-stack">
           ${missionData.departments.map((d) => `<button type="button" class="toggle-option-btn ${state.pickedDepts.includes(d.id) ? "active" : ""}" data-dept-id="${d.id}">
             <strong>${pick(d.name)}</strong>
-            <small>${lang === "da" ? `Brændværdi i tør tilstand: ${d.dryKmPerSack} km pr. sæk (fugt ukendt på kontoret)` : `Dry yield: ${d.dryKmPerSack} km per sack (today's moisture unknown at office)`}</small>
+            <small>${lang === "da" ? `Tør brændværdi: ${d.dryKmPerSack} km pr. sæk` : `Dry yield: ${d.dryKmPerSack} km per sack`}</small>
           </button>`).join("")}
         </div>
 
         <div class="dispatch-controls" style="margin-top:12px;">
-          <input type="number" id="m1-km-inp" class="code-input" value="${state.routeKmInput}" placeholder="${lang === "da" ? "Samlet rutelængde i km..." : "Total route km..."}">
-          <button type="button" id="btn-m1-loft-s1" class="btn btn-primary">${lang === "da" ? "GODKEND BRÆNDSELSPLAN" : "CONFIRM FUEL PLAN"}</button>
+          <input type="number" id="m1-km-inp" class="code-input" value="${state.routeKmInput}" placeholder="${lang === "da" ? "Samlet kørelængde (km)" : "Total route distance (km)"}">
+          <button type="button" id="btn-m1-loft-s1" class="btn btn-primary">${lang === "da" ? "GODKEND BRÆNDSELSREGNSKAB" : "APPROVE FUEL LEDGER"}</button>
         </div>
       ` : `
         <div class="intel-dossier field-dossier">
-          <span class="intel-dossier-title">${lang === "da" ? "OBSERVATION I SKOVBUNDEN (LÆS OP FOR LØFTING)" : "FOREST FLOOR OBSERVATION (READ TO LØFTING)"}</span>
+          <span class="intel-dossier-title">${lang === "da" ? "TERRÆNNOTAT • SKOVBUNDEN VED FITTING" : "FIELD NOTE • FOREST FLOOR AT FITTING"}</span>
           <ul class="intel-list">
-            <li>${lang === "da" ? "Afdeling 14 og Afdeling 22 står under regnvand (over 40 % fugt – kvæler generatoren i tjære)." : "Lot 14 and Lot 22 are waterlogged (>40% moisture — tars up the gasifier)."}</li>
-            <li>${lang === "da" ? "Afdeling 19 (sandbakke) og Afdeling 27 (solåben kant) har knastørre kogler." : "Lot 19 (sand ridge) and Lot 27 (sunny edge) have bone-dry cones."}</li>
+            <li>${lang === "da" ? "Lavningerne i Afdeling 14 og Afdeling 22 sejler i regnvand (over 40 % fugt i koglerne)." : "Hollows in Lot 14 and Lot 22 are waterlogged (over 40% cone moisture)."}</li>
+            <li>${lang === "da" ? "På sandbakken i Afdeling 19 og langs skovkanten i Afdeling 27 ligger koglerne knastørre." : "On the sand ridge in Lot 19 and along the edge in Lot 27 the cones lie bone-dry."}</li>
           </ul>
         </div>
 
         <p class="small-instrux">${lang === "da"
-          ? "Din opgave (Siegumfeldt): Spørg Løfting hvilke 2 skovspor der er fri for tyske hundepatruljer, vælg dem herunder, og læg deres kilometer sammen til Løfting!"
-          : "Your task (Siegumfeldt): Ask Løfting which 2 forest tracks are clear of German patrols, select them below, and sum their km for Løfting!"}</p>
+          ? "Fastlæg de to farbare skovspor gennem distriktet mod Kolding uden om tyskernes patruljer."
+          : "Select the two clear forest tracks through the district toward Kolding, avoiding German patrols."}</p>
 
         <div class="choice-stack">
           ${missionData.tracks.map((tr) => `<button type="button" class="toggle-option-btn ${state.pickedTracks.includes(tr.id) ? "active" : ""}" data-track-id="${tr.id}">
@@ -85,36 +84,37 @@ export function initMission1(container, char, missionData, onComplete) {
           <button type="button" id="btn-m1-sieg-s1" class="btn btn-primary">${lang === "da" ? "LÅS SKOVRUTE" : "LOCK FOREST ROUTE"}</button>
         </div>
       `) : `<p class="solved-note">${lang === "da"
-        ? "Din del af Trin 1 er løst! Udveksl nu dine 2 feltkode-cifre med makkeren herunder."
-        : "Your Stage 1 part is solved! Exchange your 2 field-code digits with your partner below."}</p>`}
+        ? "Sækkene med tørre kogler er læsset, og vognen ruller ad skovsporene mod Kolding."
+        : "Sacks of dry cones are loaded and the truck rolls along the forest tracks toward Kolding."}</p>`}
     </div>
 
     ${renderStageLockCard(1, state.myS1Solved, state.stage2Unlocked, s2Code, char.id, lang)}
 
     ${state.myS1Solved && state.stage2Unlocked ? `<div class="phase-card fade-in ${state.myS2Solved ? "phase-solved" : ""}" style="margin-top:14px;">
       <div class="phase-title-bar">
-        <strong>${lang === "da" ? "TRIN 2 • FREKVENS-TUNER & KRYDSPEJLING I KOLDING" : "STAGE 2 • FREQUENCY TUNER & CROSS-BEARING IN KOLDING"}</strong>
+        <strong>${lang === "da" ? "TRIN 2 • PEJLERAMME & KRYDSPEJLING I KOLDING" : "STAGE 2 • LOOP ANTENNA & CROSS-BEARING IN KOLDING"}</strong>
         ${state.myS2Solved ? `<span class="badge-ok">${lang === "da" ? "LØST" : "SOLVED"}</span>` : ""}
       </div>
 
       ${!state.myS2Solved ? (isLofting ? `
         <div class="intel-dossier">
-          <span class="intel-dossier-title">${lang === "da" ? "LONDON-FREKVENS & MISVISNINGSTABEL (TIL SAMSPIL)" : "LONDON FREQUENCY & DEVIATION TABLE"}</span>
+          <span class="intel-dossier-title">${lang === "da" ? "EFTERRETNINGSARK • FREKVENSER & VOGNMISVISNING" : "INTELLIGENCE SHEET • FREQUENCIES & TRUCK DEVIATION"}</span>
           <ul class="intel-list">
-            <li>${lang === "da" ? "39,5 MHz = Kystradio (falsk ekko) • 42,5 MHz = Tysk Würzburg-radar ved Fitting • 45,0 MHz = Flyveplads-fyrtårn." : "39.5 MHz = Coastal radio • 42.5 MHz = German Würzburg radar near Fitting • 45.0 MHz = Airfield beacon."}</li>
-            ${missionData.deviationTable.map((r) => `<li>${pick(r.heading)}: <strong>${r.dev}</strong> (${lang === "da" ? "træk fra rå vinkel" : "subtract from raw bearing"})</li>`).join("")}
+            <li>${lang === "da" ? "39,5 MHz: Esbjerg Kystradio • 42,5 MHz: Würzburg-radar (Fitting) • 45,0 MHz: Flyvepladsens ledefyr." : "39.5 MHz: Esbjerg Coastal Radio • 42.5 MHz: Würzburg Radar (Fitting) • 45.0 MHz: Airfield Beacon."}</li>
+            <li>${lang === "da" ? "Generatorbilens magnetiske misvisning (fratrækkes aflæst kompasvinkel):" : "Producer-gas truck magnetic deviation (subtract from raw compass angle):"}</li>
+            ${missionData.deviationTable.map((r) => `<li>${pick(r.heading)}: <strong>${r.dev}</strong></li>`).join("")}
           </ul>
         </div>
 
         <p class="small-instrux">${lang === "da"
-          ? "1) Sig frekvensen 42,5 MHz til Siegumfeldt, så han kan aflæse de rå vinkler og bilens retning ved Post A og Post B. 2) Træk misvisningen fra, drej begge pejlestråler på kortet, aflæs kvadratet (A1–I6) i krydset, og fortæl det også til Siegumfeldt!"
-          : "1) Tell Siegumfeldt to tune 42.5 MHz so he can read raw angles and truck heading at Post A and Post B. 2) Subtract deviation, set both bearings on the map, read the grid square (A1–I6) at the intersection, and share it with Siegumfeldt!"}</p>
+          ? "Indstil de korrigerede pejlevinkler fra Post A og Post B på generalstabskortet, og anfør kortkvadratet, hvor pejlestrålerne skærer hinanden."
+          : "Set the corrected bearings from Post A and Post B on the staff map and enter the grid square where the lines intersect."}</p>
 
         <div class="slider-pair">
-          <label>Post A (${lang === "da" ? "korrigeret" : "corrected"}): <strong>${state.bearingA}°</strong>
+          <label>Post A: <strong>${state.bearingA}°</strong>
             <input type="range" id="m1-ba" min="15" max="155" value="${state.bearingA}">
           </label>
-          <label>Post B (${lang === "da" ? "korrigeret" : "corrected"}): <strong>${state.bearingB}°</strong>
+          <label>Post B: <strong>${state.bearingB}°</strong>
             <input type="range" id="m1-bb" min="15" max="155" value="${state.bearingB}">
           </label>
         </div>
@@ -141,12 +141,12 @@ export function initMission1(container, char, missionData, onComplete) {
 
         <div class="dispatch-controls" style="margin-top:12px;">
           <input type="text" id="m1-grid-loft" maxlength="3" class="code-input" value="${state.gridInput}" placeholder="${lang === "da" ? "Kortkvadrat (f.eks. C2)" : "Grid square (e.g. C2)"}">
-          <button type="button" id="btn-m1-s2-loft" class="btn btn-primary">${lang === "da" ? "INDSEND RADAR-KVADRAT" : "SUBMIT RADAR GRID"}</button>
+          <button type="button" id="btn-m1-s2-loft" class="btn btn-primary">${lang === "da" ? "INDSEND RADARKVADRAT" : "SUBMIT RADAR GRID"}</button>
         </div>
       ` : `
         <p class="small-instrux">${lang === "da"
-          ? "1) Spørg Løfting hvilken frekvens (MHz) Würzburg-radaren ved Fitting sender på, og drej pejlerammen derhen. 2) Læs de rå pejlinger og bilens vogn-retning op for Løfting, og få skæringskvadratet tilbage fra hans generalstabskort!"
-          : "1) Ask Løfting which frequency (MHz) the Würzburg radar uses and tune the loop receiver. 2) Read the raw bearings and truck heading to Løfting, then get the intersection grid square back from his staff map!"}</p>
+          ? "Stil pejlerammens modtager ind på radarstationens sendefrekvens, og bekræft målets kortkvadrat til London-rapporten."
+          : "Tune the loop receiver to the radar station's transmission frequency and confirm the target grid square for the London report."}</p>
 
         <div class="freq-tuner-box">
           <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -157,27 +157,26 @@ export function initMission1(container, char, missionData, onComplete) {
           <div style="margin-top:10px;font-size:0.88rem;color:#e0d9c8;">
             ${Math.abs(state.freqMhz - 42.5) < 0.05
               ? (lang === "da"
-                ? `<strong>SIGNAL FUNDET (42,5 MHz):</strong><br>• Post A: Rå pejling <strong>48°</strong> (Vogn-næse mod <strong>VEST</strong>)<br>• Post B: Rå pejling <strong>102°</strong> (Vogn-næse mod <strong>SYDØST</strong>)`
-                : `<strong>SIGNAL LOCKED (42.5 MHz):</strong><br>• Post A: Raw bearing <strong>48°</strong> (Truck nose <strong>WEST</strong>)<br>• Post B: Raw bearing <strong>102°</strong> (Truck nose <strong>SOUTHEAST</strong>)`)
+                ? `<strong>IMPULSSIGNAL OPFANGET (42,5 MHz):</strong><br>• Post A: Aflæst kompas <strong>48°</strong> (Vogn-næse mod <strong>VEST</strong>)<br>• Post B: Aflæst kompas <strong>102°</strong> (Vogn-næse mod <strong>SYDØST</strong>)`
+                : `<strong>PULSE SIGNAL CAPTURED (42.5 MHz):</strong><br>• Post A: Raw compass <strong>48°</strong> (Truck nose <strong>WEST</strong>)<br>• Post B: Raw compass <strong>102°</strong> (Truck nose <strong>SOUTHEAST</strong>)`)
               : (Math.abs(state.freqMhz - 39.5) < 0.05
-                ? (lang === "da" ? "39,5 MHz: Morse-kysttrafik fra Esbjerg (forkert sender)." : "39.5 MHz: Esbjerg coastal Morse traffic (wrong signal).")
+                ? (lang === "da" ? "39,5 MHz: Langsom morse-trafik over Vesterhavet." : "39.5 MHz: Slow coastal Morse traffic over the North Sea.")
                 : (Math.abs(state.freqMhz - 45.0) < 0.05
-                  ? (lang === "da" ? "45,0 MHz: Fast indflyvningsfyr mod syd (forkert sender)." : "45.0 MHz: Fixed approach beacon (wrong signal).")
-                  : (lang === "da" ? "Kun hvid støj i hovedtelefonerne... drej til den rigtige MHz." : "Static hiss in headphones... tune to the target MHz.")))}
+                  ? (lang === "da" ? "45,0 MHz: Ensartet ledetone mod sydlig flyveplads." : "45.0 MHz: Continuous approach tone toward southern airfield.")
+                  : (lang === "da" ? "Kun atmosfærisk støj i hovedtelefonerne." : "Only atmospheric static in the headphones.")))}
           </div>
         </div>
 
         <div class="dispatch-controls" style="margin-top:12px;">
-          <input type="text" id="m1-grid-sieg" maxlength="3" class="code-input" value="${state.gridInput}" placeholder="${lang === "da" ? "Kortkvadrat fra Løfting..." : "Grid square from Løfting..."}">
+          <input type="text" id="m1-grid-sieg" maxlength="3" class="code-input" value="${state.gridInput}" placeholder="${lang === "da" ? "Kortkvadrat (f.eks. C2)" : "Grid square (e.g. C2)"}">
           <button type="button" id="btn-m1-s2-sieg" class="btn btn-primary">${lang === "da" ? "BEKRÆFT MÅLKVADRAT" : "CONFIRM TARGET GRID"}</button>
         </div>
       `) : `<p class="solved-note">${lang === "da"
-        ? "Würzburg-radaren ved Fitting er krydspejlet i kvadrat G4 og videresendt til London!"
-        : "The Würzburg radar near Fitting is triangulated in grid G4 and dispatched to London!"}</p>`}
+        ? "Würzburg-radaren ved Fitting er krydspejlet i kvadrat G4 og meldt videre til London."
+        : "The Würzburg radar near Fitting is triangulated in grid G4 and reported to London."}</p>`}
     </div>` : ""}
   </div>`;
 
-  // Bind Stage 1 Lofting
   container.querySelectorAll("[data-dept-id]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const id = btn.getAttribute("data-dept-id");
@@ -200,13 +199,12 @@ export function initMission1(container, char, missionData, onComplete) {
         save();
       } else {
         showNotice(lang === "da"
-          ? "Tjek med Siegumfeldt: Kun de 2 tørre kogle-afdelinger duer, og rutens præcise km-tal skal stemme!"
-          : "Check with Siegumfeldt: Pick only the 2 dry cone lots and enter the exact combined route km!");
+          ? "Brændselsregnskabet går ikke op – enten er afdelingerne våde, eller kilometertallet afviger fra ruten."
+          : "Fuel ledger mismatch — either selected lots are damp or the distance does not match the route.");
       }
     });
   }
 
-  // Bind Stage 1 Siegumfeldt
   container.querySelectorAll("[data-track-id]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const id = btn.getAttribute("data-track-id");
@@ -227,21 +225,19 @@ export function initMission1(container, char, missionData, onComplete) {
         save();
       } else {
         showNotice(lang === "da"
-          ? "Spørg Løfting hvilke skovspor der er fri for tyske hundepatruljer!"
-          : "Ask Løfting which forest tracks are clear of German dog patrols!");
+          ? "Den valgte rute krydser tyske patruljespor eller mangler en strækning."
+          : "Selected route crosses German patrols or misses a leg.");
       }
     });
   }
 
-  // Bind Stage 2 Gate
   bindStageLockCard(container, 1, state.myS1Solved, state.stage2Unlocked, s2Code, () => {
     state.stage2Unlocked = true;
     save();
   }, () => {
-    showNotice(lang === "da" ? "Forkert 4-cifret feltkode – saml Løftings 2 cifre og Siegumfeldts 2 cifre." : "Wrong 4-digit code — combine Løfting's 2 digits and Siegumfeldt's 2 digits.");
+    showNotice(lang === "da" ? "Feltkoden er ufuldstændig eller ukorrekt." : "Field code incomplete or invalid.");
   });
 
-  // Bind Stage 2 Lofting
   const ba = container.querySelector("#m1-ba");
   const bb = container.querySelector("#m1-bb");
   if (ba) ba.addEventListener("input", () => { state.bearingA = Number(ba.value); save(); });
@@ -259,13 +255,12 @@ export function initMission1(container, char, missionData, onComplete) {
         save();
       } else {
         showNotice(lang === "da"
-          ? "Indstil begge korrigerede vinkler præcist og aflæs kvadratet i skæringspunktet."
-          : "Set both corrected bearings accurately and enter the intersection grid square.");
+          ? "Pejlestrålerne eller kortkvadratet rammer ved siden af målet."
+          : "Bearings or grid square miss the target installation.");
       }
     });
   }
 
-  // Bind Stage 2 Siegumfeldt
   const fSlider = container.querySelector("#m1-freq-slider");
   if (fSlider) {
     fSlider.addEventListener("input", () => {
@@ -284,8 +279,8 @@ export function initMission1(container, char, missionData, onComplete) {
         save();
       } else {
         showNotice(lang === "da"
-          ? "Hold pejlerammen på radar-frekvensen og indtast skæringskvadratet fra Løftings kort."
-          : "Keep the loop tuned to the radar frequency and enter the grid square from Løfting's map.");
+          ? "Modtagerfrekvensen eller det indtastede kortkvadrat stemmer ikke."
+          : "Receiver frequency or entered grid square is incorrect.");
       }
     });
   }
