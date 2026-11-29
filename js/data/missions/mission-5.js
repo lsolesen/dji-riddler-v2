@@ -4,17 +4,17 @@ export const mission5Data = {
   period: { da: "SLUTNINGEN AF AUGUST 1944 • SKINNELÆG VED TIRSBAEK", en: "LATE AUGUST 1944 • RAIL LINE NEAR TIRSBAEK" },
   title: { da: "Mission 5: Posttoget i Mørket & Trykladningen", en: "Mission 5: The Mail Train in the Dark & Pressure Charge" },
   desc: {
-    da: "Løfting, Siegumfeldt og Willy Steffensen venter ved skinnerne med en trykladning. Et tog nærmer sig i mørket – er det militærtoget eller kun et lettere posttog?",
-    en: "Løfting, Siegumfeldt and Willy Steffensen wait by the rails with a pressure charge. A train approaches in the dark — is it a troop transport or a lighter mail train?"
+    da: "I nattens mørke ved skinnerne venter holdet med en trykladning. Et tog nærmer sig – lyden afslører, om det er et lettere posttog, der skal passere uskadt, eller et tungt militærtog.",
+    en: "In the dark beside the rails, the team waits with a pressure charge. A train approaches — the sound reveals whether it is a lighter mail train that must pass unharmed or a heavy troop transport."
   },
   hints: {
     da: [
       "Natposttoget er let og kort, mens det tunge tyske tog har langsommere akselrytme og dybere rumlen.",
-      "Slå fra på posttoget, og armér først når det tunge militærtog nærmer sig."
+      "Slå fra på det lette posttog, og armér først når det tunge militærtog nærmer sig."
     ],
     en: [
-      "The mail train is light and short, while the heavy German train has a slower axle cadence and deeper rumble.",
-      "Disarm for the mail train, and arm only when the heavy troop train approaches."
+      "The night mail train is light and short, while the heavy German train has a slower axle cadence and deeper rumble.",
+      "Disarm for the light mail train, and arm only when the heavy troop train approaches."
     ]
   },
   railLogClues: [

@@ -1,14 +1,14 @@
 export const mission0 = {
   title: {
-    da: "Byledelsen, Idrætsskolen & Tirsbæk",
-    en: "City Leadership, Sports School & Tirsbæk"
+    da: "Mørket over Vejle og Tirsbæk",
+    en: "Shadows Over Vejle and Tirsbæk"
   },
   desc: {
-    da: "Fra efterretningerne ved Fitting til det 40 meter lange gennemløb under Tirsbækdæmningen, sprængstoffet i sandfilteret ved Den Jyske Idrætsskole og befrielsens morgengry.",
-    en: "From intelligence gathering near Fitting to the 40-meter culvert beneath the Tirsbæk embankment, the explosives in the sand filter at Den Jyske Idrætsskole, and the dawn of liberation."
+    da: "Under besættelsen omkring Vejle Fjord vokser et tæt modstandsarbejde frem. Med afsæt i Erik Hoff Siegumfeldt og Ebbe Løftings beretninger følger vi pejlingerne ved Fitting, arbejdet omkring Den Jyske Idrætsskole, sprængningen i stenkisten under Tirsbækdæmningen – sammen med bl.a. konstruktøren Willy Steffensen – og til sidst befrielsens morgen i maj 1945.",
+    en: "During the occupation around Vejle Fjord, a tight-knit resistance effort takes shape. Drawing on Erik Hoff Siegumfeldt and Ebbe Løfting's accounts, we follow bearings near Fitting, work around Den Jyske Idrætsskole, the sabotage in the Tirsbæk culvert — alongside constructor Willy Steffensen and comrades — and the morning of liberation in May 1945."
   },
   subdesc: {
-    da: "Bygger på beretninger fra skovrider og byleder Ebbe Løfting, forstkandidat Erik Hoff Siegumfeldt, konstruktør Willy Steffensen og materialet fra Den Jyske Idrætsskole.",
-    en: "Based on accounts by forester and city leader Ebbe Løfting, forestry candidate Erik Hoff Siegumfeldt, constructor Willy Steffensen, and archives from Den Jyske Idrætsskole."
+    da: "Fortællingen bygger på beretninger fra Ebbe Løfting og Erik Hoff Siegumfeldt, med Willy Steffensen og kammeraterne omkring Tirsbæk og Den Jyske Idrætsskole.",
+    en: "Based on accounts from Ebbe Løfting and Erik Hoff Siegumfeldt, with Willy Steffensen and comrades around Tirsbæk and Den Jyske Idrætsskole."
   }
 };

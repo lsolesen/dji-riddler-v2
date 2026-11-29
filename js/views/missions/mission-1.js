@@ -39,11 +39,11 @@ export function initMission1(container, char, missionData, onComplete) {
       ${!state.stage1Solved ? `
         <p class="small-instrux">${isLofting
           ? (lang === "da"
-            ? "Løftings skov-regnskab: Du ser fugt og tør-km pr. parcel (krav: mindst 112 km tør rækkevidde). Siegumfeldt ser vejpunkterne på sin skærm – aftal parcelvalget i fællesskab."
-            : "Løfting\'s forestry log: You see moisture and dry-km per parcel (need at least 112 km dry range). Siegumfeldt sees route waypoints on their phone — coordinate parcel choices together.")
+            ? "Løfting: Du har fugtprocenter og tør-km pr. parcel – generatorbilen skal have mindst 112 km tør rækkevidde. Spørg Siegumfeldt om terræn- og vagtpunkterne ved Fitting, og find den sikre vej sammen."
+            : "Løfting: You have moisture and dry-km per parcel — the truck needs at least 112 km dry range. Ask Siegumfeldt about terrain and patrol points near Fitting and agree on the safe route.")
           : (lang === "da"
-            ? "Siegumfeldts feltrute: Du ser vejpunkterne nær Fitting. Løfting har fugt- og udbyttetallene på sin skærm – aftal hvilke punkter der er sikre uden om tyske poster."
-            : "Siegumfeldt\'s field route: You see waypoints near Fitting. Løfting holds moisture and yield data on their phone — agree on safe waypoints clear of German posts.")}</p>
+            ? "Siegumfeldt: Du står ude ved Fitting og ser vej- og postpunkterne. Spørg Løfting om parcellernes fugt og rækkevidde, og aftal hvilke punkter I kan passere sikkert."
+            : "Siegumfeldt: You are out near Fitting and see the road and patrol points. Ask Løfting about parcel moisture and range and agree on which points are safe to pass.")}</p>
 
         ${isLofting ? `
           <div class="choice-stack">
@@ -76,13 +76,9 @@ export function initMission1(container, char, missionData, onComplete) {
         ${state.stage2Solved ? `<span class="badge-ok">${lang === "da" ? "LØST" : "SOLVED"}</span>` : ""}
       </div>
       ${!state.stage2Solved ? `
-        <p class="small-instrux">${isLofting
-          ? (lang === "da"
-            ? `Løfting ved kortet i Kolding: Spørg Siegumfeldt om rå kompasgrader og afvigelse for Post A (${missionData.obsPointA.rawDeg}° / ${missionData.obsPointA.truckDeviation}) og Post B (${missionData.obsPointB.rawDeg}° / ${missionData.obsPointB.truckDeviation}), indstil vinklerne og sæt markøren i krydset.`
-            : `Løfting at the map in Kolding: Ask Siegumfeldt for raw compass degrees and deviation for Post A (${missionData.obsPointA.rawDeg}° / ${missionData.obsPointA.truckDeviation}) and Post B (${missionData.obsPointB.rawDeg}° / ${missionData.obsPointB.truckDeviation}), set bearings and place the pin at their intersection.`)
-          : (lang === "da"
-            ? `Siegumfeldts feltnotater: Læs tallene op for Løfting – Post A = ${missionData.obsPointA.rawDeg}° (afvigelse ${missionData.obsPointA.truckDeviation}) og Post B = ${missionData.obsPointB.rawDeg}° (afvigelse ${missionData.obsPointB.truckDeviation}) – og hjælp med at finde skæringspunktet på kortet.`
-            : `Siegumfeldt\'s field notes: Read out to Løfting — Post A = ${missionData.obsPointA.rawDeg}° (deviation ${missionData.obsPointA.truckDeviation}) and Post B = ${missionData.obsPointB.rawDeg}° (deviation ${missionData.obsPointB.truckDeviation}) — and locate the intersection on the map.`)}</p>
+        <p class="small-instrux">${lang === "da"
+          ? `Siegumfeldts rå pejlinger: Post A = ${missionData.obsPointA.rawDeg}° (truck-afvigelse ${missionData.obsPointA.truckDeviation}), Post B = ${missionData.obsPointB.rawDeg}° (truck-afvigelse ${missionData.obsPointB.truckDeviation}). Træk afvigelsen fra rå grader, indstil begge vinkler, og klik på kortet dér hvor linjerne skærer hinanden.`
+          : `Siegumfeldt's raw bearings: Post A = ${missionData.obsPointA.rawDeg}° (truck deviation ${missionData.obsPointA.truckDeviation}), Post B = ${missionData.obsPointB.rawDeg}° (truck deviation ${missionData.obsPointB.truckDeviation}). Subtract deviation from raw degrees, set both bearings, and click the map where the lines cross.`}</p>
         <div class="slider-pair">
           <label>Post A: <strong>${state.bearingA}°</strong><input type="range" id="m1-ba" min="0" max="180" value="${state.bearingA}"></label>
           <label>Post B: <strong>${state.bearingB}°</strong><input type="range" id="m1-bb" min="0" max="180" value="${state.bearingB}"></label>
@@ -130,7 +126,7 @@ export function initMission1(container, char, missionData, onComplete) {
         state.stage1Solved = true;
         save();
       } else {
-        showNotice(lang === "da" ? "Parceller eller rute matcher ikke – tal sammen på begge telefoner." : "Parcels or route do not match — coordinate across both phones.");
+        showNotice(lang === "da" ? "Spørg Siegumfeldt om ruten eller Løfting om brændslet – planen stemmer ikke endnu." : "Ask Siegumfeldt about the route or Løfting about the fuel — the plan does not line up yet.");
       }
     });
   }

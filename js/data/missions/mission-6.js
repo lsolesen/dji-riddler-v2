@@ -1,11 +1,11 @@
 export const mission6Data = {
   id: 6,
   banner: "./images/mission-6.jpg",
-  period: { da: "SEPTEMBER / OKTOBER 1944 • SKOVRIDERGAARDEN & ØRUM", en: "SEPTEMBER / OCTOBER 1944 • FORESTER\'S HOUSE & ØRUM" },
-  title: { da: "Mission 6: To Timer Før Gestapo & \"Sabotørbriller\"", en: "Mission 6: Two Hours Before Gestapo & \"Saboteur Glasses\"" },
+  period: { da: "SEPTEMBER / OKTOBER 1944 • SKOVRIDERGAARDEN & ØRUM", en: "SEPTEMBER / OCTOBER 1944 • FORESTER'S HOUSE & ØRUM" },
+  title: { da: `Mission 6: To Timer Før Gestapo & "Sabotørbriller"`, en: `Mission 6: Two Hours Before Gestapo & "Saboteur Glasses"` },
   desc: {
-    da: "Faith Jørgensen og Willy Schwartz er taget. Regnskaberne bringes til stadsingeniør Bollerup, Marianne varsler ved vinduet, og Siegumfeldt rejser mod Ørum som \"Christoffersen\".",
-    en: "Faith Jørgensen and Willy Schwartz have been seized. Ledgers go to city engineer Bollerup, Marianne warns at the window, and Siegumfeldt travels toward Ørum as \"Christoffersen\"."
+    da: `Da presset fra Gestapo strammer i september 1944, bringes regnskaberne til stadsingeniør Bollerup, Marianne varsler i tide til at gå ud ad vinduet, og Siegumfeldt rejser videre under dæknavnet "Christoffersen" med briller og hat mod pastor Vagn Schousbo i Ørum.`,
+    en: `As Gestapo pressure tightens in September 1944, ledgers go to city engineer Bollerup, Marianne warns in time to slip out the window, and Siegumfeldt travels on under the alias "Christoffersen" wearing glasses and a hat toward Pastor Vagn Schousbo in Ørum.`
   },
   hints: {
     da: [

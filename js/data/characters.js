@@ -8,8 +8,8 @@ export const characters = {
     },
     team: "Byledelsen",
     description: {
-      da: "Skovrider ved Roms Hule og byleder i Vejle. Sidder med forst- og brændselstabeller, vagtplaner, opmålinger og tognotater – men må på Bennikes ordre ikke selv rykke ud i felten.",
-      en: "Forester at Roms Hule and Vejle resistance leader. Holds forestry tables, duty rosters, survey figures and rail notes — barred by Bennike from entering the field himself."
+      da: "Skovrider og leder af modstandsarbejdet i Vejle. Har overblikket over skovparceller, tider, vagtlister og knudepunkter – men må på Bennikes ordre ikke selv rykke ud i selve markoperationen.",
+      en: "Forester and Vejle resistance leader. Holds the overview of forest lots, timing, rosters and key points — barred by Bennike from leading the field execution in person."
     },
     avatar: "./images/avatar-lofting.jpg"
   },
@@ -22,8 +22,8 @@ export const characters = {
     },
     team: "Feltet",
     description: {
-      da: "Løftings assistent i marken. Ser feltruter, patruljer, sandfilter-forhold, 40 m stenkiste-slæden, mørke-terrænet ved Tirsbæk, lyden fra skinnerne og dækidentiteten mod Ørum.",
-      en: "Løfting\'s assistant in the field. Sees field routes, patrols, sand-filter conditions, the 40 m culvert sled, dark terrain at Tirsbæk, rail sounds and cover toward Ørum."
+      da: "Arbejder i marken sammen med bl.a. konstruktøren Willy Steffensen – fra generatorbilen ved Fitting og sandfilteret ved Idrætsskolen til den 40 meter lange stenkiste ved Tirsbæk og flugten i mørket.",
+      en: "Operates in the field alongside constructor Willy Steffensen and comrades — from the producer-gas truck near Fitting and the sand filter at Idrætsskolen to the 40-meter Tirsbæk culvert and the escape in the dark."
     },
     avatar: "./images/avatar-siegumfeldt.jpg"
   }

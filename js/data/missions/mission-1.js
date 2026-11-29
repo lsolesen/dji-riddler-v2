@@ -4,17 +4,17 @@ export const mission1Data = {
   period: { da: "1943–44 • VORBASSEN / FITTING & KOLDING", en: "1943–44 • FITTING NEAR VORBASSE & KOLDING" },
   title: { da: "Mission 1: Generatorbil, Kogler & Radarpejling", en: "Mission 1: Producer-Gas Truck, Pinecones & Radar Bearing" },
   desc: {
-    da: "Løfting og Siegumfeldt kører ud i generatorbilen for at pejle tysk radar nær Fitting. Kun gennem samarbejde mellem skov-regnskabet og vej-observationerne når de Kolding.",
-    en: "Løfting and Siegumfeldt drive out in the producer-gas truck to locate German radar near Fitting. Only by combining forestry logs and road observations do they reach Kolding."
+    da: "På rekognoscering nær Fitting driller både brændslet i generatorbilen og pejlingen mod en tysk radarstation. Løfting og Siegumfeldt må lægge deres viden sammen for at nå frem og pejle rigtigt.",
+    en: "On reconnaissance near Fitting, both producer-gas fuel and bearings toward a German radar station run into trouble. Løfting and Siegumfeldt must combine what they know to get through and triangulate the target."
   },
   hints: {
     da: [
-      "Tjek fugtighed og udbytte i parcellerne, og afstem rutevalget med det andet spor.",
-      "Korriger Siegumfeldts rå kompasgrader for truckens afvigelse før krydspejlingen på kortet."
+      "Spørg Løfting om parcellernes fugtighed og udbytte, så generatorbilen når mindst 112 km tør rækkevidde ad en sikker rute.",
+      "Bed Siegumfeldt om de rå kompasgrader og truckens afvigelse for Post A og Post B, før du sætter markøren på kortet."
     ],
     en: [
-      "Check moisture and yield across parcels, and coordinate route choice across both screens.",
-      "Correct Siegumfeldt\'s raw compass degrees for truck deviation before cross-bearing on the map."
+      "Ask Løfting for parcel moisture and yield so the truck reaches at least 112 km dry range along a safe route.",
+      "Ask Siegumfeldt for raw compass degrees and truck deviation for Post A and Post B before placing the pin on the map."
     ]
   },
   parcels: [
