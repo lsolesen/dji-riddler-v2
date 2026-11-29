@@ -4,25 +4,26 @@ export const mission5Data = {
   period: { da: "SLUTNINGEN AF AUGUST 1944 • SKINNELÆG VED TIRSBAEK", en: "LATE AUGUST 1944 • RAIL LINE NEAR TIRSBAEK" },
   title: { da: "Mission 5: Posttoget i Mørket & Trykladningen", en: "Mission 5: The Mail Train in the Dark & Pressure Charge" },
   desc: {
-    da: "I nattens mørke ved skinnerne venter holdet med en trykladning. Et tog nærmer sig – lyden afslører, om det er et lettere posttog, der skal passere uskadt, eller et tungt militærtog.",
-    en: "In the dark beside the rails, the team waits with a pressure charge. A train approaches — the sound reveals whether it is a lighter mail train that must pass unharmed or a heavy troop transport."
+    da: "Ved skinnerne venter holdet i nattens mørke med en trykladning. Tre tog meldes på linjen – kun ved at koble skiftelister, aksel-frekvens fra skinnerne og tændkassens modstand rammer I den tunge militærtransport og skåner posttoget.",
+    en: "Beside the rails in the dark, the team waits with a pressure charge. Three trains move along the line — only by combining yard notes, rail axle frequency and firing-box resistance will you hit the troop transport and spare the mail train."
   },
   hints: {
     da: [
-      "Natposttoget er let og kort, mens det tunge tyske tog har langsommere akselrytme og dybere rumlen.",
-      "Slå fra på det lette posttog, og armér først når det tunge militærtog nærmer sig."
+      "Trin 1: Siegumfeldt afspiller de 3 unavngivne togspor (Spor X er hurtig/lys let post, Spor Y er ranger-lokomotiv, Spor Z er dyb langsom rytme med ~130 slag/min og tung rumlen). Løfting kobler skiftelisten og udpeger Spor Z som militærtransporten og Spor X som posttoget.",
+      "Trin 2: For at posttoget ikke udløser trykladningen, skal fjedertrykket sættes over posttogets akseltryk (14 ton) men under militærtogets (22 ton) -> vælg 18 ton og Ohm-trin 3 på tændkassen."
     ],
     en: [
-      "The night mail train is light and short, while the heavy German train has a slower axle cadence and deeper rumble.",
-      "Disarm for the light mail train, and arm only when the heavy troop train approaches."
+      "Stage 1: Siegumfeldt plays the 3 unnamed audio tracks (Track X is fast light mail, Track Y is shunter engine, Track Z is deep slow cadence with heavy rumble). Løfting matches yard logs, marking Track Z as troop train and Track X as mail train.",
+      "Stage 2: Set pressure threshold above mail train axle load (14 t) and below troop locomotive (22 t) -> 18 tons and Ohm step 3."
     ]
   },
-  railLogClues: [
-    { id: "L1", text: { da: "Underordnet bane-notat: Første tog efter 22 er kun let post/pakke – få aksler, ingen tunge vogne.", en: "Junior rail note: First train past 22:00 is light mail/parcels — few axles, no heavy cars." } },
-    { id: "L2", text: { da: "Blokpost-melding: Engelske flyvere har forsinket aften-aftalen; hovedtransporten har tungt lokomotiv og mange aksler.", en: "Signal box note: RAF planes delayed evening schedule; main transport has heavy locomotive and many axles." } }
+  audioTracks: [
+    { id: "X", label: { da: "Lydspor X (Kl. 22.18)", en: "Audio Track X (22:18)" }, baseFreq: 210, cadenceMs: 190, heavy: false },
+    { id: "Y", label: { da: "Lydspor Y (Kl. 22.41)", en: "Audio Track Y (22:41)" }, baseFreq: 135, cadenceMs: 310, heavy: false },
+    { id: "Z", label: { da: "Lydspor Z (Kl. 23.05)", en: "Audio Track Z (23:05)" }, baseFreq: 72, cadenceMs: 470, heavy: true }
   ],
-  trains: [
-    { id: "T1", name: { da: "Tog 1: Let nat-posttog", en: "Train 1: Light night mail train" }, heavy: false, baseFreq: 195, cadenceMs: 210, axles: 8 },
-    { id: "T2", name: { da: "Tog 2: Tungt tysk militærtog", en: "Train 2: Heavy German troop train" }, heavy: true, baseFreq: 78, cadenceMs: 460, axles: 28 }
-  ]
+  correctMailTrack: "X",
+  correctTroopTrack: "Z",
+  correctSpringTons: 18,
+  correctOhmStep: "3"
 };

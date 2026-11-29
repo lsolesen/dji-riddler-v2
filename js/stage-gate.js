@@ -8,15 +8,31 @@ export function deriveStageCode(missionNum, salt = "SVOVL") {
   return String((Math.abs(h) % 9000) + 1000);
 }
 
-// Trin 2 er 100% skjult i DOM'en, indtil Trin 1 er løst og makkerens feltkode er tastet ind.
-export function renderStageLockCard(missionNum, stage1Solved, stage2Unlocked, lang) {
-  if (!stage1Solved || stage2Unlocked) return "";
+export function splitStageCode(fullCode, roleId) {
+  const s = String(fullCode).padStart(4, "0");
+  if (roleId === "lofting") {
+    return `${s.slice(0, 2)}--`;
+  }
+  return `--${s.slice(2, 4)}`;
+}
+
+// Trin 2 er 100% skjult i DOM'en, indtil spillerens egen Trin 1-del er løst OG hele den 4-cifrede feltkode (2 cifre fra Løfting + 2 cifre fra Siegumfeldt) er tastet ind.
+export function renderStageLockCard(missionNum, myStage1Solved, stage2Unlocked, fullCode, roleId, lang) {
+  if (!myStage1Solved || stage2Unlocked) return "";
+  const partial = splitStageCode(fullCode, roleId);
+  const isLofting = roleId === "lofting";
 
   return `<div class="stage-seal-box ready-for-code">
-    <div class="seal-header"><span class="seal-tag">TRIN 2 • FELTKODE FRA MAKKER</span></div>
+    <div class="seal-header"><span class="seal-tag">${lang === "da" ? "TRIN 2 • SAMLET 4-CIFRET FELTKODE" : "STAGE 2 • COMBINED 4-DIGIT FIELD CODE"}</span></div>
+    <div class="half-code-banner">
+      <span>${lang === "da"
+        ? (isLofting ? "Dine første 2 cifre (sig dem til Siegumfeldt):" : "Dine sidste 2 cifre (sig dem til Løfting):")
+        : (isLofting ? "Your first 2 digits (tell Siegumfeldt):" : "Your last 2 digits (tell Løfting):")}</span>
+      <span class="half-code-pill">${partial}</span>
+    </div>
     <p class="seal-copy">${lang === "da"
-      ? "Trin 1 er løst. Makkeren har modtaget den 4-cifrede feltkode på sin telefon – indtast den her for at åbne Trin 2."
-      : "Stage 1 solved. Your partner received the 4-digit field code on their phone — enter it here to unlock Stage 2."}</p>
+      ? "Saml dine 2 cifre med makkerens 2 cifre, og tast alle 4 cifre herunder for at åbne Trin 2 på din telefon."
+      : "Combine your 2 digits with your partner's 2 digits, and enter all 4 digits below to unlock Stage 2 on your phone."}</p>
     <div class="seal-input-row">
       <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" class="seal-code-input" id="stage2-code-input-${missionNum}" placeholder="0000" autocomplete="off">
       <button type="button" class="btn btn-primary btn-sm" id="btn-unlock-stage2-${missionNum}">${lang === "da" ? "ÅBN TRIN 2" : "OPEN STAGE 2"}</button>
@@ -24,8 +40,8 @@ export function renderStageLockCard(missionNum, stage1Solved, stage2Unlocked, la
   </div>`;
 }
 
-export function bindStageLockCard(container, missionNum, stage1Solved, stage2Unlocked, expectedCode, onUnlock, onInvalid) {
-  if (!stage1Solved || stage2Unlocked) return;
+export function bindStageLockCard(container, missionNum, myStage1Solved, stage2Unlocked, expectedCode, onUnlock, onInvalid) {
+  if (!myStage1Solved || stage2Unlocked) return;
   const code = expectedCode || deriveStageCode(missionNum);
   const btn = container.querySelector(`#btn-unlock-stage2-${missionNum}`);
   const inp = container.querySelector(`#stage2-code-input-${missionNum}`);

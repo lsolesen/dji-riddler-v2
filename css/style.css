@@ -891,3 +891,211 @@ h1, h2, h3, h4, .stamp {
   outline: none !important;
   box-shadow: none !important;
 }
+
+
+/* === v21 Asymmetric 50/50 UI Additions === */
+.intel-dossier {
+  background: #fdfaf0;
+  border: 1.5px solid #6b6456;
+  border-left: 5px solid var(--blue-army);
+  border-radius: 5px;
+  padding: 11px 13px;
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+  line-height: 1.44;
+}
+
+.intel-dossier.field-dossier {
+  border-left-color: var(--green-resist);
+}
+
+.intel-dossier-title {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #4a463d;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.intel-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.intel-list li {
+  margin-bottom: 4px;
+}
+
+.half-code-banner {
+  background: #e7f1e7;
+  border: 2px solid var(--green-resist);
+  border-radius: 6px;
+  padding: 11px 13px;
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.half-code-pill {
+  font-family: 'Special Elite', monospace;
+  font-size: 1.25rem;
+  letter-spacing: 4px;
+  background: #1a1917;
+  color: #fce18b;
+  padding: 6px 12px;
+  border-radius: 4px;
+}
+
+.sortable-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sortable-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #fffdf7;
+  border: 1.5px solid #9c9584;
+  border-radius: 5px;
+  padding: 8px 10px;
+}
+
+.sortable-rank {
+  font-family: 'Special Elite', monospace;
+  font-weight: bold;
+  background: #e5dfd0;
+  padding: 4px 8px;
+  border-radius: 4px;
+  min-width: 28px;
+  text-align: center;
+}
+
+.sortable-label {
+  flex: 1;
+  font-size: 0.9rem;
+}
+
+.sortable-arrows {
+  display: flex;
+  gap: 4px;
+}
+
+.arrow-btn {
+  font-family: 'Special Elite', monospace;
+  border: 1.5px solid var(--border-color);
+  background: #dfdac3;
+  border-radius: 4px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.freq-tuner-box {
+  background: #1d2024;
+  color: #e8e4d8;
+  border: 2px solid #4a4e54;
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.freq-readout {
+  font-family: 'Special Elite', monospace;
+  font-size: 1.35rem;
+  color: #fce18b;
+  letter-spacing: 2px;
+}
+
+.dial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.dial-card {
+  background: #fffdf8;
+  border: 1.5px solid #9e9786;
+  border-radius: 5px;
+  padding: 9px 11px;
+}
+
+.dial-card label {
+  display: block;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.78rem;
+  margin-bottom: 5px;
+}
+
+.morse-lamp {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #332e24;
+  border: 2px solid #6b6352;
+  vertical-align: middle;
+  margin-right: 8px;
+  transition: background 0.08s ease, box-shadow 0.08s ease;
+}
+
+.morse-lamp.lit {
+  background: #ffd95a;
+  box-shadow: 0 0 14px #ffb700;
+}
+
+.compass-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 64px);
+  grid-template-rows: repeat(2, 48px);
+  gap: 6px;
+  justify-content: center;
+  margin: 10px 0;
+}
+
+.compass-btn {
+  font-family: 'Special Elite', monospace;
+  font-weight: bold;
+  border: 2px solid var(--border-color);
+  background: #e8e2cf;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.compass-btn:active {
+  background: var(--green-resist);
+  color: #fff;
+}
+
+.step-trail {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.84rem;
+  background: #23262b;
+  color: #e9e4d4;
+  padding: 8px 11px;
+  border-radius: 4px;
+  margin-top: 8px;
+}
+
+.sync-confirm-box {
+  margin-top: 12px;
+  background: #eef3f8;
+  border: 2px solid var(--blue-army);
+  border-radius: 6px;
+  padding: 11px 13px;
+}

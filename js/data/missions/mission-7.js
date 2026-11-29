@@ -4,23 +4,26 @@ export const mission7Data = {
   period: { da: "MAJ 1945 • BEFRIELSEN VED DEN JYSKE IDRÆTSSKOLE", en: "MAY 1945 • LIBERATION AT DEN JYSKE IDRÆTSSKOLE" },
   title: { da: "Mission 7: Dannebrog Over Idrætsskolen", en: "Mission 7: The Flag High Over Idrætsskolen" },
   desc: {
-    da: "Krigen er slut. Foran hovedbygningen ved Den Jyske Idrætsskole vajer Dannebrog til tops, mens bl.a. Svend Aage Thomsen, Ingrid Thomsen, Willy Steffensen og Willy Eisfeldt står samlet i maj-solen med håb for fremtiden.",
-    en: "The war has ended. Before the main building of Den Jyske Idrætsskole, the Danish flag flies high as Svend Aage Thomsen, Ingrid Thomsen, Willy Steffensen, Willy Eisfeldt and comrades stand together in the May sun with hope for the future."
+    da: "Maj 1945. BBC's frihedsbudskab har lydt gennem æteren, og foran hovedbygningen på Den Jyske Idrætsskole samles kammeraterne ved flagstangen for at hejse Dannebrog i forårssolen.",
+    en: "May 1945. The liberation broadcast has sounded across the airwaves, and before the main building of Den Jyske Idrætsskole the comrades gather by the flagpole to hoist the Danish flag in the spring sun."
   },
   hints: {
     da: [
-      "Saml Svend Aage Thomsen, Ingrid Thomsen, Willy Steffensen og Willy Eisfeldt foran hovedbygningen, og hejs flaget helt til tops (100%).",
-      "Vælg det håbefulde befrielses-løfte for skolen og fremtiden i Trin 2."
+      "Trin 1: Løfting ser fotografi-opstillingen fra venstre mod højre og guider Siegumfeldt til at sortere: 1. Svend Aage Thomsen, 2. Ingrid Thomsen, 3. Willy Steffensen, 4. Willy Eisfeldt. Siegumfeldt ser BBC-bølgelængden (31.5 m) på modtageren og giver den til Løfting.",
+      "Trin 2: Indstil både Løftings og Siegumfeldts flagline-træk på præcis 100 % og vælg frihedsløftet KRONBORG-MAJ for at hejse Dannebrog helt til tops."
     ],
     en: [
-      "Gather Svend Aage Thomsen, Ingrid Thomsen, Willy Steffensen and Willy Eisfeldt before the main building, and raise the flag to the top (100%).",
-      "Choose the hopeful liberation pledge for the school and future in Stage 2."
+      "Stage 1: Løfting sees the photo lineup from left to right and guides Siegumfeldt to sort: 1. Svend Aage Thomsen, 2. Ingrid Thomsen, 3. Willy Steffensen, 4. Willy Eisfeldt. Siegumfeldt reads the BBC wavelength (31.5 m) on the receiver for Løfting.",
+      "Stage 2: Set flag hoist to 100% and select the shared liberation seal KRONBORG-MAJ on both phones."
     ]
   },
-  comrades: [
-    { id: "THOMSEN", name: "Svend Aage Thomsen", role: { da: "Forstander på DJI", en: "Principal at DJI" } },
-    { id: "INGRID_THOMSEN", name: "Ingrid Thomsen", role: { da: "Ved hovedbygningen på DJI", en: "At the main building of DJI" } },
-    { id: "STEFFENSEN", name: "Willy Steffensen", role: { da: "Konstruktør & kammerat ved Tirsbæk og DJI", en: "Constructor & comrade at Tirsbæk and DJI" } },
-    { id: "EISFELDT", name: "Willy Eisfeldt", role: { da: "Politiets mand i uniform & hat", en: "Police inspector in uniform & cap" } }
-  ]
+  lineup: [
+    { id: "STEFFENSEN", name: "Willy Steffensen" },
+    { id: "EISFELDT", name: "Willy Eisfeldt" },
+    { id: "THOMSEN", name: "Svend Aage Thomsen" },
+    { id: "INGRID", name: "Ingrid Thomsen" }
+  ],
+  correctLineupOrder: ["THOMSEN", "INGRID", "STEFFENSEN", "EISFELDT"],
+  targetBbcBand: 31.5,
+  sharedSeal: "KRONBORG-MAJ"
 };
