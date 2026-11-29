@@ -5,7 +5,7 @@ export const mission3Data = {
   title: { da: "Mission 3: Stenkisten, Slæden & Den Skårne Lunte", en: "Mission 3: The Culvert, The Sled & The Slit Fuse" },
   desc: {
     da: "Gennemløbet under den ca. 7 meter høje dæmning er 40 meter langt. Sækkene trækkes ind på Steffensens slæde med 20 m reb i hver ende, og tændingen klargøres ved nordmundingen.",
-    en: "The passage beneath the ~7-meter embankment is 40 meters long. Sacks are hauled in on Steffensen's sled with 20 m ropes at each end, and ignition is set at the north mouth."
+    en: "The passage beneath the ~7-meter embankment is 40 meters long. Sacks are hauled in on Steffensen\'s sled with 20 m ropes at each end, and ignition is set at the north mouth."
   },
   hints: {
     da: [

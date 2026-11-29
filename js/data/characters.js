@@ -23,7 +23,7 @@ export const characters = {
     team: "Feltet",
     description: {
       da: "Løftings assistent i marken. Ser feltruter, patruljer, sandfilter-forhold, 40 m stenkiste-slæden, mørke-terrænet ved Tirsbæk, lyden fra skinnerne og dækidentiteten mod Ørum.",
-      en: "Løfting's assistant in the field. Sees field routes, patrols, sand-filter conditions, the 40 m culvert sled, dark terrain at Tirsbæk, rail sounds and cover toward Ørum."
+      en: "Løfting\'s assistant in the field. Sees field routes, patrols, sand-filter conditions, the 40 m culvert sled, dark terrain at Tirsbæk, rail sounds and cover toward Ørum."
     },
     avatar: "./images/avatar-siegumfeldt.jpg"
   }

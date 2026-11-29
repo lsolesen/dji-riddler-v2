@@ -4,7 +4,7 @@ export const mission1Data = {
   period: { da: "1943–44 • VORBASSEN / FITTING & KOLDING", en: "1943–44 • FITTING NEAR VORBASSE & KOLDING" },
   title: { da: "Mission 1: Generatorbil, Kogler & Radarpejling", en: "Mission 1: Producer-Gas Truck, Pinecones & Radar Bearing" },
   desc: {
-    da: "Løfting og Siegumfeldt kører ud i generatorbilen for at pejle tysk radar nær Fitting. Kun gennem ægte samarbejde mellem skov-regnskabet og vej-observationerne når de Kolding.",
+    da: "Løfting og Siegumfeldt kører ud i generatorbilen for at pejle tysk radar nær Fitting. Kun gennem samarbejde mellem skov-regnskabet og vej-observationerne når de Kolding.",
     en: "Løfting and Siegumfeldt drive out in the producer-gas truck to locate German radar near Fitting. Only by combining forestry logs and road observations do they reach Kolding."
   },
   hints: {
@@ -14,7 +14,7 @@ export const mission1Data = {
     ],
     en: [
       "Check moisture and yield across parcels, and coordinate route choice across both screens.",
-      "Correct Siegumfeldt's raw compass degrees for truck deviation before cross-bearing on the map."
+      "Correct Siegumfeldt\'s raw compass degrees for truck deviation before cross-bearing on the map."
     ]
   },
   parcels: [

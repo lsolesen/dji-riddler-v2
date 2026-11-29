@@ -2,10 +2,10 @@ export const mission4Data = {
   id: 4,
   banner: "./images/mission-4.jpg",
   period: { da: "AUGUST 1944 • HATTING, KORNING KIRKEGÅRD & TIRSBAEK SKOV", en: "AUGUST 1944 • HATTING, KORNING CHURCHYARD & TIRSBAEK WOODS" },
-  title: { da: "Mission 4: "Pølsepind", Kirkegården & Flugten i Mørket", en: "Mission 4: "Pølsepind", The Churchyard & Escape in the Dark" },
+  title: { da: "Mission 4: \"Pølsepind\", Kirkegården & Flugten i Mørket", en: "Mission 4: \"Pølsepind\", The Churchyard & Escape in the Dark" },
   desc: {
-    da: "Ved Hatting skal "Bøgh" give stikordet "pølsepind", men tyske øvelser truer. Efter tændingen ved Tirsbæk må Siegumfeldt og Otto finde op ad skrænten i mørket.",
-    en: "At Hatting, "Bøgh" should give the password "pølsepind", but German drills threaten the group. After lighting the fuse at Tirsbæk, Siegumfeldt and Otto must climb the slope in the dark."
+    da: "Ved Hatting skal \"Bøgh\" give stikordet \"pølsepind\", men tyske øvelser truer. Efter tændingen ved Tirsbæk må Siegumfeldt og Otto finde op ad skrænten i mørket.",
+    en: "At Hatting, \"Bøgh\" should give the password \"pølsepind\", but German drills threaten the group. After lighting the fuse at Tirsbæk, Siegumfeldt and Otto must climb the slope in the dark."
   },
   hints: {
     da: [

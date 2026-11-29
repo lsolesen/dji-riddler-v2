@@ -2,10 +2,10 @@ export const mission2Data = {
   id: 2,
   banner: "./images/mission-2-depot.jpg",
   period: { da: "AUGUST 1944 • NØRRESKOVEN, DEN JYSKE IDRÆTSSKOLE & POLITISTATIONEN", en: "AUGUST 1944 • NØRRESKOVEN, DEN JYSKE IDRÆTSSKOLE & POLICE STATION" },
-  title: { da: "Mission 2: "Svovlkridt" ved Idrætsskolen & Salatfadet", en: "Mission 2: "Sulphur Chalk" at Idrætsskolen & The Police Van" },
+  title: { da: "Mission 2: \"Svovlkridt\" ved Idrætsskolen & Salatfadet", en: "Mission 2: \"Sulphur Chalk\" at Idrætsskolen & The Police Van" },
   desc: {
-    da: "400 kg trotyl ankommer pr. bane som "svovlkridt" og gemmes i sandfilteret ved Idrætsskolen. Kl. 20 hentes 350 kg i politiets salatfad under dække af en falsk anmeldelse.",
-    en: "400 kg TNT arrives by rail as "sulphur chalk" and goes into the sand filter at Idrætsskolen. At 20:00, 350 kg is moved in a police van under cover of a false call."
+    da: "400 kg trotyl ankommer pr. bane som \"svovlkridt\" og gemmes i sandfilteret ved Idrætsskolen. Kl. 20 hentes 350 kg i politiets salatfad under dække af en falsk anmeldelse.",
+    en: "400 kg TNT arrives by rail as \"sulphur chalk\" and goes into the sand filter at Idrætsskolen. At 20:00, 350 kg is moved in a police van under cover of a false call."
   },
   hints: {
     da: [
@@ -14,7 +14,7 @@ export const mission2Data = {
     ],
     en: [
       "Use the dry sand filter chamber clear of German patrols, splitting 350 kg for Tirsbæk and 50 kg for Hatting.",
-      "Match call time, district and code to the duty roster shown on your partner's screen."
+      "Match call time, district and code to the duty roster shown on your partner\'s screen."
     ]
   },
   filterChambers: [

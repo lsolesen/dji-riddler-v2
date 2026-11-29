@@ -40,10 +40,10 @@ export function initMission1(container, char, missionData, onComplete) {
         <p class="small-instrux">${isLofting
           ? (lang === "da"
             ? "Løftings skov-regnskab: Du ser fugt og tør-km pr. parcel (krav: mindst 112 km tør rækkevidde). Siegumfeldt ser vejpunkterne på sin skærm – aftal parcelvalget i fællesskab."
-            : "Løfting's forestry log: You see moisture and dry-km per parcel (need at least 112 km dry range). Siegumfeldt sees route waypoints on their phone — coordinate parcel choices together.")
+            : "Løfting\'s forestry log: You see moisture and dry-km per parcel (need at least 112 km dry range). Siegumfeldt sees route waypoints on their phone — coordinate parcel choices together.")
           : (lang === "da"
             ? "Siegumfeldts feltrute: Du ser vejpunkterne nær Fitting. Løfting har fugt- og udbyttetallene på sin skærm – aftal hvilke punkter der er sikre uden om tyske poster."
-            : "Siegumfeldt's field route: You see waypoints near Fitting. Løfting holds moisture and yield data on their phone — agree on safe waypoints clear of German posts.")}</p>
+            : "Siegumfeldt\'s field route: You see waypoints near Fitting. Løfting holds moisture and yield data on their phone — agree on safe waypoints clear of German posts.")}</p>
 
         ${isLofting ? `
           <div class="choice-stack">
@@ -82,7 +82,7 @@ export function initMission1(container, char, missionData, onComplete) {
             : `Løfting at the map in Kolding: Ask Siegumfeldt for raw compass degrees and deviation for Post A (${missionData.obsPointA.rawDeg}° / ${missionData.obsPointA.truckDeviation}) and Post B (${missionData.obsPointB.rawDeg}° / ${missionData.obsPointB.truckDeviation}), set bearings and place the pin at their intersection.`)
           : (lang === "da"
             ? `Siegumfeldts feltnotater: Læs tallene op for Løfting – Post A = ${missionData.obsPointA.rawDeg}° (afvigelse ${missionData.obsPointA.truckDeviation}) og Post B = ${missionData.obsPointB.rawDeg}° (afvigelse ${missionData.obsPointB.truckDeviation}) – og hjælp med at finde skæringspunktet på kortet.`
-            : `Siegumfeldt's field notes: Read out to Løfting — Post A = ${missionData.obsPointA.rawDeg}° (deviation ${missionData.obsPointA.truckDeviation}) and Post B = ${missionData.obsPointB.rawDeg}° (deviation ${missionData.obsPointB.truckDeviation}) — and locate the intersection on the map.`)}</p>
+            : `Siegumfeldt\'s field notes: Read out to Løfting — Post A = ${missionData.obsPointA.rawDeg}° (deviation ${missionData.obsPointA.truckDeviation}) and Post B = ${missionData.obsPointB.rawDeg}° (deviation ${missionData.obsPointB.truckDeviation}) — and locate the intersection on the map.`)}</p>
         <div class="slider-pair">
           <label>Post A: <strong>${state.bearingA}°</strong><input type="range" id="m1-ba" min="0" max="180" value="${state.bearingA}"></label>
           <label>Post B: <strong>${state.bearingB}°</strong><input type="range" id="m1-bb" min="0" max="180" value="${state.bearingB}"></label>

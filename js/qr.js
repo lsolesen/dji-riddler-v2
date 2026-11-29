@@ -241,7 +241,7 @@ export function renderQrSvg(url) {
   const n = grid.length;
   const margin = 3;
   const total = n + margin * 2;
-  let path = '';
+  let path = "";
   for (let r = 0; r < n; r++) {
     for (let c = 0; c < n; c++) {
       if (grid[r][c]) path += `M${c + margin},${r + margin}h1v1h-1z`;

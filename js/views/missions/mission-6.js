@@ -130,7 +130,7 @@ export function initMission6(container, char, missionData, onComplete) {
             } else {
                 showNotice(lang === 'da'
                     ? "Dokumenterne eller flugtvejen ud af Skovridergården er ikke sikret rigtigt."
-                    :  `Documents or escape route from the forester's house are not set right.`);
+                    :  `Documents or escape route from the forester\'s house are not set right.`);
             }
         });
     }

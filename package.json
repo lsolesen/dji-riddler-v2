@@ -1,8 +1,8 @@
 {
   "name": "operation-svovlkridt",
   "private": true,
-  "version": "1.3.0",
-  "description": "True asymmetric 2-player co-op sabotage game: Tirsbaek, Lofting, Siegumfeldt & Den Jyske Idraetsskole",
+  "version": "1.7.0",
+  "description": "Asymmetric 2-player sabotage co-op game: Tirsbaek, Lofting, Siegumfeldt & Den Jyske Idraetsskole",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
