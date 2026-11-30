@@ -1,4 +1,4 @@
-import { updateState } from "../app.js";
+import { updateState, renderLangSwitcher, bindLangSwitcher } from "../app.js";
 import { characters } from "../data/characters.js";
 import { t, pick, getLang } from "../i18n.js";
 
@@ -14,6 +14,7 @@ export function showRoleChooser(container) {
       <div class="hero-top-gradient"></div>
       <div class="hero-overlay-bar">
         <button type="button" id="back-btn" class="overlay-glass-pill">${t("backToStart")}</button>
+        <div class="overlay-lang-wrap">${renderLangSwitcher()}</div>
       </div>
       <div class="role-split-hotspots">
         <button type="button" class="portrait-half-hotspot left-half" data-choose-role="lofting">
@@ -47,6 +48,8 @@ export function showRoleChooser(container) {
       </div>
     </div>
   </div>`;
+
+  bindLangSwitcher(container);
 
   const choose = (id) => {
     const ch = characters[id];

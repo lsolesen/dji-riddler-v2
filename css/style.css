@@ -1099,3 +1099,259 @@ h1, h2, h3, h4, .stamp {
   border-radius: 6px;
   padding: 11px 13px;
 }
+
+/* === v23 Poster, Intro & Role Header Polish === */
+.overlay-glass-pill {
+  padding: 4px 12px;
+}
+
+.poster-eyebrow {
+  text-transform: uppercase;
+}
+
+.poster-intro-block {
+  max-width: 620px;
+  margin: 4px auto 14px auto;
+  text-align: center;
+}
+
+.poster-intro-block .poster-lead {
+  margin: 0 0 6px 0;
+  font-size: 1rem;
+  color: var(--text-dark);
+}
+
+.poster-about-text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: #3f3c35;
+}
+
+/* === v24 Mission 2 Custom Interactive Mechanics === */
+.campus-time-bar {
+  background: #23262b;
+  color: #f3efe2;
+  border: 2px solid var(--border-color);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+}
+
+.campus-time-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Special Elite', monospace;
+  margin-bottom: 6px;
+}
+
+.campus-clock-pill {
+  background: #141619;
+  color: #fce18b;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 1.15rem;
+  letter-spacing: 2px;
+  border: 1px solid rgba(252, 225, 139, 0.35);
+}
+
+.campus-activity-note {
+  margin-top: 8px;
+  font-size: 0.86rem;
+  padding: 7px 10px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.07);
+  border-left: 3px solid #d49b38;
+}
+
+.campus-activity-note.is-clear {
+  border-left-color: #5cc46d;
+  color: #d8f8de;
+}
+
+.valve-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 10px 0 14px 0;
+}
+
+.valve-card {
+  background: #22252a;
+  color: #f2ede0;
+  border: 2px solid #484c54;
+  border-radius: 6px;
+  padding: 10px 8px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.15s ease, transform 0.08s ease;
+}
+
+.valve-card:active {
+  transform: scale(0.98);
+}
+
+.valve-card:hover {
+  border-color: #b5ad99;
+}
+
+.valve-title {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.82rem;
+  display: block;
+  margin-bottom: 6px;
+  color: #e6dec8;
+}
+
+.valve-wheel-svg {
+  width: 66px;
+  height: 66px;
+  display: block;
+  margin: 0 auto 6px auto;
+  transition: transform 0.25s ease;
+}
+
+.valve-state-pill {
+  display: inline-block;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #3a3f47;
+  color: #fff;
+}
+
+.valve-state-pill.st-OPEN { background: #2b5470; }
+.valve-state-pill.st-SHUT { background: #8a241c; }
+.valve-state-pill.st-DRAIN { background: #2f4f30; }
+
+.depot-meters-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.depot-meter-chip {
+  background: #ebe5d3;
+  border: 1.5px solid #9c9584;
+  border-radius: 5px;
+  padding: 7px 10px;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.depot-meter-chip.exact-match {
+  background: #e3f0e3;
+  border-color: var(--green-resist);
+  color: #1c3d1e;
+}
+
+.crate-alloc-row {
+  background: #fffdf7;
+  border: 1.5px solid #ada694;
+  border-radius: 5px;
+  padding: 9px 11px;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.crate-alloc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.crate-alloc-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.switchboard-panel {
+  background: #1d1f22;
+  color: #efe9d8;
+  border: 2px solid #575246;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.cord-row {
+  background: #282b30;
+  border-left: 5px solid #888;
+  border-radius: 4px;
+  padding: 9px 10px;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cord-row.cord-red { border-left-color: #c93b3b; }
+.cord-row.cord-green { border-left-color: #3fa35d; }
+.cord-row.cord-black { border-left-color: #a8a296; }
+
+.cord-label {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.8rem;
+  color: #f5eedc;
+}
+
+.cord-selects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.headlamp-box {
+  background: #17191d;
+  color: #ece6d6;
+  border: 2px solid #454a52;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.headlamp-lenses {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin: 8px 0 12px 0;
+}
+
+.van-lens {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #2b2e33;
+  border: 3px solid #666b73;
+  transition: all 0.15s ease;
+}
+
+.van-lens.flash-GREEN { background: #4ade80; box-shadow: 0 0 16px #4ade80; }
+.van-lens.flash-RED { background: #ef4444; box-shadow: 0 0 16px #ef4444; }
+.van-lens.flash-WHITE2 { background: #fffbeb; box-shadow: 0 0 20px #fde68a; }
+.van-lens.flash-DARK { background: #101214; border-color: #3a3d42; }
+
+.signal-pad {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+@media (max-width: 560px) {
+  .valve-grid { grid-template-columns: 1fr; }
+  .depot-meters-row { grid-template-columns: 1fr; }
+  .signal-pad { grid-template-columns: 1fr; }
+}
