@@ -163,7 +163,7 @@ export function initMission4(container, char, missionData, onComplete) {
         <div class="intel-dossier">
           <span class="intel-dossier-title">${lang === "da" ? "SKOVRIDERKORT • SKRÆNTEN FRA NORDMUNDINGEN VED TIRSBAEK" : "FORESTER MAP • SLOPE FROM TIRSBAEK NORTH MOUTH"}</span>
           <p style="margin:0 0 8px 0;">${lang === "da"
-            ? "Mens cykelholdet er nået forbi Bredal, er lunten nu tændt i Tirsbæk-tunellen! Mod syd og vest falder terrænet stejlt ned i lavningen med brombærkrat og osen fra lunten. Optræk gennem skoven:"
+            ? "Mens cykelholdet er nået forbi Bredal, er lunten nu tændt i Tirsbæk-tunnelen! Mod syd og vest falder terrænet stejlt ned i lavningen med brombærkrat og osen fra lunten. Optræk gennem skoven:"
             : "With the cyclists clear of Bredal, the fuse is now lit inside the Tirsbæk culvert! South and West drop into the bramble hollow toward the smoking fuse. Ascent route through the woods:"}</p>
           <ul class="intel-list">
             <li><strong>1. stræk:</strong> Stik <strong>NORD (N)</strong> op på bøgeryggen.</li>
@@ -174,7 +174,7 @@ export function initMission4(container, char, missionData, onComplete) {
         </div>
 
         <p class="small-instrux">${lang === "da"
-          ? "Registrér opsamlingsvejen oven for skovdiget, så snart folkene fra tunellen er kommet fri af skrænten."
+          ? "Registrér opsamlingsvejen oven for skovdiget, så snart folkene fra tunnelen er kommet fri af skrænten."
           : "Log the rendezvous road above the forest dike once the culvert team clears the slope."}</p>
 
         <div class="dispatch-controls">

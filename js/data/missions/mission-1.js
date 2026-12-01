@@ -6,7 +6,7 @@ export const mission1Data = {
     en: "1943–44 • FITTING NEAR VORBASSE & KOLDING"
   },
   title: {
-    da: "Mission 1: Generatorbil, Kogler & Radarpejling",
+    da: "Mission 1: Generatorbil, Grankogler & Radarpejling",
     en: "Mission 1: Producer-Gas Truck, Pinecones & Radar Bearing"
   },
   desc: {

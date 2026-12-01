@@ -55,7 +55,7 @@ export function initMission1(container, char, missionData, onComplete) {
   container.innerHTML = `<div class="asymmetric-playfield">
     <div class="phase-card ${state.myS1Solved ? "phase-solved" : ""}">
       <div class="phase-title-bar">
-        <strong>${lang === "da" ? "TRIN 1 • GENERATOROVN, KOGLER & SKOVSPOR VED FITTING" : "STAGE 1 • GASIFIER HOPPER, CONES & FITTING TRACKS"}</strong>
+        <strong>${lang === "da" ? "TRIN 1 • GENERATOROVN, GRANKOGLER & SKOVSPOR VED FITTING" : "STAGE 1 • GASIFIER HOPPER, CONES & FITTING TRACKS"}</strong>
         ${state.myS1Solved ? `<span class="badge-ok">${lang === "da" ? "KLAR" : "READY"}</span>` : ""}
       </div>
 
