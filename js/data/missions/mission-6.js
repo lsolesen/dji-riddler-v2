@@ -10,7 +10,7 @@ export const mission6Data = {
     en: "Mission 6: The Raid on the Forester's House & Going Underground"
   },
   desc: {
-    da: "Jorden brænder i Vejle efter jernbaneaktionerne. Med blot to timers forspring før Gestapo slår til mod Skovridergården, må kontorets mapper sorteres efter farvemærkerne og flugten lægges gennem haven mod Roms Hule – før turen går til Horsens efter nyt legitimationskort mod Ørum Præstegård.",
+    da: "Efter jernbaneaktionerne bliver det for farligt at blive på Skovridergården for enden af Roms Hule, da Gestapo er meget interesserede i at få stoppet jenbanesabotagen. Kompromitterende papirer må sikres eller brændes, flugten gå i skjul, og vejen lægges over Horsens med nyt legitimationskort mod pastor Vagn Schousbos præstegård i Ørum.",
     en: "The net closes in Vejle after the railway strikes. With just two hours' warning before Gestapo raids the forester's house, office folders must be triaged by their color marks and an escape plotted toward Roms Hule — before forging a new ID card in Horsens bound for Ørum Parsonage."
   },
   hints: {

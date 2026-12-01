@@ -379,7 +379,7 @@ export function initMission6(container, char, missionData, onComplete) {
                   <option value="SALESMAN" ${state.siegRole === "SALESMAN" ? "selected" : ""}>${lang === "da" ? "Stilling: Handelsrejsende" : "Role: Traveling Salesman"}</option>
                   <option value="SURVEYOR" ${state.siegRole === "SURVEYOR" ? "selected" : ""}>${lang === "da" ? "Stilling: Landmåler" : "Role: Surveyor"}</option>
                 </select>
-                <input type="text" id="m6-sieg-alias" class="code-input" value="${state.siegAlias}" placeholder="${lang === "da" ? "Efternavn på kortet..." : "Surname on card..."}">
+                <input type="text" id="m6-sieg-alias" class="code-input" value="${state.siegAlias}" placeholder="${lang === "da" ? "Dæknavn på kortet..." : "Surname on card..."}">
                 <input type="text" id="m6-sieg-stamp" maxlength="3" class="code-input" style="max-width:135px;" value="${state.siegStamp}" placeholder="${lang === "da" ? "Stempel (3 cifre)" : "Stamp (3 digits)"}">
               </div>
             </div>
@@ -624,7 +624,7 @@ export function initMission6(container, char, missionData, onComplete) {
           : "Portrait headwear or glasses will trigger station inspection!");
       } else if (!roleOk || !aliasOk) {
         showNotice(lang === "da"
-          ? "Stilling eller efternavn på kortet passer ikke med aftalen i Ørum Præstegård."
+          ? "Stilling eller dæknavn på kortet passer ikke med aftalen i Ørum Præstegård."
           : "Occupation or surname on the card does not match the Ørum Parsonage arrangement.");
       } else {
         showNotice(lang === "da"

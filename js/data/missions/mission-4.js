@@ -10,12 +10,12 @@ export const mission4Data = {
     en: "Mission 4: The Coordinated Strike at Hatting & Tirsbæk"
   },
   desc: {
-    da: "Planen for natten er en koordineret dobbeltsprængning på slaget 00.30: Mens de 350 kg ligger klar i stenkisten under Tirsbækdæmningen, er Søncksens cykelhold sendt mod Hatting med de øvrige 50 kg for at møde en mand fra toget. Men midt i mørket vrimler landevejen pludselig med tyske soldater på natøvelse.",
+    da: "Planen for natten er en koordineret dobbeltsprængning på slaget 00.30. De 350 kg trotyl ligger klar under Tirsbækdæmningen, mens Søncksens folk er sendt til Hatting på cykel med 50 kg trotyl for at møde en kontaktperson på toget. Men da det pludselig vrimler med tyske soldater på natteøvelse, må aktionen aflyses.",
     en: "The plan for the night is a coordinated double strike at 00:30 sharp: while 350 kg waits inside the Tirsbæk culvert, Søncksen's cyclist team rides toward Hatting with the remaining 50 kg to meet a contact off the train. Suddenly, German troops on night maneuvers swarm the road."
   },
   hints: {
     da: [
-      "Trin 1: Afspil de 4 morsebostaver fra grøftekanten ét for ét eller samlet, og slå bogstaverne op i morse-nøglen for at finde kontaktmandens dæknavn, tog-løsenet og nødordren.",
+      "Trin 1: Afspil de 4 morsebostaver fra grøftekanten ét for ét eller samlet, og slå bogstaverne op i morse-nøglen for at finde kontaktmandens dæknavn, stikordet og nødordren.",
       "Trin 1 løsning: Lygten morser B-Ø-G-H (-... / ---. / --. / ....). Løfting taster BØGH og vælger Gravstenen ved Nordmuren. Siegumfeldt taster tog-stikordet PØLSEPIND og rækkefølgen: 1. Afblæs ved Hatting -> 2. Skjul ved Korning Kirkegård -> 3. Forbi Bredal før kl. 00.30. Trin 2: N -> E -> N -> NE fører op til ASSENDRUPVEJEN."
     ],
     en: [

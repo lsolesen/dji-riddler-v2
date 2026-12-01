@@ -230,7 +230,7 @@ export function initMission7(container, char, missionData, onComplete) {
 
       <p class="victory-story-lead">
         ${lang === "da"
-          ? "Fra de skjulte trotylsække i sandfilteret og de 40 meter i bælgmørke under Tirsbækdæmningen til flugten gennem Roms Hule og frihedsbudskabet i Ørum Præstegård: Dannebrog er igen gået til tops over Den Jyske Idrætsskole i Vejle, og I kan træde frem i lyset som frie mænd."
+          ? "Fra de første forberedelser og hemmelige depoter til aktionerne ved Tirsbæk-jernbanen, livet under jorden og majdagene 1945: Dannebrog går til tops over Den Jyske Idrætsskole i Vejle, og krigens mørke er endelig forbi."
           : "From the hidden TNT sacks in the sand filter and the 40-meter culvert beneath Tirsbæk to the escape into Roms Hule and the BBC broadcast at Ørum Parsonage: Dannebrog flies high above Den Jyske Idrætsskole once more, and you step forward as free men."}
       </p>
 

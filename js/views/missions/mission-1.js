@@ -69,7 +69,7 @@ export function initMission1(container, char, missionData, onComplete) {
         </div>
 
         <p class="small-instrux">${lang === "da"
-          ? "Træk to tørre sække ind i generatorovnen ud fra fugtmålingen i skovbunden og rutens samlede længde."
+          ? "Generatorovnen kræver tørt brændsel og tilstrækkelig rækkevidde til turen – sæt de to rette sække i brændkammeret, før turen går videre."
           : "Drag two dry sacks into the gasifier hopper based on forest-floor moisture and the total route distance."}</p>
 
         <div class="gasifier-rig-board">
@@ -139,7 +139,7 @@ export function initMission1(container, char, missionData, onComplete) {
         </div>
 
         <p class="small-instrux">${lang === "da"
-          ? "Klik på to sammenhængende spor fra Fitting til Kolding på kortet herunder (undgå de spor, hvor kontoret melder om tyske hundepatruljer)."
+          ? "Vælg to sammenhængende skovspor fra Fitting mod Kolding på kortet, så I kommer igennem uden at løbe ind i tyske patruljer."
           : "Tap two connected tracks from Fitting to Kolding on the map below (avoiding tracks blocked by German dog patrols)."}</p>
 
         <div class="tactical-map-frame" style="margin-bottom:10px;">

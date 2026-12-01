@@ -10,7 +10,7 @@ export const mission1Data = {
     en: "Mission 1: Producer-Gas Truck, Pinecones & Radar Bearing"
   },
   desc: {
-    da: "Under rekognosceringen nær Fitting er generatorbilen ved at løbe tør for brænde, mens tyske hundepatruljer spærrer flere af skovvejene. Senere i Kolding skal pejlingerne omsættes på generalstabskortet.",
+    da: "Under besættelsen var benzin en mangelvare, og mange biler kørte på generatorgas – men på mørke skovveje i nærheden af tyske hundepatruljer og kontrolposter kunne fugtigt brændsel eller en forkert pejling koste dyrt. Ved Fitting og Kolding skal I få vognen frem og omsætte pejlingerne rigtigt på kortet.",
     en: "During reconnaissance near Fitting, the producer-gas truck runs low on fuel while German dog patrols block several forest tracks. Later in Kolding, the bearings must be plotted on the staff map."
   },
   hints: {

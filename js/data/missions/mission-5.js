@@ -10,7 +10,7 @@ export const mission5Data = {
     en: "Mission 5: The Emergency Track, Mail Train & Pressure Charge"
   },
   desc: {
-    da: "Få døgn efter sprængningen af Tirsbækdæmningen har tyske pionerer lagt et nødspor over bruddet, og gruppen vender tilbage i mørket med en trykladning under skinnen. Engelske flyvere har forsinket aftenens togfølge – kun ved at koble jernbanefolkenes meldinger med skinneklangen og kalibrere trykskoen undgår I at ramme det civile nat-posttog.",
+    da: "Få døgn efter sprængningen af Tirsbækdæmningen har tyske tropper lagt et nødspor over de sprængte skinner. Sabotagen ved jernbanen ramte en strækning, som tyskerne brugte til troppe- og materieltransporter, men hvor almindelig togdrift også kørte. I mørket ved nødsporet skal I vurdere, hvad der kommer ad skinnerne, så aktionen ikke rammer de forkerte transporter.",
     en: "Days after the Tirsbæk embankment blast, German pioneers have laid an emergency track across the breach, and the team returns in the dark with a rail pressure charge. RAF night flyers have delayed the schedule — only by matching rail-yard notes with track acoustics and calibrating the pressure shoe will you spare the civilian mail train."
   },
   hints: {

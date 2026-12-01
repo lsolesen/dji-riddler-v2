@@ -59,7 +59,7 @@ export function initMission4(container, char, missionData, onComplete) {
           <span class="intel-dossier-title">${lang === "da" ? "BYLEDELSENS KONTAKTLISTE • TOGANKOMST VED HATTING" : "RESISTANCE CONTACT SHEET • TRAIN ARRIVAL AT HATTING"}</span>
           <ul class="intel-list">
             ${missionData.contactLedger.map((c) => `
-              <li><strong>Dæknavn ${c.alias}:</strong> ${lang === "da" ? `Mundtligt tog-løsen: <strong>"${c.trainPass}"</strong>` : `Spoken train password: <strong>"${c.trainPass}"</strong>`} — ${pick(c.protocol)}</li>
+              <li><strong>Dæknavn ${c.alias}:</strong> ${lang === "da" ? `Stikord fra toget: <strong>"${c.trainPass}"</strong>` : `Spoken train password: <strong>"${c.trainPass}"</strong>`} — ${pick(c.protocol)}</li>
             `).join("")}
           </ul>
         </div>
@@ -81,7 +81,7 @@ export function initMission4(container, char, missionData, onComplete) {
         <div class="intel-dossier field-dossier">
           <span class="intel-dossier-title">${lang === "da" ? "FELTRAPPORT • HATTING LANDEVEJ & KORNING KIRKEGÅRD" : "FIELD REPORT • HATTING ROAD & KORNING CHURCHYARD"}</span>
           <ul class="intel-list">
-            <li>${lang === "da" ? "Tyske soldater på natøvelse visiterer pludselig vejfarende ved Hatting. Fra grøftekanten afgiver kontaktmanden fra toget sit dæknavn på 4 bogstaver med afskærmet lommelampe, før han mødes kort med Søncksen til det mundtlige løsen." : "German troops on night maneuvers suddenly search travelers near Hatting. From the ditch, the train contact flashes his 4-letter alias with a hooded lamp before exchanging the spoken password with Søncksen."}</li>
+            <li>${lang === "da" ? "Tyske soldater på natøvelse visiterer pludselig vejfarende ved Hatting. Fra grøftekanten afgiver kontaktmanden fra toget sit dæknavn på 4 bogstaver med afskærmet lommelampe, før han mødes kort med Søncksen til stikordet." : "German troops on night maneuvers suddenly search travelers near Hatting. From the ditch, the train contact flashes his 4-letter alias with a hooded lamp before exchanging the spoken password with Søncksen."}</li>
             <li>${lang === "da" ? "Ved Korning Kirkegård fejer tyske billygter hen over Sydlågen og våbenhuset, mens den svære gravsten ved Nordmuren ligger i tæt skygge." : "At Korning Churchyard German headlights sweep the South Gate and porch, leaving only the heavy gravestone by the North Wall in deep shadow."}</li>
           </ul>
 
@@ -104,7 +104,7 @@ export function initMission4(container, char, missionData, onComplete) {
         </div>
 
         <p class="small-instrux">${lang === "da"
-          ? "Anfør det mundtlige løsen, som manden fra toget skal sige ved mødet, og læg cykelholdets tre nat-etaper i den rette rækkefølge inden dobbeltsprængningens klokkeslæt."
+          ? "Anfør stikordet, som manden fra toget skal sige ved mødet, hvis aktionen skal gennemføres, og læg cykelholdets tre nat-etaper i den rette rækkefølge inden dobbeltsprængningens klokkeslæt."
           : "Enter the spoken password required from the train contact, and order the cyclist team's three night stages ahead of the coordinated blast hour."}</p>
 
         <div class="sortable-list" style="margin-bottom:12px;">
@@ -122,8 +122,8 @@ export function initMission4(container, char, missionData, onComplete) {
         </div>
 
         <div class="dispatch-controls">
-          <input type="text" id="m4-trainkw-inp" class="code-input" value="${state.trainKwInput}" placeholder="${lang === "da" ? "Mundtligt løsen fra toget..." : "Spoken train password..."}">
-          <button type="button" id="btn-m4-sieg-s1" class="btn btn-primary">${lang === "da" ? "LÅS LØSEN & CYKELRUTE" : "LOCK PASSWORD & ROUTE"}</button>
+          <input type="text" id="m4-trainkw-inp" class="code-input" value="${state.trainKwInput}" placeholder="${lang === "da" ? "Stikord fra toget..." : "Spoken train password..."}">
+          <button type="button" id="btn-m4-sieg-s1" class="btn btn-primary">${lang === "da" ? "STIKORD & CYKELRUTE" : "LOCK PASSWORD & ROUTE"}</button>
         </div>
       `) : `
         <div>
@@ -132,13 +132,13 @@ export function initMission4(container, char, missionData, onComplete) {
               ? "Kontaktmanden 'Bøgh' er identificeret, og de 50 kg er registreret skjult bag gravstenen ved Nordmuren på Korning Kirkegård."
               : "Contact 'Bøgh' identified and the 50 kg logged hidden behind the North Wall gravestone at Korning Churchyard.")
             : (lang === "da"
-              ? "På tog-løsenet 'pølsepind' er Hatting afblæst, sækkene gemt ved Korning Kirkegård, og cykelholdet passerer Bredal før braget ved Tirsbæk kl. 00.30."
+              ? "Uden stikordet 'pølsepind' er Hatting afblæst, sækkene gemt ved Korning Kirkegård, og cykelholdet passerer Bredal før braget ved Tirsbæk kl. 00.30."
               : "On password 'pølsepind', Hatting is aborted, sacks hidden at Korning Churchyard, and the cyclists pass Bredal ahead of the 00:30 Tirsbæk blast.")}</p>
 
           <div class="solved-dossier-recap">
             ${isLofting
               ? (lang === "da"
-                ? `<strong>Kontakt "BØGH" (Hatting):</strong> Mundtligt tog-løsen: <strong>PØLSEPIND</strong> • Rækkefølge: 1. Afblæs ved Hatting-viadukten → 2. Skjul 50 kg ved Korning Kirkegård → 3. Cykl forbi Bredal før kl. 00.30.`
+                ? `<strong>Kontakt "BØGH" (Hatting):</strong> Stikord fra toget: <strong>PØLSEPIND</strong> • Rækkefølge: 1. Afblæs ved Hatting-viadukten → 2. Skjul 50 kg ved Korning Kirkegård → 3. Cykl forbi Bredal før kl. 00.30.`
                 : `<strong>Contact "BØGH" (Hatting):</strong> Spoken password: <strong>PØLSEPIND</strong> • Sequence: 1. Abort Hatting → 2. Hide 50 kg at Korning → 3. Pass Bredal before 00:30.`)
               : (lang === "da"
                 ? `<strong>Observation fra Hatting &amp; Korning:</strong> Morsesignal på 4 bogstaver (B-Ø-G-H) • Kun <strong>Gravstenen ved Nordmuren</strong> på Korning Kirkegård ligger i mørke.`
@@ -163,7 +163,7 @@ export function initMission4(container, char, missionData, onComplete) {
         <div class="intel-dossier">
           <span class="intel-dossier-title">${lang === "da" ? "SKOVRIDERKORT • SKRÆNTEN FRA NORDMUNDINGEN VED TIRSBAEK" : "FORESTER MAP • SLOPE FROM TIRSBAEK NORTH MOUTH"}</span>
           <p style="margin:0 0 8px 0;">${lang === "da"
-            ? "Mens cykelholdet er nået forbi Bredal, er lunten nu tændt i Tirsbæk-stenkisten! Mod syd og vest falder terrænet stejlt ned i lavningen med brombærkrat og osen fra lunten. Optræk gennem skoven:"
+            ? "Mens cykelholdet er nået forbi Bredal, er lunten nu tændt i Tirsbæk-tunellen! Mod syd og vest falder terrænet stejlt ned i lavningen med brombærkrat og osen fra lunten. Optræk gennem skoven:"
             : "With the cyclists clear of Bredal, the fuse is now lit inside the Tirsbæk culvert! South and West drop into the bramble hollow toward the smoking fuse. Ascent route through the woods:"}</p>
           <ul class="intel-list">
             <li><strong>1. stræk:</strong> Stik <strong>NORD (N)</strong> op på bøgeryggen.</li>
@@ -174,7 +174,7 @@ export function initMission4(container, char, missionData, onComplete) {
         </div>
 
         <p class="small-instrux">${lang === "da"
-          ? "Registrér opsamlingsvejen oven for skovdiget, så snart folkene fra stenkisten er kommet fri af skrænten."
+          ? "Registrér opsamlingsvejen oven for skovdiget, så snart folkene fra tunellen er kommet fri af skrænten."
           : "Log the rendezvous road above the forest dike once the culvert team clears the slope."}</p>
 
         <div class="dispatch-controls">
@@ -343,7 +343,7 @@ export function initMission4(container, char, missionData, onComplete) {
         save();
       } else if (!kwOk) {
         showNotice(lang === "da"
-          ? "Det mundtlige tog-løsen passer ikke til den kontaktmand, der morsede fra grøftekanten."
+          ? "Stikordet passer ikke til den kontaktmand, der morsede fra grøftekanten."
           : "Spoken train password does not match the contact who flashed from the ditch.");
       } else {
         showNotice(lang === "da"

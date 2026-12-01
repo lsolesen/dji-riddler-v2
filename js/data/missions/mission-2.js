@@ -10,7 +10,7 @@ export const mission2Data = {
     en: `Mission 2: "Sulphur Chalk" at Idrætsskolen & The Police Van`
   },
   desc: {
-    da: `400 kg pulverformet trotyl ankommer pr. bane som "svovlkridt". Efter aftale med forstander Svend Aage Thomsen tørlægges sandfilteret ved Nørreskoven, så kasserne kan sænkes direkte ned i kamrene i ét ubevogtet vindue, inden politiets salatfad ruller frem kl. 20.00.`,
+    da: `400 kg pulverformet trotyl ankommer med toget fra København som 'svovlkridt'. Efter aftale med forstander Svend Aage Thomsen skal sagerne gemmes sikkert omkring sandfilteret ved Nørreskoven, inden modstandsorienterede betjente henter lasten med politiets salatfad.`,
     en: `400 kg powdered TNT arrives by rail as "sulphur chalk". By arrangement with Principal Svend Aage Thomsen, the sand filter by Nørreskoven is drained so the crates can be lowered directly into the basins during a single unwatched window before the police van arrives at 20:00.`
   },
   hints: {

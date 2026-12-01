@@ -96,13 +96,13 @@ export function initMission3(container, char, missionData, onComplete) {
   container.innerHTML = `<div class="asymmetric-playfield">
     <div class="phase-card ${state.myS1Solved ? "phase-solved" : ""}">
       <div class="phase-title-bar">
-        <strong>${lang === "da" ? "TRIN 1 • STEFFENSENS SLÆDE & REBTRÆK I STENKISTEN" : "STAGE 1 • STEFFENSEN'S SLED & CULVERT ROPE HAUL"}</strong>
+        <strong>${lang === "da" ? "TRIN 1 • STEFFENSENS SLÆDE & REBTRÆK I RØRET" : "STAGE 1 • STEFFENSEN'S SLED & CULVERT ROPE HAUL"}</strong>
         ${state.myS1Solved ? `<span class="badge-ok">${lang === "da" ? "KLAR" : "READY"}</span>` : ""}
       </div>
 
       ${!state.myS1Solved ? (isLofting ? `
         <div class="intel-dossier">
-          <span class="intel-dossier-title">${lang === "da" ? "OPMÅLINGSPROFIL • STENKISTEN UNDER TIRSBAEKDÆMNINGEN (0–40 M)" : "SURVEY PROFILE • TIRSBAEK EMBANKMENT CULVERT (0–40 M)"}</span>
+          <span class="intel-dossier-title">${lang === "da" ? "OPMÅLINGSPROFIL • TUNELLEN UNDER TIRSBAEKDÆMNINGEN (0–40 M)" : "SURVEY PROFILE • TIRSBAEK EMBANKMENT CULVERT (0–40 M)"}</span>
           <ul class="intel-list">
             <li>${lang === "da" ? "Gennemløbet måler 40,0 m fra Sydmundingen (0,0 m) til Nordmundingen (40,0 m)." : "The stone passage measures 40.0 m from South Mouth (0.0 m) to North Mouth (40.0 m)."}</li>
             <li>${lang === "da" ? "<strong>Ved 8,0 meter:</strong> Støbejerns-bundrist i stenløbet – slæden skal løftes fri af risten under indtrækket." : "<strong>At 8.0 meters:</strong> Cast-iron floor grate in the invert — sled must be lifted clear of the grate."}</li>
@@ -112,11 +112,11 @@ export function initMission3(container, char, missionData, onComplete) {
         </div>
 
         <p class="small-instrux">${lang === "da"
-          ? "Opbyg slædens fire lag nedefra (Lag 1 på stenbunden) og op mod stenkistens hvælving (Lag 4) ved at trække værksteds-enhederne på plads."
+          ? "Opbyg slædens fire lag nedefra (Lag 1 på stenbunden) og op mod tunellens hvælving (Lag 4) ved at trække værksteds-enhederne på plads."
           : "Rig the sled's four tiers from the bottom floor (Tier 1) up to the stone arch (Tier 4) by dragging the workshop units into place."}</p>
 
         <div class="sled-rig-board">
-          <div class="sled-arch-cap">${lang === "da" ? "⌒ STENKISTENS HVÆLVING (LOFT)" : "⌒ CULVERT STONE ARCH (CEILING)"}</div>
+          <div class="sled-arch-cap">${lang === "da" ? "⌒ TUNELLENS HVÆLVING (LOFT)" : "⌒ CULVERT STONE ARCH (CEILING)"}</div>
           <div class="sled-stack-slots">
             ${visualTiers.map((tier) => {
               const pid = state.slots[tier.slotIdx];
@@ -134,7 +134,7 @@ export function initMission3(container, char, missionData, onComplete) {
               </div>`;
             }).join("")}
           </div>
-          <div class="sled-floor-bar">${lang === "da" ? "═══ STENKISTENS BUND (RØRGULV) ═══" : "═══ CULVERT STONE FLOOR ═══"}</div>
+          <div class="sled-floor-bar">${lang === "da" ? "═══ TUNELLENS BUND (RØRGULV) ═══" : "═══ CULVERT STONE FLOOR ═══"}</div>
         </div>
 
         <div class="dnd-staging-pool" data-sled-slot="BENCH">
@@ -261,7 +261,7 @@ export function initMission3(container, char, missionData, onComplete) {
         <div class="intel-dossier">
           <span class="intel-dossier-title">${lang === "da" ? "SPRÆNGNINGSTABEL • SIKKERHEDSTID OP AD SKRÆNTEN" : "DEMOLITION TABLE • ESCAPE WINDOW UP THE SLOPE"}</span>
           <p style="margin:0;">${lang === "da"
-            ? "Terrænkrav ved Tirsbæk: Klatringen op fra stenkisten gennem skoven kræver nøjagtigt <strong>90 sekunders brændetid</strong> fra antænding."
+            ? "Terrænkrav ved Tirsbæk: Klatringen op fra tunellen gennem skoven kræver nøjagtigt <strong>90 sekunders brændetid</strong> fra antænding."
             : "Terrain requirement at Tirsbæk: Climbing clear from the culvert through the woods requires exactly <strong>90 seconds burn time</strong> from ignition."}</p>
         </div>
 
@@ -300,7 +300,7 @@ export function initMission3(container, char, missionData, onComplete) {
         </div>
       ` : `
         <div class="intel-dossier field-dossier">
-          <span class="intel-dossier-title">${lang === "da" ? "FELTSTATUS VED STENKISTENS MUNDINGER" : "FIELD STATUS AT CULVERT MOUTHS"}</span>
+          <span class="intel-dossier-title">${lang === "da" ? "FELTSTATUS VED TUNELLENS MUNDINGER" : "FIELD STATUS AT CULVERT MOUTHS"}</span>
           <ul class="intel-list">
             <li>${lang === "da" ? "I sprængtasken ligger kun <strong>sortkrudtslunte med hvid kendetråd</strong>, lagt dobbelt omkring midtersnittet ind til krudtet." : "In the demolition pack: only <strong>black-powder fuse with white marker thread</strong>, folded double around the center slit."}</li>
             <li>${lang === "da" ? "<strong>Sydmundingen</strong> vender ud mod Strandvejen, hvor en tysk patrulje holder ved vejkanten." : "<strong>South Mouth</strong> faces Strandvejen where a German patrol stands by the roadside."}</li>
@@ -374,7 +374,7 @@ export function initMission3(container, char, missionData, onComplete) {
           ? "Tændingsplanen er låst: Rulle B (1,5 sek./cm → 60 cm for 90 sek.) med antænding ved Nordmundingen."
           : "Ignition plan locked: Spool B (1.5 sec/cm → 60 cm for 90 sec) ignited at North Mouth.")
         : (lang === "da"
-          ? "Den skårne sortkrudtslunte på 60 cm syder i mørket ved Nordmundingen – 90 sekunder til sprængning."
+          ? "Den dobbelte sortkrudtslunte er skåret til 90 sekunders brændetid ved Nordmundingen – nu gælder det om at komme hurtigt og lydløst væk i mørket."
           : "The slit 60 cm black-powder fuse hisses in the dark at the North Mouth — 90 seconds to detonation.")}</p>`}
     </div>` : ""}
   </div>`;
@@ -560,7 +560,7 @@ export function initMission3(container, char, missionData, onComplete) {
         state.maneuvers = [];
         save();
         showNotice(lang === "da"
-          ? "Manøvrernes rækkefølge eller metermål i stenkisten stemte ikke – slæden skurrede mod stenløbet og måtte trækkes ud til 0 m!"
+          ? "Manøvrernes rækkefølge eller metermål i tunellen stemte ikke – slæden skurrede mod stenløbet og måtte trækkes ud til 0 m!"
           : "Maneuver sequence or meter marks in the culvert did not match — sled scraped the stone invert and was pulled back to 0 m!");
       }
     });

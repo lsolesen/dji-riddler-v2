@@ -6,11 +6,11 @@ export const mission3Data = {
     en: "AUGUST 1944 • TIRSBAEK EMBANKMENT (20:00–22:00)"
   },
   title: {
-    da: "Mission 3: Stenkisten, Slæden & Den Skårne Lunte",
-    en: "Mission 3: The Culvert, The Sled & The Slit Fuse"
+    da: "Mission 3: Mørket under Tirsbæk-banen",
+    en: "Mission 3: In the Dark Beneath the Tirsbæk Trail"
   },
   desc: {
-    da: "Gennemløbet under den ca. 7 meter høje dæmning ved Tirsbæk er 40 meter langt. Sammen med konstruktøren Willy Steffensen rigges slæden til fra bund til top, trækkes ind gennem det bælgmørke rør med 20 meters reb i hver ende, og gøres klar med dobbelt sortkrudtslunte.",
+    da: "Under den omkring syv meter høje jernbanedæmning ved Tirsbæk fører et næsten 40 meter langt rør under jernbanen, som er stort nok til at krybe igennem på alle fire. I mørke og mudder, med vagtposter i nærheden og konstruktøren Willy Steffensen ved Siegumfeldts side, skal de 350 kg på en slæde trækkes gennem røret med reb i begge ender og gøres klar med dobbelt sortkrudtslunte.",
     en: "The stone culvert beneath the ~7-meter Tirsbæk embankment is 40 meters long. Alongside constructor Willy Steffensen, the sled is rigged bottom-to-top, hauled through the pitch-black passage with 20-meter ropes at each end, and armed with a doubled black-powder fuse."
   },
   hints: {

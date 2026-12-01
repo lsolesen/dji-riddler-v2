@@ -10,7 +10,7 @@ export const mission7Data = {
     en: "Mission 7: The Liberation Broadcast & Dannebrog at Idrætsskolen"
   },
   desc: {
-    da: "Om aftenen den 4. maj 1945 bryder London gennem støjsenderne med det historiske budskab, og næste morgen hejses Dannebrog til tops foran hovedbygningen og diskoskasteren på Den Jyske Idrætsskole, hvor fem nøglepersoner samles ved flagstangen.",
+    da: "Om aftenen den 4. maj 1945 kommer befrielsesbudskabet fra London. I dagene omkring tyskernes kapitulation markeres friheden ved Den Jyske Idrætsskole, hvor Dannebrog hejses i flagstangen foran hovedbygningen.",
     en: "On the evening of 4 May 1945 London breaks through the jamming stations with the historic liberation broadcast, and next morning Dannebrog rises before the main building and the discus-thrower statue at Den Jyske Idrætsskole as five key comrades gather by the flagpole."
   },
   hints: {

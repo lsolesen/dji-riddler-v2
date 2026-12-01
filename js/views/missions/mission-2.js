@@ -112,7 +112,7 @@ export function initMission2(container, char, missionData, onComplete) {
 
       ${!state.myS1Solved ? (isLofting ? `
         <p class="small-instrux">${lang === "da"
-          ? "Idrætsskolens biologiske sandfilter renser vandet fra svømmebassinet på kanten af Nørreskoven. Kortet herunder viser kun færdsel på selve skolen – ikke skovstien uden for hegnet. Fastlæg det ubevogtede nedfiringstidspunkt og registrér banestemplet på kassen med ægte kridt til skurets modtagerkvittering."
+          ? "På kanten af Nørreskoven ligger sandfilteret og skuret tæt op ad hverdagen på Den Jyske Idrætsskole – et sted, hvor det i virkeligheden var svært at være modstandsmand uden at vække opsigt. Find det rette tidspunkt og få styr på modtagerkvitteringen til skuret."
           : "The school's sand filter cleans pool water along the edge of Nørreskoven. The map below shows internal school activity only — not the forest path outside the fence. Set the unwatched drop time and log the stencil code of the harmless chalk crate on the shed receipt."}</p>
 
         <div class="campus-time-bar">
@@ -484,7 +484,7 @@ export function initMission2(container, char, missionData, onComplete) {
           ? "Omstillingen er låst uden om kasernen under Udryknings-journal #308. Vogn 3 rykker ud mod Nørreskoven på natkendingen: Kort grøn → Mørklagt pause → Dobbelt hvid."
           : "Switchboard locked clear of the barracks under Dispatch Journal #308. Van 3 rolls toward Nørreskoven on flash sequence: Short green → Dark pause → Double white.")
         : (lang === "da"
-          ? "På lygtesignalet bremser Vogn 3 (Journal #308) under bøgetræerne, og Mortensen og Rødkjær-Jensen læsser de 350 kg trotyl ind i salatfadet mod Tirsbæk."
+          ? "Vognen holder klar under bøgetræerne, og Mortensen og Rødkjær-Jensen læsser de 350 kg ind i salatfadet til den videre kørsel ind ad skovstien mod Tirsbæk."
           : "Answering the flash, Van 3 (Journal #308) halts beneath the beeches as Mortensen and Rødkjær-Jensen load the 350 kg TNT bound for Tirsbæk.")}</p>`}
     </div>` : ""}
   </div>`;
