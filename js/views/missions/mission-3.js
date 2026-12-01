@@ -1,17 +1,35 @@
+import "../../game-timer.js";
 import { showNotice } from "../../app.js";
 import { getLang, pick } from "../../i18n.js";
 import { deriveStageCode, renderStageLockCard, bindStageLockCard } from "../../stage-gate.js";
+
+function actionLabel(act, lang) {
+  const daMap = {
+    LIFT_GRATE: "Løft over bundrist",
+    HOLD_QUIET: "Hold fuld stilstand",
+    FREE_ROLLER: "Frigør styrerulle",
+    WEDGE_CHARGE: "Kil fast mod hvælving"
+  };
+  const enMap = {
+    LIFT_GRATE: "Lift over floor grate",
+    HOLD_QUIET: "Hold dead quiet",
+    FREE_ROLLER: "Free guide roller",
+    WEDGE_CHARGE: "Wedge against arch"
+  };
+  return (lang === "da" ? daMap : enMap)[act] || act;
+}
 
 export function initMission3(container, char, missionData, onComplete) {
   const lang = getLang();
   const s2Code = deriveStageCode(3, "CULVERT40M");
   const isLofting = char.id === "lofting";
-  const storageKey = `svovlkridt_m3_${char.id}`;
+  const storageKey = `svovlkridt_m3_v36_${char.id}`;
 
   const state = JSON.parse(localStorage.getItem(storageKey) || JSON.stringify({
-    stackOrder: ["S_TOP", "S_CROSS", "S_MAIN", "S_BASE"],
+    slots: {},
+    selectedPartId: null,
     sledMeters: 0,
-    pausedAt12: false,
+    maneuvers: [],
     myS1Solved: false,
     stage2Unlocked: false,
     spoolChoice: "A",
@@ -25,6 +43,56 @@ export function initMission3(container, char, missionData, onComplete) {
     initMission3(container, char, missionData, onComplete);
   };
 
+  const saveQuiet = () => {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+  };
+
+  const placedPartIds = Object.values(state.slots);
+  const unplacedParts = missionData.sledParts.filter((p) => !placedPartIds.includes(p.id));
+
+  const visualTiers = [
+    { slotIdx: "3", da: "LAG 4 • ØVERST (MOD HVÆLVING)", en: "TIER 4 • TOP (AGAINST ARCH)" },
+    { slotIdx: "2", da: "LAG 3 • OVERLAG", en: "TIER 3 • UPPER TIER" },
+    { slotIdx: "1", da: "LAG 2 • HOVEDLAG", en: "TIER 2 • MAIN TIER" },
+    { slotIdx: "0", da: "LAG 1 • NEDERST (MOD STENBUND)", en: "TIER 1 • BOTTOM (FLOOR BASE)" }
+  ];
+
+  const sledX = 40 + (Number(state.sledMeters) / 40) * 400;
+
+  // Fuse cutting bench geometry: 0 cm fold at x=76, 120 cm end at x=456 (width 380px for 120cm)
+  const cutMarks = [30, 45, 60, 75, 90, 105, 120];
+  const cutX = 76 + (Number(state.fuseCm) / 120) * 380;
+
+  const spoolCards = [
+    {
+      id: "A",
+      title: "Rulle A",
+      daSub: "Tjæret sort vandlunte",
+      enSub: "Tarred black water-fuse",
+      rate: "0,8 sek./cm",
+      stroke: "#2b2d30",
+      thread: "#5c6066"
+    },
+    {
+      id: "B",
+      title: "Rulle B",
+      daSub: "Sortkrudtslunte m. hvid tråd",
+      enSub: "Black-powder w/ white thread",
+      rate: "1,5 sek./cm",
+      stroke: "#262523",
+      thread: "#f5f2e8"
+    },
+    {
+      id: "C",
+      title: "Rulle C",
+      daSub: "Hurtig rød forbindelseslunte",
+      enSub: "Fast redassaulter fuse",
+      rate: "0,3 sek./cm",
+      stroke: "#8c2f27",
+      thread: "#f2b880"
+    }
+  ];
+
   container.innerHTML = `<div class="asymmetric-playfield">
     <div class="phase-card ${state.myS1Solved ? "phase-solved" : ""}">
       <div class="phase-title-bar">
@@ -34,224 +102,471 @@ export function initMission3(container, char, missionData, onComplete) {
 
       ${!state.myS1Solved ? (isLofting ? `
         <div class="intel-dossier">
-          <span class="intel-dossier-title">${lang === "da" ? "OPMÅLINGSPROFIL • TIRSBAEKDÆMNINGENS STENKISTE" : "SURVEY PROFILE • TIRSBAEK EMBANKMENT CULVERT"}</span>
+          <span class="intel-dossier-title">${lang === "da" ? "OPMÅLINGSPROFIL • STENKISTEN UNDER TIRSBAEKDÆMNINGEN (0–40 M)" : "SURVEY PROFILE • TIRSBAEK EMBANKMENT CULVERT (0–40 M)"}</span>
           <ul class="intel-list">
-            <li>${lang === "da" ? "Gennemløbets fulde længde fra syd til nord: 40 meter." : "Total culvert length south-to-north: 40 meters."}</li>
-            <li>${lang === "da" ? "12 meter inde krydser den tyske brovagts lyttepost over hvælvingen (kræver fuld stilstand under passagen)." : "At 12 meters the German sentry listening post crosses above the arch (requires a full halt)."}</li>
-            <li>${lang === "da" ? "20 meter inde løber selve hovedsporet midt over den 7 meter høje dæmning." : "At 20 meters the main rail track runs directly above the 7-meter embankment."}</li>
+            <li>${lang === "da" ? "Gennemløbet måler 40,0 m fra Sydmundingen (0,0 m) til Nordmundingen (40,0 m)." : "The stone passage measures 40.0 m from South Mouth (0.0 m) to North Mouth (40.0 m)."}</li>
+            <li>${lang === "da" ? "<strong>Ved 8,0 meter:</strong> Støbejerns-bundrist i stenløbet – slæden skal løftes fri af risten under indtrækket." : "<strong>At 8.0 meters:</strong> Cast-iron floor grate in the invert — sled must be lifted clear of the grate."}</li>
+            <li>${lang === "da" ? "<strong>Ved 12,5 meter:</strong> Tysk brovagts lyttepost oppe på dæmningen – kræver fuld stilstand i røret, mens posten passerer." : "<strong>At 12.5 meters:</strong> German bridge sentry listening post overhead — requires dead silence inside the culvert."}</li>
+            <li>${lang === "da" ? "<strong>Ved 20,0 meter:</strong> Præcis midt under hovedsporet og den 7 m høje dæmning – her kiles ladningen fast op mod hvælvingen." : "<strong>At 20.0 meters:</strong> Directly beneath the main rail line and 7 m embankment — wedge the charge tight against the arch here."}</li>
           </ul>
         </div>
 
         <p class="small-instrux">${lang === "da"
-          ? "Opbyg ladningsprofilen på slæden fra nederste bæreplan (1) til øverste tændingspunkt (4)."
-          : "Arrange the charge profile on the sled from bottom base (1) to top ignition point (4)."}</p>
+          ? "Opbyg slædens fire lag nedefra (Lag 1 på stenbunden) og op mod stenkistens hvælving (Lag 4) ved at trække værksteds-enhederne på plads."
+          : "Rig the sled's four tiers from the bottom floor (Tier 1) up to the stone arch (Tier 4) by dragging the workshop units into place."}</p>
 
-        <div class="sortable-list">
-          ${state.stackOrder.map((sid, idx) => {
-            const item = missionData.stackItems.find((x) => x.id === sid);
-            return `<div class="sortable-row">
-              <span class="sortable-rank">${idx + 1}</span>
-              <span class="sortable-label"><strong>${pick(item.label)}</strong></span>
-              <div class="sortable-arrows">
-                <button type="button" class="arrow-btn" data-move-st="${idx}" data-dir="-1" ${idx === 0 ? "disabled" : ""}>&#9650;</button>
-                <button type="button" class="arrow-btn" data-move-st="${idx}" data-dir="1" ${idx === state.stackOrder.length - 1 ? "disabled" : ""}>&#9660;</button>
-              </div>
-            </div>`;
-          }).join("")}
+        <div class="sled-rig-board">
+          <div class="sled-arch-cap">${lang === "da" ? "⌒ STENKISTENS HVÆLVING (LOFT)" : "⌒ CULVERT STONE ARCH (CEILING)"}</div>
+          <div class="sled-stack-slots">
+            ${visualTiers.map((tier) => {
+              const pid = state.slots[tier.slotIdx];
+              const pObj = missionData.sledParts.find((x) => x.id === pid);
+              return `<div class="sled-slot-zone ${pObj ? "slot-filled" : ""}" data-sled-slot="${tier.slotIdx}">
+                <span class="sled-slot-label">${lang === "da" ? tier.da : tier.en}</span>
+                <div class="sled-slot-content">
+                  ${pObj ? `
+                    <div class="dnd-crate-card ${state.selectedPartId === pObj.id ? "selected-crate" : ""}" data-drag-part="${pObj.id}">
+                      <strong>${pObj.code}</strong>
+                      <small>${pick(pObj.appearance)}</small>
+                    </div>
+                  ` : `<span class="chamber-empty-hint">${lang === "da" ? "Træk enhed hertil" : "Drop unit here"}</span>`}
+                </div>
+              </div>`;
+            }).join("")}
+          </div>
+          <div class="sled-floor-bar">${lang === "da" ? "═══ STENKISTENS BUND (RØRGULV) ═══" : "═══ CULVERT STONE FLOOR ═══"}</div>
         </div>
 
-        <div style="margin-top:12px;display:flex;justify-content:flex-end;">
-          <button type="button" id="btn-m3-loft-s1" class="btn btn-primary">${lang === "da" ? "GODKEND SLÆDELADNING" : "CONFIRM SLED STACK"}</button>
+        <div class="dnd-staging-pool" data-sled-slot="BENCH">
+          <span class="dnd-pool-title">${lang === "da" ? "KLARGJORTE ENHEDER FRA VÆRKSTEDET:" : "PREPARED WORKSHOP UNITS:"}</span>
+          <div class="dnd-cards-wrap">
+            ${unplacedParts.map((p) => `
+              <div class="dnd-crate-card ${state.selectedPartId === p.id ? "selected-crate" : ""}" data-drag-part="${p.id}">
+                <strong>${p.code}</strong>
+                <small>${pick(p.appearance)}</small>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div style="margin-top:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="btn-m3-clear-sled" class="btn btn-sm btn-muted">${lang === "da" ? "Tøm slæde" : "Clear sled"}</button>
+          <button type="button" id="btn-m3-loft-s1" class="btn btn-primary">${lang === "da" ? "FASTSPÆND SLÆDELADNING" : "LASH SLED STACK"}</button>
         </div>
       ` : `
         <div class="intel-dossier field-dossier">
-          <span class="intel-dossier-title">${lang === "da" ? "VÆRKSTEDSSKITSE • WILLY STEFFENSENS SLÆDE" : "WORKSHOP SKETCH • WILLY STEFFENSEN'S SLED"}</span>
+          <span class="intel-dossier-title">${lang === "da" ? "WILLY STEFFENSENS VÆRKSTEDSSKITSE • OPBYGNING NEDEFRA OG OP" : "WILLY STEFFENSEN'S WORKSHOP SKETCH • BOTTOM-TO-TOP RIGGING"}</span>
           <ul class="intel-list">
-            <li>${lang === "da" ? "Bundplan: Smurt hjul- og bundramme med 20 m trækreb i hver ende." : "Base level: Greased wheel & base frame with 20 m ropes at each end."}</li>
-            <li>${lang === "da" ? "Hovedlag: 200 kg tæt pakkede hovedsække for lavt tyngdepunkt." : "Main tier: 200 kg tightly packed main sacks for low center of gravity."}</li>
-            <li>${lang === "da" ? "Overlag: 150 kg tværsække presset op mod hvælvingen." : "Upper tier: 150 kg cross sacks wedged toward the arch."}</li>
-            <li>${lang === "da" ? "Toppunkt: Slagkapsel-kile med bøjle til tændsnoren." : "Top cap: Detonator wedge & fuse clip."}</li>
+            <li>${lang === "da" ? "<strong>Nederst mod stenbunden:</strong> Kraftig egetræsvange med smurte messingbøsninger og 20 m tov i hver ende." : "<strong>Bottom against stone floor:</strong> Heavy oak runner frame with greased brass bushings and 20 m ropes."}</li>
+            <li>${lang === "da" ? "<strong>Næste lag (hovedvægt):</strong> Den tunge tjærede lærredspakke med grøn sejlgarns-snøring giver lavt tyngdepunkt mod fugten." : "<strong>Second tier (main weight):</strong> Heavy tarred canvas bundle with green twine lacing keeps a low center of gravity."}</li>
+            <li>${lang === "da" ? "<strong>Tredje lag (sidefyld):</strong> Flade jutesække med hvid krydsmærkning pakkes tæt ud mod rørvæggene." : "<strong>Third tier (arch fill):</strong> Flat jute sacks with white cross markings pack tightly against the walls."}</li>
+            <li>${lang === "da" ? "<strong>Øverst mod hvælvingen:</strong> Tilskåret bøgeklods med kobberhylster og klembøjle til slagkapslen." : "<strong>Top against stone arch:</strong> Shaped beech block with copper sleeve and clamp for the detonator."}</li>
           </ul>
         </div>
 
         <p class="small-instrux">${lang === "da"
-          ? "Manøvrér slæden gennem det mørke gennemløb uden at blive hørt fra broen, og kil ladningen fast nøjagtigt under hovedsporet."
-          : "Haul the sled through the dark passage without alerting the bridge sentry, and wedge the charge directly beneath the main rails."}</p>
+          ? "Træk slæden glidende ind fra Sydmundingen (0,0 m) med skyderen herunder. Udfør de nødvendige manøvrer ved de nøjagtige metermål undervejs gennem det mørke rør, og afslut med at kile ladningen fast under sporet."
+          : "Slide the sled smoothly inward from the South Mouth (0.0 m). Execute each required maneuver at its exact meter mark in the dark tunnel, finishing by wedging the charge beneath the track."}</p>
 
-        <div class="freq-tuner-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span>${lang === "da" ? "SLÆDENS DYBDE I RØRET:" : "SLED DEPTH IN CULVERT:"}</span>
-            <span class="freq-readout">${state.sledMeters} / 40 m</span>
+        <div class="culvert-haul-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="font-family:'Special Elite',monospace;font-size:0.82rem;">${lang === "da" ? "SLÆDENS DYBDE FRA SYDMUNDINGEN:" : "SLED DEPTH FROM SOUTH MOUTH:"}</span>
+            <span id="m3-depth-readout" class="freq-readout">${Number(state.sledMeters).toFixed(1)} / 40.0 m</span>
           </div>
-          <div style="margin-top:6px;font-size:0.84rem;color:${state.pausedAt12 ? "#8ef09a" : "#e0d9c8"};">
-            ${state.pausedAt12
-              ? (lang === "da" ? "Lytteforhold: Brovagtens støvler passerede over hvælvingen uden alarm." : "Acoustics: Sentry footsteps passed overhead without alarm.")
-              : (lang === "da" ? "Lytteforhold: Skridt fra vagtposten kan høres oppe på dæmningen." : "Acoustics: Sentry footsteps echo faintly atop the embankment.")}
+
+          <svg viewBox="0 0 520 118" class="tactical-map-svg" style="background:#0e1013;border-radius:4px;border:1px solid #353941;">
+            <polygon points="20,96 95,16 425,16 500,96" fill="#232722" stroke="#474d44" stroke-width="1.5"/>
+            <line x1="92" y1="14" x2="428" y2="14" stroke="#9c9584" stroke-width="3" stroke-dasharray="6 4"/>
+
+            <rect x="40" y="58" width="440" height="36" fill="#181b20" stroke="#6d6759" stroke-width="2"/>
+            <text x="42" y="52" font-size="8.5" fill="#b8b0a0" font-family="monospace">${lang === "da" ? "Syd (0m)" : "South (0m)"}</text>
+            <text x="432" y="52" font-size="8.5" fill="#b8b0a0" font-family="monospace">${lang === "da" ? "Nord (40m)" : "North (40m)"}</text>
+
+            <line id="m3-rope-south" x1="40" y1="79" x2="${sledX}" y2="79" stroke="#a38b60" stroke-width="2" stroke-dasharray="3 2"/>
+            <line id="m3-rope-north" x1="${sledX + 40}" y1="79" x2="480" y2="79" stroke="#a38b60" stroke-width="2" stroke-dasharray="3 2"/>
+
+            <g id="m3-sled-svg-group" transform="translate(${sledX}, 64)">
+              <rect x="0" y="4" width="40" height="18" rx="2" fill="#8a6d3b" stroke="#fce18b" stroke-width="1.5"/>
+              <rect x="5" y="0" width="30" height="7" rx="1" fill="#5e4b2b"/>
+              <circle cx="8" cy="24" r="3.5" fill="#d4af37"/>
+              <circle cx="32" cy="24" r="3.5" fill="#d4af37"/>
+            </g>
+
+            ${[0, 10, 20, 30, 40].map((m) => {
+              const tx = 40 + (m / 40) * 440;
+              return `<line x1="${tx}" y1="94" x2="${tx}" y2="100" stroke="#7c7565" stroke-width="1.5"/>`;
+            }).join("")}
+          </svg>
+
+          <div class="culvert-slider-wrap">
+            <input type="range" id="m3-haul-slider" class="culvert-range-slider" min="0" max="40" step="0.5" value="${state.sledMeters}">
+            <div class="culvert-scale-labels">
+              <span>0 m</span><span>10 m</span><span>20 m</span><span>30 m</span><span>40 m</span>
+            </div>
           </div>
-          <div class="dispatch-controls" style="margin-top:10px;">
-            <button type="button" class="btn btn-sm btn-muted" data-haul="4">+4 m</button>
-            <button type="button" class="btn btn-sm btn-muted" data-haul="2">+2 m</button>
-            <button type="button" class="btn btn-sm btn-muted" data-haul="-2">-2 m</button>
-            <button type="button" class="btn btn-sm btn-primary" id="btn-m3-pause">${lang === "da" ? "Hold fuld stilstand" : "Hold dead quiet"}</button>
-            <button type="button" class="btn btn-sm btn-muted" id="btn-m3-reset-haul">${lang === "da" ? "Træk ud til 0 m" : "Pull back to 0 m"}</button>
+
+          <div class="maneuver-grid">
+            <button type="button" class="btn btn-sm btn-muted" data-maneuver="LIFT_GRATE">${lang === "da" ? "1. Løft over bundrist" : "1. Lift over floor grate"}</button>
+            <button type="button" class="btn btn-sm btn-muted" data-maneuver="HOLD_QUIET">${lang === "da" ? "2. Hold fuld stilstand" : "2. Hold dead quiet"}</button>
+            <button type="button" class="btn btn-sm btn-muted" data-maneuver="FREE_ROLLER">${lang === "da" ? "3. Frigør styrerulle" : "3. Free guide roller"}</button>
+            <button type="button" class="btn btn-sm btn-primary" id="btn-m3-wedge">${lang === "da" ? "4. Kil fast mod hvælving" : "4. Wedge against arch"}</button>
+          </div>
+
+          <div class="seq-log-box" id="m3-seq-log">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span>${lang === "da" ? "Udførte træk i røret:" : "Logged tunnel moves:"}
+                <strong>${state.maneuvers.length
+                  ? state.maneuvers.map((m) => `[${Number(m.meter).toFixed(1)} m: ${actionLabel(m.action, lang)}]`).join(" → ")
+                  : (lang === "da" ? "(ingen endnu – står ved Sydmundingen)" : "(none yet — at South Mouth)")}</strong>
+              </span>
+              <button type="button" id="btn-m3-reset-seq" class="btn btn-sm btn-muted">${lang === "da" ? "↺ Start forfra (0 m)" : "↺ Reset to 0 m"}</button>
+            </div>
           </div>
         </div>
+      `) : `
+        <div>
+          <p class="solved-note">${isLofting
+            ? (lang === "da"
+              ? "Slædens fire lag er fastspændt fra egetræsvangen i bunden til slagkapsel-klodsen øverst."
+              : "All four sled tiers are lashed from the bottom oak runner frame to the top detonator block.")
+            : (lang === "da"
+              ? "Slæden blev løftet over risten ved 8,0 m, holdt i ro under lytteposten ved 12,5 m og kilet fast ved 20,0 m midt under hovedsporet."
+              : "Sled lifted over the grate at 8.0 m, held silent beneath the sentry at 12.5 m, and wedged at 20.0 m under the main track.")}</p>
 
-        <div style="margin-top:12px;display:flex;justify-content:flex-end;">
-          <button type="button" id="btn-m3-sieg-s1" class="btn btn-primary">${lang === "da" ? "KIL SLÆDEN FAST HER" : "WEDGE SLED IN PLACE"}</button>
+          <div class="solved-dossier-recap">
+            ${isLofting
+              ? (lang === "da"
+                ? "<strong>Opmålingsprofil (0–40 m fra Syd):</strong> 8,0 m: Støbejerns-bundrist (løft slæden) • 12,5 m: Brovagtens lyttepost (hold fuld stilstand) • 20,0 m: Midt under hovedsporet (kil fast mod hvælving)."
+                : "<strong>Culvert Survey (0–40 m from South):</strong> 8.0 m: Floor grate (lift sled) • 12.5 m: Sentry post (hold quiet) • 20.0 m: Main track centerline (wedge against arch).")
+              : (lang === "da"
+                ? "<strong>Willy Steffensens opbygning (nedefra og op):</strong> Lag 1 (Bund): Egetræsvange m. messingbøsninger • Lag 2: Tjæret lærred m. grøn snøring • Lag 3: Flade jutesække m. hvidt kryds • Lag 4 (Top): Bøgeklods m. kobberhylster."
+                : "<strong>Willy Steffensen's stack (bottom to top):</strong> Tier 1: Oak frame w/ brass bushings • Tier 2: Tarred canvas w/ green twine • Tier 3: Flat jute w/ white cross • Tier 4: Beech block w/ copper sleeve.")}
+            ${!state.stage2Unlocked ? `<div style="margin-top:6px;">
+              <button type="button" id="btn-m3-reopen-s1" class="reopen-link-btn">${lang === "da" ? "Åbn Trin 1-detaljer igen" : "Reopen Stage 1 view"}</button>
+            </div>` : ""}
+          </div>
         </div>
-      `) : `<p class="solved-note">${lang === "da"
-        ? "Slæden med de 350 kg står kilet fast i stenkisten lige under jernbanesporet."
-        : "The 350 kg sled stands wedged inside the culvert directly beneath the railway track."}</p>`}
+      `}
     </div>
 
     ${renderStageLockCard(3, state.myS1Solved, state.stage2Unlocked, s2Code, char.id, lang)}
 
     ${state.myS1Solved && state.stage2Unlocked ? `<div class="phase-card fade-in ${state.myS2Solved ? "phase-solved" : ""}" style="margin-top:14px;">
       <div class="phase-title-bar">
-        <strong>${lang === "da" ? "TRIN 2 • LUNTETABEL, LÆNGDE & FLUGTMUNDING" : "STAGE 2 • FUSE BURN TABLE, LENGTH & EXIT MOUTH"}</strong>
+        <strong>${lang === "da" ? "TRIN 2 • LUNTETABEL, SKÆREBRÆT & FLUGTMUNDING" : "STAGE 2 • FUSE SPOOL, CUTTING BENCH & EXIT MOUTH"}</strong>
         ${state.myS2Solved ? `<span class="badge-ok">${lang === "da" ? "LØST" : "SOLVED"}</span>` : ""}
       </div>
 
       ${!state.myS2Solved ? (isLofting ? `
         <div class="intel-dossier">
-          <span class="intel-dossier-title">${lang === "da" ? "SPRÆNGNINGSTABEL • LUNTETYPER & SIKKERHEDSTID" : "DEMOLITION TABLE • FUSE RATES & SAFETY WINDOW"}</span>
-          <ul class="intel-list">
-            <li><strong>Rulle A (Tjæret vandlunte):</strong> 0,8 sek. pr. cm</li>
-            <li><strong>Rulle B (Sortkrudtslunte m. hvid kendetråd):</strong> 1,5 sek. pr. cm</li>
-            <li><strong>Rulle C (Hurtig forbindelseslunte):</strong> 0,3 sek. pr. cm</li>
-            <li>${lang === "da" ? "Terrænkrav ved Tirsbæk: Skrænten kræver nøjagtigt 90 sekunders brændetid fra antænding." : "Terrain requirement at Tirsbæk: Slope climb requires exactly 90 seconds burn time."}</li>
-          </ul>
+          <span class="intel-dossier-title">${lang === "da" ? "SPRÆNGNINGSTABEL • SIKKERHEDSTID OP AD SKRÆNTEN" : "DEMOLITION TABLE • ESCAPE WINDOW UP THE SLOPE"}</span>
+          <p style="margin:0;">${lang === "da"
+            ? "Terrænkrav ved Tirsbæk: Klatringen op fra stenkisten gennem skoven kræver nøjagtigt <strong>90 sekunders brændetid</strong> fra antænding."
+            : "Terrain requirement at Tirsbæk: Climbing clear from the culvert through the woods requires exactly <strong>90 seconds burn time</strong> from ignition."}</p>
         </div>
 
         <p class="small-instrux">${lang === "da"
-          ? "Registrér den benyttede lunterulle og antændingsmunding i aktionsplanen."
-          : "Record the active fuse spool and ignition mouth in the operation plan."}</p>
+          ? "Vælg den benyttede lunterulle herunder samt hvilken rørmunding tændholdet benytter:"
+          : "Select the active fuse spool below and mark which culvert mouth the ignition team uses:"}</p>
 
-        <div class="dispatch-controls">
-          <select id="m3-loft-spool" class="room-select">
-            <option value="A" ${state.spoolChoice === "A" ? "selected" : ""}>Rulle A</option>
-            <option value="B" ${state.spoolChoice === "B" ? "selected" : ""}>Rulle B</option>
-            <option value="C" ${state.spoolChoice === "C" ? "selected" : ""}>Rulle C</option>
-          </select>
-          <select id="m3-loft-mouth" class="room-select">
-            <option value="SOUTH" ${state.mouthChoice === "SOUTH" ? "selected" : ""}>${lang === "da" ? "Sydmundingen" : "South Mouth"}</option>
-            <option value="NORTH" ${state.mouthChoice === "NORTH" ? "selected" : ""}>${lang === "da" ? "Nordmundingen" : "North Mouth"}</option>
-          </select>
+        <div class="spool-cards-grid">
+          ${spoolCards.map((sp) => `
+            <button type="button" class="spool-visual-card ${state.spoolChoice === sp.id ? "selected-spool" : ""}" data-spool-pick="${sp.id}">
+              <svg viewBox="0 0 110 66" style="width:96px;height:56px;display:block;margin:0 auto 5px auto;">
+                <rect x="18" y="8" width="74" height="8" rx="2" fill="#8b6f47" stroke="#3b2f1e" stroke-width="1.5"/>
+                <rect x="18" y="50" width="74" height="8" rx="2" fill="#8b6f47" stroke="#3b2f1e" stroke-width="1.5"/>
+                ${[20, 27, 34, 41].map((yy) => `
+                  <line x1="26" y1="${yy}" x2="84" y2="${yy}" stroke="${sp.stroke}" stroke-width="5" stroke-linecap="round"/>
+                  <line x1="28" y1="${yy}" x2="82" y2="${yy}" stroke="${sp.thread}" stroke-width="1.4" stroke-dasharray="4 4"/>
+                `).join("")}
+              </svg>
+              <strong style="font-family:'Special Elite',monospace;font-size:0.86rem;display:block;color:#fce18b;">${sp.title} (${sp.rate})</strong>
+              <small style="font-size:0.74rem;color:#d6d0c0;">${lang === "da" ? sp.daSub : sp.enSub}</small>
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="mouth-toggle-grid">
+          <button type="button" class="mouth-portal-btn ${state.mouthChoice === "SOUTH" ? "selected-mouth" : ""}" data-loft-mouth="SOUTH">
+            <span>⌒</span> ${lang === "da" ? "Sydmundingen (mod Strandvejen)" : "South Mouth (Strandvejen)"}
+          </button>
+          <button type="button" class="mouth-portal-btn ${state.mouthChoice === "NORTH" ? "selected-mouth" : ""}" data-loft-mouth="NORTH">
+            <span>⌒</span> ${lang === "da" ? "Nordmundingen (mod Tirsbæk Skov)" : "North Mouth (Tirsbæk Woods)"}
+          </button>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;">
           <button type="button" id="btn-m3-s2-loft" class="btn btn-primary">${lang === "da" ? "GODKEND TÆNDINGSPLAN" : "APPROVE IGNITION PLAN"}</button>
         </div>
       ` : `
         <div class="intel-dossier field-dossier">
           <span class="intel-dossier-title">${lang === "da" ? "FELTSTATUS VED STENKISTENS MUNDINGER" : "FIELD STATUS AT CULVERT MOUTHS"}</span>
           <ul class="intel-list">
-            <li>${lang === "da" ? "I sprængtasken ligger kun sortkrudtslunte med hvid kendetråd, bøjet på midten og skåret ind til krudtet." : "In the pack: black-powder fuse with white marker thread, folded at midpoint and slit to the powder."}</li>
-            <li>${lang === "da" ? "Sydmundingen vender ud mod Strandvejen, hvor en tysk patrulje holder ved vejkanten." : "South Mouth faces Strandvejen where a German patrol stands by the roadside."}</li>
-            <li>${lang === "da" ? "Nordmundingen fører direkte ind i Tirsbæk Skov, hvor møllelågen står ulåst." : "North Mouth leads directly into Tirsbæk Woods where the mill gate stands unlocked."}</li>
+            <li>${lang === "da" ? "I sprængtasken ligger kun <strong>sortkrudtslunte med hvid kendetråd</strong>, lagt dobbelt omkring midtersnittet ind til krudtet." : "In the demolition pack: only <strong>black-powder fuse with white marker thread</strong>, folded double around the center slit."}</li>
+            <li>${lang === "da" ? "<strong>Sydmundingen</strong> vender ud mod Strandvejen, hvor en tysk patrulje holder ved vejkanten." : "<strong>South Mouth</strong> faces Strandvejen where a German patrol stands by the roadside."}</li>
+            <li>${lang === "da" ? "<strong>Nordmundingen</strong> fører direkte ind i Tirsbæk Skov, hvor møllelågen står ulåst." : "<strong>North Mouth</strong> leads directly into Tirsbæk Woods where the mill gate stands unlocked."}</li>
           </ul>
         </div>
 
         <p class="small-instrux">${lang === "da"
-          ? "Afskær hver streng af den dobbelte lunte til den krævede brændetid, og antænd ved den frie rørmunding."
-          : "Cut each leg of the doubled fuse for the required burn duration and ignite at the clear culvert mouth."}</p>
+          ? "Klik på målebåndets snit-mærke herunder for at skære begge strenge af den dobbelte lunte i nøjagtig længde, og vælg den frie rørmunding til antænding."
+          : "Tap the ruler's cut mark below to trim both legs of the doubled fuse to exact length, and select the clear culvert mouth for ignition."}</p>
 
-        <div class="slider-pair">
-          <label>${lang === "da" ? "Afskåret luntelængde (fra midtersnit):" : "Cut fuse length (from center slit):"} <strong>${state.fuseCm} cm</strong>
-            <input type="range" id="m3-cm-slider" min="30" max="120" step="5" value="${state.fuseCm}">
-          </label>
+        <div class="fuse-cutting-bench">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span style="font-family:'Special Elite',monospace;font-size:0.8rem;color:#e5decb;">
+              ${lang === "da" ? "SKÆREBRÆT • DOBBELTLUNTE FRA MIDTERSNIT:" : "CUTTING BOARD • DOUBLED FUSE FROM SLIT:"}
+            </span>
+            <span class="freq-readout" style="font-size:1.15rem;">✂ ${state.fuseCm} cm</span>
+          </div>
+
+          <svg viewBox="0 0 490 108" class="tactical-map-svg" style="background:#111317;border-radius:4px;border:1px solid #383d46;">
+            <!-- Messing-målebånd i bunden -->
+            <rect x="64" y="76" width="406" height="24" rx="2" fill="#8b7344" stroke="#4d3d1f" stroke-width="1.5"/>
+            ${[0, 15, 30, 45, 60, 75, 90, 105, 120].map((cm) => {
+              const mx = 76 + (cm / 120) * 380;
+              return `<g>
+                <line x1="${mx}" y1="76" x2="${mx}" y2="${cm % 30 === 0 ? 87 : 83}" stroke="#1d1810" stroke-width="1.6"/>
+                ${cm % 30 === 0 ? `<text x="${mx}" y="96" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#18130c" font-family="monospace">${cm}cm</text>` : ""}
+              </g>`;
+            }).join("")}
+
+            <!-- Afskåret grå rest til højre for kniven -->
+            <line x1="${cutX}" y1="30" x2="456" y2="30" stroke="#343840" stroke-width="6" stroke-dasharray="4 4"/>
+            <line x1="${cutX}" y1="54" x2="456" y2="54" stroke="#343840" stroke-width="6" stroke-dasharray="4 4"/>
+
+            <!-- Aktiv sortkrudtslunte med hvid kendetråd lagt i U-bøjning (midtersnit til venstre ved x=76) -->
+            <path d="M ${cutX} 30 L 82 30 Q 62 42 82 54 L ${cutX} 54" fill="none" stroke="#252422" stroke-width="7.5" stroke-linecap="round"/>
+            <path d="M ${cutX} 30 L 82 30 Q 62 42 82 54 L ${cutX} 54" fill="none" stroke="#f5f1e4" stroke-width="1.6" stroke-dasharray="5 5"/>
+
+            <!-- Gnist/snit ved ombøjningen (0 cm) -->
+            <circle cx="71" cy="42" r="5" fill="#e05347" stroke="#fce18b" stroke-width="1.5"/>
+            <text x="36" y="45" text-anchor="middle" font-size="8.2" fill="#fce18b" font-family="monospace">${lang === "da" ? " Tændsnit" : "Slit"}</text>
+
+            <!-- Flytbar kniv / snitlinje ved state.fuseCm -->
+            <line x1="${cutX}" y1="12" x2="${cutX}" y2="75" stroke="#ff595e" stroke-width="2.2" stroke-dasharray="3 2"/>
+            <polygon points="${cutX - 6},8 ${cutX + 6},8 ${cutX},18" fill="#fce18b"/>
+          </svg>
+
+          <div class="fuse-notch-btn-row">
+            ${cutMarks.map((cm) => `
+              <button type="button" class="fuse-cut-mark-btn ${Number(state.fuseCm) === cm ? "active-cut" : ""}" data-cut-cm="${cm}">
+                ✂ ${cm} cm
+              </button>
+            `).join("")}
+          </div>
         </div>
 
-        <div class="dispatch-controls" style="margin-top:10px;">
-          <select id="m3-sieg-mouth" class="room-select">
-            <option value="SOUTH" ${state.mouthChoice === "SOUTH" ? "selected" : ""}>${lang === "da" ? "Tænd ved Sydmundingen" : "Ignite at South Mouth"}</option>
-            <option value="NORTH" ${state.mouthChoice === "NORTH" ? "selected" : ""}>${lang === "da" ? "Tænd ved Nordmundingen" : "Ignite at North Mouth"}</option>
-          </select>
+        <div class="mouth-toggle-grid">
+          <button type="button" class="mouth-portal-btn ${state.mouthChoice === "SOUTH" ? "selected-mouth" : ""}" data-sieg-mouth="SOUTH">
+            <span>🔥</span> ${lang === "da" ? "Tænd ved Sydmundingen" : "Ignite at South Mouth"}
+          </button>
+          <button type="button" class="mouth-portal-btn ${state.mouthChoice === "NORTH" ? "selected-mouth" : ""}" data-sieg-mouth="NORTH">
+            <span>🔥</span> ${lang === "da" ? "Tænd ved Nordmundingen" : "Ignite at North Mouth"}
+          </button>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;">
           <button type="button" id="btn-m3-s2-sieg" class="btn btn-primary">${lang === "da" ? "STRYG TÆNDSTIKKEN" : "STRIKE MATCH"}</button>
         </div>
-      `) : `<p class="solved-note">${lang === "da"
-        ? "Den skårne sortkrudtslunte på 60 cm syder i mørket ved Nordmundingen – 90 sekunder til sprængning."
-        : "The slit 60 cm black-powder fuse hisses in the dark at the North Mouth — 90 seconds to detonation."}</p>`}
+      `) : `<p class="solved-note">${isLofting
+        ? (lang === "da"
+          ? "Tændingsplanen er låst: Rulle B (1,5 sek./cm → 60 cm for 90 sek.) med antænding ved Nordmundingen."
+          : "Ignition plan locked: Spool B (1.5 sec/cm → 60 cm for 90 sec) ignited at North Mouth.")
+        : (lang === "da"
+          ? "Den skårne sortkrudtslunte på 60 cm syder i mørket ved Nordmundingen – 90 sekunder til sprængning."
+          : "The slit 60 cm black-powder fuse hisses in the dark at the North Mouth — 90 seconds to detonation.")}</p>`}
     </div>` : ""}
   </div>`;
 
-  container.querySelectorAll("[data-move-st]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const idx = Number(btn.getAttribute("data-move-st"));
-      const dir = Number(btn.getAttribute("data-dir"));
-      const target = idx + dir;
-      if (target >= 0 && target < state.stackOrder.length) {
-        const copy = [...state.stackOrder];
-        const tmp = copy[idx];
-        copy[idx] = copy[target];
-        copy[target] = tmp;
-        state.stackOrder = copy;
-        save();
+  // Reopen Stage 1 button
+  const reopenBtn = container.querySelector("#btn-m3-reopen-s1");
+  if (reopenBtn) {
+    reopenBtn.addEventListener("click", () => {
+      state.myS1Solved = false;
+      save();
+    });
+  }
+
+  // Stage 1: Lofting Bottom-Up Sled Drag & Drop + Tap Fallback
+  const assignPartToSlot = (partId, targetSlot) => {
+    if (!partId || !targetSlot) return;
+    Object.keys(state.slots).forEach((k) => {
+      if (state.slots[k] === partId) delete state.slots[k];
+    });
+    if (targetSlot !== "BENCH") {
+      state.slots[targetSlot] = partId;
+    }
+    state.selectedPartId = null;
+    save();
+  };
+
+  container.querySelectorAll("[data-drag-part]").forEach((card) => {
+    card.addEventListener("pointerdown", (e) => {
+      if (e.button && e.button !== 0) return;
+      const partId = card.getAttribute("data-drag-part");
+      const startX = e.clientX;
+      const startY = e.clientY;
+      let dragging = false;
+      let ghost = null;
+
+      const clearHovers = () => {
+        container.querySelectorAll("[data-sled-slot]").forEach((z) => z.classList.remove("drag-hover"));
+      };
+
+      const findSlotAt = (x, y) => {
+        const el = document.elementFromPoint(x, y);
+        return el ? el.closest("[data-sled-slot]") : null;
+      };
+
+      const onMove = (ev) => {
+        const dist = Math.hypot(ev.clientX - startX, ev.clientY - startY);
+        if (!dragging && dist > 7) {
+          dragging = true;
+          ghost = document.createElement("div");
+          ghost.className = "dnd-floating-ghost";
+          ghost.textContent = `⚙ ${partId}`;
+          document.body.appendChild(ghost);
+        }
+        if (dragging && ghost) {
+          ev.preventDefault();
+          ghost.style.left = `${ev.clientX}px`;
+          ghost.style.top = `${ev.clientY}px`;
+          clearHovers();
+          const z = findSlotAt(ev.clientX, ev.clientY);
+          if (z) z.classList.add("drag-hover");
+        }
+      };
+
+      const onUp = (ev) => {
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+        window.removeEventListener("pointercancel", onUp);
+        clearHovers();
+        if (ghost) ghost.remove();
+
+        if (dragging) {
+          const z = findSlotAt(ev.clientX, ev.clientY);
+          if (z) {
+            assignPartToSlot(partId, z.getAttribute("data-sled-slot"));
+          }
+        } else {
+          state.selectedPartId = state.selectedPartId === partId ? null : partId;
+          save();
+        }
+      };
+
+      window.addEventListener("pointermove", onMove, { passive: false });
+      window.addEventListener("pointerup", onUp);
+      window.addEventListener("pointercancel", onUp);
+    });
+  });
+
+  container.querySelectorAll("[data-sled-slot]").forEach((slotEl) => {
+    slotEl.addEventListener("click", (e) => {
+      if (e.target.closest("[data-drag-part]")) return;
+      if (state.selectedPartId) {
+        assignPartToSlot(state.selectedPartId, slotEl.getAttribute("data-sled-slot"));
       }
     });
   });
 
+  const clrSledBtn = container.querySelector("#btn-m3-clear-sled");
+  if (clrSledBtn) {
+    clrSledBtn.addEventListener("click", () => {
+      state.slots = {};
+      state.selectedPartId = null;
+      save();
+    });
+  }
+
   const loftS1 = container.querySelector("#btn-m3-loft-s1");
   if (loftS1) {
     loftS1.addEventListener("click", () => {
-      const ok = missionData.correctStackOrder.every((id, i) => state.stackOrder[i] === id);
+      const ok = missionData.correctBottomUpOrder.every((expectedId, idx) => state.slots[String(idx)] === expectedId);
       if (ok) {
         state.myS1Solved = true;
         save();
       } else {
         showNotice(lang === "da"
-          ? "Slædens opbygning er ustabil – lagene svarer ikke til konstruktionen."
-          : "Sled stack is unstable — layers do not match the workshop design.");
+          ? "Slædens lag fra stenbund (Lag 1) til hvælving (Lag 4) stemmer ikke med konstruktionen."
+          : "Sled tiers from floor base (Tier 1) to stone arch (Tier 4) do not match the workshop design.");
       }
     });
   }
 
-  container.querySelectorAll("[data-haul]").forEach((btn) => {
+  // Stage 1: Siegumfeldt Smooth Gliding Range Slider
+  const haulSlider = container.querySelector("#m3-haul-slider");
+  const depthReadout = container.querySelector("#m3-depth-readout");
+  const sledGroup = container.querySelector("#m3-sled-svg-group");
+  const ropeSouth = container.querySelector("#m3-rope-south");
+  const ropeNorth = container.querySelector("#m3-rope-north");
+
+  if (haulSlider) {
+    haulSlider.addEventListener("input", () => {
+      const val = Number(haulSlider.value);
+      state.sledMeters = val;
+      if (depthReadout) depthReadout.textContent = `${val.toFixed(1)} / 40.0 m`;
+      const xPos = 40 + (val / 40) * 400;
+      if (sledGroup) sledGroup.setAttribute("transform", `translate(${xPos}, 64)`);
+      if (ropeSouth) ropeSouth.setAttribute("x2", String(xPos));
+      if (ropeNorth) ropeNorth.setAttribute("x1", String(xPos + 40));
+    });
+    haulSlider.addEventListener("change", () => {
+      saveQuiet();
+    });
+  }
+
+  container.querySelectorAll("[data-maneuver]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const delta = Number(btn.getAttribute("data-haul"));
-      const next = Math.max(0, Math.min(40, state.sledMeters + delta));
-      if (state.sledMeters < 12 && next > 12 && !state.pausedAt12) {
-        state.sledMeters = 0;
-        state.pausedAt12 = false;
-        save();
+      const act = btn.getAttribute("data-maneuver");
+      if (state.maneuvers.length >= 5) {
         showNotice(lang === "da"
-          ? "Hjulenes skurren gik gennem hvælvingen under lytteposten – slæden måtte trækkes tilbage til 0 m."
-          : "Wheel noise echoed right beneath the listening post — sled pulled back to 0 m.");
+          ? "For mange manøvrer i røret – nulstil trækket til 0 m og prøv rækkefølgen forfra."
+          : "Too many maneuvers logged — reset to 0 m and run the sequence cleanly.");
         return;
       }
-      state.sledMeters = next;
+      state.maneuvers = [...state.maneuvers, { action: act, meter: Number(state.sledMeters) }];
       save();
     });
   });
 
-  const pauseBtn = container.querySelector("#btn-m3-pause");
-  if (pauseBtn) {
-    pauseBtn.addEventListener("click", () => {
-      if (state.sledMeters === missionData.pauseMeter) {
-        state.pausedAt12 = true;
-        save();
-        showNotice(lang === "da" ? "Stilstand på stedet – brovagtens støvler fjernede sig over dæmningen." : "Dead quiet — sentry footsteps faded across the embankment.", "success");
-      } else {
-        showNotice(lang === "da" ? "Ingen lyttepost over dette metermål i røret." : "No listening post directly above this meter mark.");
-      }
+  const resetSeqBtn = container.querySelector("#btn-m3-reset-seq");
+  if (resetSeqBtn) {
+    resetSeqBtn.addEventListener("click", () => {
+      state.sledMeters = 0;
+      state.maneuvers = [];
+      save();
     });
   }
 
-  const rstHaul = container.querySelector("#btn-m3-reset-haul");
-  if (rstHaul) rstHaul.addEventListener("click", () => { state.sledMeters = 0; state.pausedAt12 = false; save(); });
+  const wedgeBtn = container.querySelector("#btn-m3-wedge");
+  if (wedgeBtn) {
+    wedgeBtn.addEventListener("click", () => {
+      const cps = missionData.culvertCheckpoints;
+      const step1Ok = state.maneuvers.length === 2 &&
+        state.maneuvers[0].action === cps[0].action &&
+        Math.abs(state.maneuvers[0].meter - cps[0].meter) <= cps[0].tolerance;
+      const step2Ok = state.maneuvers.length === 2 &&
+        state.maneuvers[1].action === cps[1].action &&
+        Math.abs(state.maneuvers[1].meter - cps[1].meter) <= cps[1].tolerance;
+      const finalMeterOk = Math.abs(Number(state.sledMeters) - cps[2].meter) <= cps[2].tolerance;
 
-  const siegS1 = container.querySelector("#btn-m3-sieg-s1");
-  if (siegS1) {
-    siegS1.addEventListener("click", () => {
-      if (state.pausedAt12 && state.sledMeters === missionData.targetMeter) {
+      if (step1Ok && step2Ok && finalMeterOk) {
         state.myS1Solved = true;
         save();
       } else {
+        state.sledMeters = 0;
+        state.maneuvers = [];
+        save();
         showNotice(lang === "da"
-          ? "Ladningen står endnu ikke sikkert og uopdaget midt under hovedsporet."
-          : "Charge is not yet positioned safely beneath the main track.");
+          ? "Manøvrernes rækkefølge eller metermål i stenkisten stemte ikke – slæden skurrede mod stenløbet og måtte trækkes ud til 0 m!"
+          : "Maneuver sequence or meter marks in the culvert did not match — sled scraped the stone invert and was pulled back to 0 m!");
       }
     });
   }
 
+  // Stage 2 Gate
   bindStageLockCard(container, 3, state.myS1Solved, state.stage2Unlocked, s2Code, () => {
     state.stage2Unlocked = true;
     save();
@@ -259,34 +574,60 @@ export function initMission3(container, char, missionData, onComplete) {
     showNotice(lang === "da" ? "Feltkoden er ufuldstændig eller ukorrekt." : "Field code incomplete or invalid.");
   });
 
+  // Stage 2: Løfting Visual Spool Cards & Culvert Portal Buttons
+  container.querySelectorAll("[data-spool-pick]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.spoolChoice = btn.getAttribute("data-spool-pick");
+      save();
+    });
+  });
+
+  container.querySelectorAll("[data-loft-mouth]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.mouthChoice = btn.getAttribute("data-loft-mouth");
+      save();
+    });
+  });
+
   const loftS2 = container.querySelector("#btn-m3-s2-loft");
   if (loftS2) {
     loftS2.addEventListener("click", () => {
-      state.spoolChoice = container.querySelector("#m3-loft-spool").value;
-      state.mouthChoice = container.querySelector("#m3-loft-mouth").value;
       if (state.spoolChoice === missionData.correctSpool && state.mouthChoice === missionData.correctMouth) {
         state.myS2Solved = true;
         save();
       } else {
-        showNotice(lang === "da" ? "Lunterulle eller antændingsmunding stemmer ikke med forholdene ved dæmningen." : "Fuse spool or ignition mouth does not match field conditions.");
+        showNotice(lang === "da"
+          ? "Lunterulle eller antændingsmunding stemmer ikke med forholdene ved dæmningen."
+          : "Fuse spool or ignition mouth does not match field conditions.");
       }
     });
   }
 
-  const cmSl = container.querySelector("#m3-cm-slider");
-  if (cmSl) cmSl.addEventListener("input", () => { state.fuseCm = Number(cmSl.value); save(); });
+  // Stage 2: Siegumfeldt Tactile Fuse Cutting Bench + Portal Buttons (NO SLIDERS / NO DROPDOWNS!)
+  container.querySelectorAll("[data-cut-cm]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.fuseCm = Number(btn.getAttribute("data-cut-cm"));
+      save();
+    });
+  });
+
+  container.querySelectorAll("[data-sieg-mouth]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.mouthChoice = btn.getAttribute("data-sieg-mouth");
+      save();
+    });
+  });
 
   const siegS2 = container.querySelector("#btn-m3-s2-sieg");
   if (siegS2) {
     siegS2.addEventListener("click", () => {
-      state.mouthChoice = container.querySelector("#m3-sieg-mouth").value;
-      if (state.fuseCm === missionData.correctCm && state.mouthChoice === missionData.correctMouth) {
+      if (Number(state.fuseCm) === missionData.correctCm && state.mouthChoice === missionData.correctMouth) {
         state.myS2Solved = true;
         save();
       } else {
         showNotice(lang === "da"
-          ? "Luntelængden eller rørmundingen giver ikke sikker flugt fra dæmningen."
-          : "Fuse length or culvert mouth compromises safe escape.");
+          ? "Den afskårne luntelængde eller valgte rørmunding giver ikke de krævede 90 sekunders sikker flugt."
+          : "Cut fuse length or culvert mouth does not provide the required 90-second safe escape.");
       }
     });
   }

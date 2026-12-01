@@ -1128,7 +1128,7 @@ h1, h2, h3, h4, .stamp {
   color: #3f3c35;
 }
 
-/* === v24 Mission 2 Custom Interactive Mechanics === */
+/* === v26 Mission 2: Unified Basins, Blind Valve Deducing & Waybill Asymmetric Puzzle === */
 .campus-time-bar {
   background: #23262b;
   color: #f3efe2;
@@ -1161,24 +1161,21 @@ h1, h2, h3, h4, .stamp {
   font-size: 0.86rem;
   padding: 7px 10px;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.07);
-  border-left: 3px solid #d49b38;
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 3px solid #9aa4b2;
+  color: #eae4d3;
 }
 
-.campus-activity-note.is-clear {
-  border-left-color: #5cc46d;
-  color: #d8f8de;
-}
-
+/* Unlabeled physical brass valves */
 .valve-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
-  margin: 10px 0 14px 0;
+  margin: 10px 0;
 }
 
 .valve-card {
-  background: #22252a;
+  background: #202328;
   color: #f2ede0;
   border: 2px solid #484c54;
   border-radius: 6px;
@@ -1197,86 +1194,260 @@ h1, h2, h3, h4, .stamp {
   border-color: #b5ad99;
 }
 
-.valve-title {
-  font-family: 'Special Elite', monospace;
-  font-size: 0.82rem;
+.valve-clue {
+  font-size: 0.75rem;
+  color: #dcd5c3;
   display: block;
+  min-height: 32px;
+  line-height: 1.25;
   margin-bottom: 6px;
-  color: #e6dec8;
 }
 
 .valve-wheel-svg {
-  width: 66px;
-  height: 66px;
+  width: 58px;
+  height: 58px;
   display: block;
   margin: 0 auto 6px auto;
   transition: transform 0.25s ease;
 }
 
-.valve-state-pill {
+.valve-pos-pill {
   display: inline-block;
   font-family: 'Special Elite', monospace;
-  font-size: 0.75rem;
-  padding: 3px 8px;
+  font-size: 0.74rem;
+  padding: 3px 9px;
   border-radius: 4px;
-  background: #3a3f47;
-  color: #fff;
+  background: #32363e;
+  border: 1px solid #636873;
+  color: #fce18b;
 }
 
-.valve-state-pill.st-OPEN { background: #2b5470; }
-.valve-state-pill.st-SHUT { background: #8a241c; }
-.valve-state-pill.st-DRAIN { background: #2f4f30; }
+/* Unified Plant Pit & Shed Container (The Basins ARE the Dropzones!) */
+.plant-unified-board {
+  background: #171a1f;
+  border: 2px solid #454a52;
+  border-radius: 6px;
+  padding: 11px;
+  margin-bottom: 12px;
+  color: #ece6d6;
+}
 
-.depot-meters-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+.bypass-pipe-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #101216;
+  border: 1px solid #353a42;
+  border-radius: 4px;
+  padding: 6px 10px;
   margin-bottom: 10px;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.76rem;
 }
 
-.depot-meter-chip {
-  background: #ebe5d3;
-  border: 1.5px solid #9c9584;
-  border-radius: 5px;
-  padding: 7px 10px;
-  font-family: 'Special Elite', monospace;
-  font-size: 0.8rem;
+.pipe-flow-track {
+  flex: 1;
+  height: 7px;
+  background: #2b3038;
+  border-radius: 999px;
+  margin-left: 10px;
+  overflow: hidden;
+}
+
+.pipe-flow-fill {
+  height: 100%;
+  width: 100%;
+  background: #3d434d;
+  transition: background 0.25s ease;
+}
+
+.pipe-flow-fill.flow-ok {
+  background: linear-gradient(90deg, #3a86ff, #60a5fa);
+}
+
+.unified-chambers-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: 9px;
+}
+
+.chamber-dropzone {
+  position: relative;
+  border: 2px solid #6c675b;
+  border-radius: 6px;
+  min-height: 154px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background: #23272e;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.chamber-dropzone.shed-zone {
+  background: #2b2620;
+  border-color: #8a795d;
+}
+
+.chamber-dropzone.drag-hover {
+  border-color: #fce18b;
+  box-shadow: 0 0 0 2px rgba(252, 225, 139, 0.35);
+}
+
+.chamber-water-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(48, 128, 192, 0.72) 0%, rgba(26, 78, 128, 0.86) 100%);
+  border-top: 2px solid rgba(155, 212, 255, 0.65);
+  pointer-events: none;
+  transition: height 0.35s ease;
+  z-index: 1;
+}
+
+.chamber-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+}
+
+.chamber-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.77rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: 4px;
+  color: #f5efe0;
 }
 
-.depot-meter-chip.exact-match {
-  background: #e3f0e3;
-  border-color: var(--green-resist);
-  color: #1c3d1e;
+.chamber-water-tag {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.68rem;
+  padding: 2px 5px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #d8d2c3;
 }
 
-.crate-alloc-row {
-  background: #fffdf7;
-  border: 1.5px solid #ada694;
-  border-radius: 5px;
-  padding: 9px 11px;
-  margin-bottom: 8px;
+.chamber-cards-slot {
   display: flex;
   flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.chamber-empty-hint {
+  margin: auto 0;
+  text-align: center;
+  font-size: 0.74rem;
+  color: rgba(240, 234, 218, 0.62);
+  font-style: italic;
+}
+
+/* Crate Cards & Staging Pool */
+.dnd-staging-pool {
+  background: #ebe5d3;
+  border: 1.5px solid #9c9584;
+  border-radius: 6px;
+  padding: 9px;
+  min-height: 76px;
+}
+
+.dnd-pool-title {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.76rem;
+  color: #4a463d;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.dnd-cards-wrap {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 7px;
 }
 
-.crate-alloc-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px;
-  flex-wrap: wrap;
+.dnd-crate-card {
+  background: #fffdf7;
+  color: #1f1e1b;
+  border: 2px solid #5a5345;
+  border-radius: 5px;
+  padding: 6px 8px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+  width: 100%;
+  text-align: left;
 }
 
-.crate-alloc-btns {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+.dnd-crate-card.selected-crate {
+  border-color: #fce18b;
+  background: #fff9e6;
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.5);
 }
 
+.dnd-crate-card strong {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.8rem;
+  display: block;
+}
+
+.dnd-crate-card small {
+  font-size: 0.73rem;
+  color: #4b473e;
+  line-height: 1.25;
+  display: block;
+  margin-top: 2px;
+}
+
+.dnd-floating-ghost {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.94;
+  transform: translate(-50%, -50%) rotate(-2deg);
+  width: 180px;
+  background: #fffdf7;
+  color: #1f1e1b;
+  border: 2px solid var(--green-resist);
+  border-radius: 6px;
+  padding: 8px 10px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+  font-family: 'Special Elite', monospace;
+  font-size: 0.82rem;
+}
+
+/* Solved summary drawer so players never lose shared details after locking Stage 1 */
+.solved-dossier-recap {
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid #9ab59b;
+  border-radius: 4px;
+  font-size: 0.83rem;
+  color: #233324;
+}
+
+.reopen-link-btn {
+  background: transparent;
+  border: 1px solid #4d6b4f;
+  color: #1f4722;
+  border-radius: 4px;
+  padding: 4px 9px;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.73rem;
+  cursor: pointer;
+}
+
+/* Switchboard & Headlamp */
 .switchboard-panel {
   background: #1d1f22;
   color: #efe9d8;
@@ -1350,8 +1521,1465 @@ h1, h2, h3, h4, .stamp {
   gap: 8px;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .valve-grid { grid-template-columns: 1fr; }
-  .depot-meters-row { grid-template-columns: 1fr; }
+  .unified-chambers-grid { grid-template-columns: 1fr; }
+  .dnd-cards-wrap { grid-template-columns: 1fr; }
   .signal-pad { grid-template-columns: 1fr; }
+}
+
+/* === v27 Mission 3: Bottom-Up Sled Rigging & Smooth Culvert Haul Slider === */
+.sled-rig-board {
+  background: #1a1d22;
+  border: 2px solid #4a4f58;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 12px;
+  color: #efe9d8;
+}
+
+.sled-arch-cap {
+  text-align: center;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.75rem;
+  color: #c8bfa8;
+  background: #272b33;
+  border: 1px solid #555b66;
+  border-radius: 18px 18px 4px 4px;
+  padding: 6px 10px;
+  margin-bottom: 8px;
+}
+
+.sled-stack-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sled-slot-zone {
+  background: #252930;
+  border: 2px dashed #6e6859;
+  border-radius: 5px;
+  min-height: 62px;
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.sled-slot-zone.drag-hover {
+  background: #263829;
+  border-color: #fce18b;
+  border-style: solid;
+}
+
+.sled-slot-zone.slot-filled {
+  border-style: solid;
+  border-color: #8c8575;
+  background: #2c3038;
+}
+
+.sled-slot-label {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.75rem;
+  color: #dcd5c4;
+  min-width: 118px;
+}
+
+.sled-slot-content {
+  flex: 1;
+}
+
+.sled-floor-bar {
+  text-align: center;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.74rem;
+  color: #b7b0a0;
+  background: #121417;
+  border-top: 3px solid #6b6456;
+  padding: 6px 8px;
+  margin-top: 8px;
+  border-radius: 0 0 4px 4px;
+}
+
+/* Smooth Tactile Culvert Range Slider */
+.culvert-haul-box {
+  background: #171a1f;
+  border: 2px solid #454a52;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 12px;
+  color: #efe9d8;
+}
+
+.culvert-slider-wrap {
+  margin: 10px 0 6px 0;
+  padding: 4px 2px;
+}
+
+.culvert-range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  background: linear-gradient(90deg, #2b3038 0%, #3a404a 50%, #2b3038 100%);
+  border: 1.5px solid #756e5e;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.culvert-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fce18b, #b88928);
+  border: 2.5px solid #1a1917;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.55);
+  cursor: grab;
+}
+
+.culvert-range-slider::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.06);
+}
+
+.culvert-range-slider::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fce18b, #b88928);
+  border: 2.5px solid #1a1917;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.55);
+  cursor: grab;
+}
+
+.culvert-scale-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.7rem;
+  color: #aba494;
+  margin-top: 4px;
+  padding: 0 2px;
+}
+
+.maneuver-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.seq-log-box {
+  margin-top: 10px;
+  background: #101216;
+  border: 1px solid #383d46;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.78rem;
+  color: #e2dccb;
+  line-height: 1.4;
+}
+
+@media (max-width: 580px) {
+  .maneuver-grid { grid-template-columns: 1fr; }
+  .sled-slot-zone { flex-direction: column; align-items: stretch; gap: 5px; }
+}
+
+/* === v28 Mission 4: Real Multi-Letter Morse Lamp & Coordinated Night Action === */
+.morse-box {
+  background: #181b20;
+  color: #efe9d8;
+  border: 2px solid #484d56;
+  border-radius: 6px;
+  padding: 12px;
+  margin: 8px 0 12px 0;
+}
+
+.morse-stage-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.morse-lamp-housing {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.morse-lamp-big {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #2b2923;
+  border: 3px solid #6b6456;
+  transition: background 0.05s ease, box-shadow 0.05s ease;
+  flex-shrink: 0;
+}
+
+.morse-lamp-big.lit {
+  background: #ffe066;
+  box-shadow: 0 0 22px #ffb703, 0 0 8px #ffffff;
+  border-color: #fff3bf;
+}
+
+.morse-progress-pill {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.82rem;
+  color: #fce18b;
+  background: #101216;
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: 1px solid #3a3f48;
+  min-width: 155px;
+  text-align: center;
+}
+
+.morse-key-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+  background: #f5f0e1;
+  border: 1px solid #bfb8a3;
+  border-radius: 5px;
+  padding: 8px 10px;
+}
+
+.morse-key-cell {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.8rem;
+  color: #23221f;
+  background: #fffdf8;
+  border: 1px solid #c9c2b0;
+  border-radius: 3px;
+  padding: 4px 6px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* === v29 Mission 5: Rail Acoustic Monitor, Mechanical Split-Pins & Analog Galvanometer === */
+.rail-listen-card {
+  background: #181b20;
+  color: #efe9d8;
+  border: 2px solid #484d56;
+  border-radius: 6px;
+  padding: 11px 12px;
+  margin-bottom: 10px;
+}
+
+.rail-passage-row {
+  background: #23272f;
+  border: 1.5px solid #454b56;
+  border-radius: 5px;
+  padding: 9px 10px;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.rail-passage-row.is-playing {
+  border-color: #fce18b;
+  box-shadow: 0 0 0 1px rgba(252, 225, 139, 0.3);
+}
+
+.rail-passage-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rail-signal-note {
+  font-size: 0.8rem;
+  color: #d6cfc0;
+}
+
+/* Mechanical Pressure Shoe & Steel Split-Pins (Siegumfeldt Stage 2) */
+.pressure-shoe-board {
+  background: #171a1f;
+  color: #efe9d8;
+  border: 2px solid #4a4f58;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.pin-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.steel-pin-btn {
+  background: #262a32;
+  color: #e9e3d3;
+  border: 2px solid #5c626e;
+  border-radius: 6px;
+  padding: 10px 6px;
+  cursor: pointer;
+  text-align: center;
+  font-family: 'Special Elite', monospace;
+  transition: all 0.14s ease;
+}
+
+.steel-pin-btn.pin-inserted {
+  background: #283b2b;
+  border-color: #72d582;
+  color: #ffffff;
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.pin-notches {
+  display: block;
+  font-size: 1.15rem;
+  letter-spacing: 3px;
+  color: #fce18b;
+  margin-bottom: 4px;
+}
+
+.pin-state-lbl {
+  display: block;
+  font-size: 0.7rem;
+  color: #c9c2b2;
+}
+
+.terminal-wiring-box {
+  background: #22262d;
+  border: 1.5px solid #525763;
+  border-radius: 5px;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+.terminal-pair-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.terminal-post-card {
+  background: #16191e;
+  border: 1.5px solid #6b6456;
+  border-radius: 5px;
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.terminal-post-title {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.78rem;
+  color: #fce18b;
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* Analog Ohm & Galvanometer Console (Lofting Stage 2) */
+.ohm-meter-console {
+  background: #191c21;
+  color: #f0ead8;
+  border: 2px solid #4b5059;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 580px) {
+  .pin-slots-grid { grid-template-columns: repeat(2, 1fr); }
+  .terminal-pair-grid { grid-template-columns: 1fr; }
+}
+
+/* === v30 Mission 6: Visual Color-Tab Folders, Grounds Escape Map & Forged ID Card === */
+.office-desk-board {
+  background: #1a1d22;
+  border: 2px solid #4a4f58;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 12px;
+  color: #efe9d8;
+}
+
+.office-targets-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-bottom: 10px;
+}
+
+.office-dropzone {
+  background: #252931;
+  border: 2px dashed #766f60;
+  border-radius: 6px;
+  min-height: 142px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.office-dropzone.zone-stove {
+  background: #2b211e;
+  border-color: #9e5243;
+}
+
+.office-dropzone.zone-briefcase {
+  background: #1f2830;
+  border-color: #567691;
+}
+
+.office-dropzone.zone-desk {
+  background: #282620;
+  border-color: #8c8168;
+}
+
+.office-dropzone.drag-hover {
+  border-color: #fce18b;
+  border-style: solid;
+  box-shadow: 0 0 0 2px rgba(252, 225, 139, 0.3);
+}
+
+.office-zone-head {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.76rem;
+  color: #f5efe0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Visual Folder Cards with Colored Spine + Colored Seal Dot (NO color words!) */
+.folder-visual-card {
+  background: #f8f4e6;
+  color: #1f1e1b;
+  border: 2px solid #5a5345;
+  border-radius: 4px 7px 5px 4px;
+  padding: 7px 8px 7px 14px;
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+.folder-visual-card.selected-crate {
+  border-color: #fce18b;
+  background: #fff9e6;
+  box-shadow: 0 0 0 2px rgba(252, 225, 139, 0.65);
+}
+
+.folder-spine-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  border-radius: 2px 0 0 2px;
+}
+
+.folder-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.folder-wax-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(25, 24, 21, 0.55);
+  box-shadow: inset 0 -1px 2px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+}
+
+.color-swatch-inline {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  border: 1.5px solid #2b2924;
+  vertical-align: middle;
+  margin: 0 3px;
+}
+
+.color-dot-inline {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid #2b2924;
+  vertical-align: middle;
+  margin: 0 3px;
+}
+
+/* Interactive Escape Map Nodes (Siegumfeldt Stage 1) */
+.escape-map-box {
+  background: #191c20;
+  border: 2px solid #484d55;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 12px;
+  color: #efe9d8;
+}
+
+.escape-node-circle {
+  cursor: pointer;
+  transition: r 0.15s ease, fill 0.15s ease;
+}
+
+/* Stage 2: Forged Legitimationskort Builder & Stamp Matrix */
+.id-card-workbench {
+  background: #dfd8c5;
+  background-image: repeating-linear-gradient(45deg, rgba(43, 61, 84, 0.04) 0px, rgba(43, 61, 84, 0.04) 4px, transparent 4px, transparent 8px);
+  border: 2px solid #3b3a36;
+  border-radius: 6px;
+  padding: 13px;
+  margin-bottom: 12px;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.08);
+}
+
+.id-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #3b3a36;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+  font-family: 'Special Elite', monospace;
+}
+
+.id-card-body {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.id-photo-frame {
+  background: #f6f2e6;
+  border: 2px solid #4a463d;
+  border-radius: 4px;
+  padding: 6px;
+  text-align: center;
+  position: relative;
+}
+
+.id-stamp-seal {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 2.5px double #2b3d54;
+  color: #2b3d54;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.68rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-11deg);
+  background: rgba(255, 253, 248, 0.72);
+  margin: 6px auto 0 auto;
+}
+
+.id-fields-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.disguise-toggle-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.stamp-matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.78rem;
+  margin-top: 6px;
+  background: #fffdf8;
+}
+
+.stamp-matrix-table th,
+.stamp-matrix-table td {
+  border: 1px solid #9c9584;
+  padding: 5px 7px;
+  text-align: center;
+}
+
+.stamp-matrix-table th {
+  background: #e6dfd0;
+  color: #23221f;
+}
+
+@media (max-width: 620px) {
+  .office-targets-grid { grid-template-columns: 1fr; }
+  .id-card-body { grid-template-columns: 1fr; }
+}
+
+/* === v34 Mission 7 & Full-Page Victory Takeover === */
+.hero-bleed-wrap.m7-mist-active,
+#app:has(.m7-sieg-blur-marker) .hero-bleed-wrap {
+  overflow: hidden;
+}
+
+.hero-bleed-img.m7-blurred-banner,
+#app:has(.m7-sieg-blur-marker) .hero-bleed-img {
+  filter: blur(18px) brightness(0.86);
+  transform: scale(1.1);
+  transition: filter 0.6s ease, transform 0.6s ease;
+}
+
+.m7-mist-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 7;
+  background: rgba(20, 22, 25, 0.88);
+  color: #fce18b;
+  border: 1.5px solid rgba(252, 225, 139, 0.55);
+  font-family: 'Special Elite', monospace;
+  font-size: 0.82rem;
+  line-height: 1.42 !important;
+  letter-spacing: 0.02em;
+  white-space: normal;
+  width: min(88%, 420px);
+  padding: 9px 14px;
+  border-radius: 6px;
+  text-align: center;
+  pointer-events: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+/* Full-Page Victory Takeover: transforms Mission 7 into the dedicated Tillykke page */
+#app:has(.victory-fullpage-view) .briefing-box,
+#app:has(.victory-fullpage-view) .banner-period-tag,
+#app:has(.victory-fullpage-view) .overlay-mission-pill,
+#app:has(.victory-fullpage-view) .epilogue-theatre-card,
+#app:has(.victory-fullpage-view) .sticky-mobile-next,
+#app.victory-page-mode .briefing-box,
+#app.victory-page-mode .banner-period-tag,
+#app.victory-page-mode .overlay-mission-pill,
+#app.victory-page-mode .epilogue-theatre-card,
+#app.victory-page-mode .sticky-mobile-next {
+  display: none !important;
+}
+
+#app:has(.victory-fullpage-view) .hero-bleed-wrap,
+#app.victory-page-mode .hero-bleed-wrap {
+  margin-bottom: 0;
+  border-bottom: 3px double var(--border-color) !important;
+}
+
+.victory-fullpage-view {
+  padding: 22px 6px 10px 6px;
+  text-align: center;
+}
+
+.victory-banner-ribbon {
+  display: inline-block;
+  background: var(--green-resist);
+  color: #fffdf5;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.victory-main-heading {
+  margin: 0 auto 10px auto;
+  font-size: clamp(1.55rem, 5.2vw, 2.35rem);
+  line-height: 1.18;
+  color: var(--text-dark);
+  max-width: 680px;
+}
+
+.victory-divider-rule {
+  width: 120px;
+  height: 3px;
+  background: var(--red-stamp);
+  margin: 12px auto 16px auto;
+  border-radius: 2px;
+}
+
+.victory-story-lead {
+  margin: 0 auto 18px auto;
+  max-width: 630px;
+  font-size: 0.98rem;
+  line-height: 1.54;
+  color: #2f2d27;
+}
+
+.victory-stats-panel {
+  background: linear-gradient(180deg, #1e231f 0%, #141815 100%);
+  color: #f6f1e3;
+  border: 2.5px solid #5a5345;
+  border-radius: 8px;
+  padding: 18px 24px;
+  max-width: 460px;
+  margin: 0 auto 22px auto;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+}
+
+.victory-time-label {
+  display: block;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.78rem;
+  color: #cfd8cf;
+  letter-spacing: 0.12em;
+  margin-bottom: 6px;
+}
+
+.victory-time-digits {
+  display: block;
+  font-family: 'Special Elite', monospace;
+  font-size: clamp(2.1rem, 7vw, 2.85rem);
+  letter-spacing: 4px;
+  color: #fce18b;
+  line-height: 1.1;
+}
+
+.victory-sub-meta {
+  display: block;
+  margin-top: 8px;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.75rem;
+  color: #b7c2b8;
+}
+
+.victory-section-caption {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: #4b473e;
+  margin: 0 0 10px 0;
+  display: block;
+}
+
+.victory-comrades-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 0 auto 24px auto;
+  max-width: 690px;
+}
+
+.victory-comrade-mini {
+  background: #fbf8ef;
+  border: 1.5px solid #9c9584;
+  border-radius: 6px;
+  padding: 6px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.victory-comrade-mini img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.victory-comrade-mini span {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.7rem;
+  line-height: 1.22;
+  display: block;
+  color: #23221f;
+}
+
+.restart-confirm-box {
+  margin: 14px auto 0 auto;
+  max-width: 440px;
+  padding: 14px;
+  background: #f5ede0;
+  border: 2px solid var(--red-stamp);
+  border-radius: 6px;
+}
+
+/* 1945 Wooden Shortwave Tube Radio (Strict Fixed-Height Display Panel) */
+.tube-radio-cabinet {
+  background: linear-gradient(180deg, #3b281c 0%, #271911 100%);
+  border: 3px solid #1b110b;
+  border-radius: 12px 12px 6px 6px;
+  padding: 14px;
+  color: #f4ebd9;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 225, 180, 0.18);
+  margin-bottom: 12px;
+}
+
+.radio-grille-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #1b1410;
+  border: 1.5px solid #59412e;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.radio-cloth-grille {
+  flex: 1;
+  height: 36px;
+  border-radius: 4px;
+  background-color: #6b533b;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(25,18,12,0.45) 0px, rgba(25,18,12,0.45) 2px, transparent 2px, transparent 5px),
+    repeating-linear-gradient(90deg, rgba(25,18,12,0.35) 0px, rgba(25,18,12,0.35) 2px, transparent 2px, transparent 5px);
+  border: 1px solid #8a6d4f;
+}
+
+.magic-eye-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.74rem;
+  color: #d8ceb8;
+}
+
+.radio-glass-dial {
+  background: #121310;
+  border: 2px solid #755c42;
+  border-radius: 5px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.radio-knobs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 12px;
+  align-items: center;
+  background: rgba(18, 12, 8, 0.48);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.bakelite-knob-box {
+  text-align: center;
+}
+
+.bakelite-knob-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 2px;
+  color: inherit;
+}
+
+.bakelite-knob-btn:active {
+  transform: scale(0.97);
+}
+
+.radio-action-bar {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.radio-fixed-output {
+  margin-top: 10px;
+  height: 156px;
+  border-radius: 5px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow-y: auto;
+  background: rgba(12, 10, 8, 0.55);
+  border: 1.5px dashed #7a6855;
+  color: #d4c7b4;
+}
+
+.radio-fixed-output.static-burst {
+  background: rgba(48, 18, 16, 0.65);
+  border: 1.5px solid #b5483c;
+  color: #ffd9d4;
+}
+
+.radio-fixed-output.broadcast-locked {
+  background: #141d16;
+  border: 1.5px solid #4d7a51;
+  color: #e9f5ea;
+  justify-content: space-between;
+}
+
+.radio-idle-status {
+  text-align: center;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.81rem;
+  line-height: 1.44;
+}
+
+/* 5-Avatar Flagpole Lineup & Honour Nameplates */
+.flagpole-lineup-board {
+  background: #1b221c;
+  border: 2px solid #4a594c;
+  border-radius: 6px;
+  padding: 11px;
+  margin-bottom: 12px;
+  color: #f2ede0;
+}
+
+.lineup-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.avatar-drop-slot {
+  background: #252e27;
+  border: 2px dashed #7c8a7d;
+  border-radius: 6px;
+  min-height: 132px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.avatar-drop-slot.drag-hover {
+  border-color: #fce18b;
+  border-style: solid;
+  background: #2f4032;
+}
+
+.avatar-drop-slot.slot-has-avatar {
+  border-style: solid;
+  border-color: #9cb09e;
+  background: #2b362d;
+}
+
+.slot-num-badge {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.72rem;
+  color: #fce18b;
+  margin-bottom: 4px;
+}
+
+.avatar-pool-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.comrade-avatar-tile {
+  background: #fffdf7;
+  color: #1f1e1b;
+  border: 2px solid #5a5345;
+  border-radius: 6px;
+  padding: 4px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
+  width: 100%;
+  text-align: center;
+}
+
+.comrade-avatar-tile.static-avatar-tile {
+  cursor: default;
+}
+
+.comrade-avatar-tile.selected-crate {
+  border-color: #fce18b;
+  background: #fff8df;
+  box-shadow: 0 0 0 2px rgba(252, 225, 139, 0.75);
+}
+
+.comrade-avatar-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+  background: #e6dfd0;
+  pointer-events: none;
+}
+
+.comrade-token-tag {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.7rem;
+  color: #3b3831;
+  display: block;
+  margin-top: 3px;
+}
+
+.honour-avatar-column {
+  background: #232a24;
+  border: 1.5px solid #637365;
+  border-radius: 6px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.nameplate-dropzone {
+  min-height: 46px;
+  border: 2px dashed #8a998c;
+  border-radius: 4px;
+  background: rgba(14, 18, 15, 0.45);
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.nameplate-dropzone.drag-hover {
+  border-color: #fce18b;
+  border-style: solid;
+  background: #2f4232;
+}
+
+.nameplate-dropzone.plate-filled {
+  border-style: solid;
+  border-color: #c5a654;
+  background: transparent;
+  padding: 0;
+}
+
+.brass-nameplate-chip {
+  background: linear-gradient(180deg, #f5e2a4 0%, #d4af4f 100%);
+  color: #1c170d;
+  border: 1.5px solid #594414;
+  border-radius: 4px;
+  padding: 6px 7px;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  font-weight: bold;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+  width: 100%;
+  text-align: center;
+}
+
+.brass-nameplate-chip.selected-crate {
+  border-color: #1a1917;
+  box-shadow: 0 0 0 2.5px #2f4f30;
+  background: linear-gradient(180deg, #fff3c4 0%, #e5c158 100%);
+}
+
+.nameplates-pool-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nameplates-pool-wrap .brass-nameplate-chip {
+  width: calc(33.333% - 6px);
+}
+
+@media (max-width: 640px) {
+  .radio-knobs-grid { grid-template-columns: 1fr; }
+  .radio-fixed-output { height: 174px; }
+  .lineup-slots-grid { grid-template-columns: repeat(2, 1fr); }
+  .avatar-pool-grid { grid-template-columns: repeat(3, 1fr); }
+  .nameplates-pool-wrap .brass-nameplate-chip { width: calc(50% - 4px); }
+  .victory-comrades-strip { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* === v36 Mission 2 & 3 Tactile Interface Polish (Zero Dropdowns in Stage 2) === */
+.time-chip-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.time-chip-btn {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.78rem;
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1.5px solid #6b6456;
+  background: #f5efe0;
+  color: #23221f;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.time-chip-btn.active {
+  background: var(--green-resist);
+  border-color: #1f3720;
+  color: #fff;
+  font-weight: bold;
+}
+
+/* Interactive Patch Switchboard (Mission 2 Stage 2) */
+.patch-cord-selector-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.patch-tool-btn {
+  flex: 1;
+  min-width: 135px;
+  background: #23272e;
+  color: #eae4d4;
+  border: 2px solid #525864;
+  border-radius: 5px;
+  padding: 8px 10px;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.76rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: all 0.15s ease;
+}
+
+.patch-tool-btn.active-red {
+  background: #3a1a1a;
+  border-color: #ef5350;
+  color: #fff;
+  box-shadow: 0 0 0 2px rgba(239, 83, 80, 0.25);
+}
+
+.patch-tool-btn.active-green {
+  background: #193322;
+  border-color: #52c472;
+  color: #fff;
+  box-shadow: 0 0 0 2px rgba(82, 196, 114, 0.25);
+}
+
+.patch-tool-btn.active-black {
+  background: #2e2c27;
+  border-color: #fce18b;
+  color: #fce18b;
+  box-shadow: 0 0 0 2px rgba(252, 225, 139, 0.25);
+}
+
+.cord-dot-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.switchboard-jack-group {
+  cursor: pointer;
+}
+
+.switchboard-jack-group:hover circle.jack-outer {
+  stroke: #ffffff;
+  stroke-width: 3;
+}
+
+.switchboard-journal-lamp {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: #101215;
+  border: 1.5px solid #444954;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.8rem;
+  color: #bfb8a6;
+}
+
+.switchboard-journal-lamp.lamp-lit {
+  background: #162919;
+  border-color: #52c472;
+  color: #e9f7eb;
+}
+
+/* Visual Fuse Spool Cards & Culvert Mouth Buttons (Mission 3 Stage 2) */
+.spool-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.spool-visual-card {
+  background: #1f2329;
+  color: #efe9d8;
+  border: 2px solid #525761;
+  border-radius: 6px;
+  padding: 10px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.spool-visual-card.selected-spool {
+  background: #273529;
+  border-color: #fce18b;
+  box-shadow: 0 0 0 2px rgba(252, 225, 139, 0.28);
+}
+
+.mouth-toggle-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.mouth-portal-btn {
+  background: #22262c;
+  color: #eae4d4;
+  border: 2px solid #555b66;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.8rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.14s ease;
+}
+
+.mouth-portal-btn.selected-mouth {
+  background: #2a3a2c;
+  border-color: #72d582;
+  color: #fff;
+  box-shadow: inset 0 0 10px rgba(114, 213, 130, 0.18);
+}
+
+/* Tactile Doubled Fuse Cutting Bench (Siegumfeldt Stage 2 - NO SLIDER!) */
+.fuse-cutting-bench {
+  background: #181b20;
+  color: #f2ecdc;
+  border: 2px solid #4a4f58;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.fuse-notch-btn-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.fuse-cut-mark-btn {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.75rem;
+  padding: 7px 3px;
+  background: #262b33;
+  color: #ded8c8;
+  border: 1.5px solid #585e6a;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.fuse-cut-mark-btn.active-cut {
+  background: #8a241c;
+  border-color: #fce18b;
+  color: #fff;
+  font-weight: bold;
+}
+
+@media (max-width: 620px) {
+  .spool-cards-grid { grid-template-columns: 1fr; }
+  .mouth-toggle-grid { grid-template-columns: 1fr; }
+  .fuse-notch-btn-row { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* === v37 Mission 1 Overhaul: Gasifier Fuel Drag-and-Drop, Fitting Trail Map & Rotating Loop DF === */
+.gasifier-rig-board {
+  background: #1b1e23;
+  border: 2px solid #4a4f59;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 12px;
+  color: #f2ecdc;
+}
+
+.gasifier-top-row {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 12px;
+  align-items: stretch;
+  margin-bottom: 10px;
+}
+
+.gasifier-hopper-zone {
+  background: #252a32;
+  border: 2px dashed #8c826b;
+  border-radius: 6px;
+  padding: 9px;
+  min-height: 152px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.gasifier-hopper-zone.drag-hover {
+  border-color: #fce18b;
+  border-style: solid;
+  background: #2f3a2e;
+}
+
+.gasifier-gauge-box {
+  background: #14171b;
+  border: 1.5px solid #3f444e;
+  border-radius: 6px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cone-sack-card {
+  background: #fbf7eb;
+  color: #211f1b;
+  border: 2px solid #6b6251;
+  border-radius: 5px;
+  padding: 7px 9px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+}
+
+.cone-sack-card.selected-crate {
+  border-color: #fce18b;
+  background: #fff9e3;
+  box-shadow: 0 0 0 2.5px #fce18b;
+}
+
+.cone-sack-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.8rem;
+}
+
+.moisture-chip {
+  font-size: 0.69rem;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: 'Special Elite', monospace;
+}
+
+.moisture-dry {
+  background: #dcefd9;
+  color: #1c4720;
+  border: 1px solid #6fa373;
+}
+
+.moisture-damp {
+  background: #d8e7f2;
+  color: #1e3f5c;
+  border: 1px solid #6c97ba;
+}
+
+.fitting-map-node {
+  cursor: pointer;
+}
+
+.fitting-map-node:hover circle.trail-dot {
+  stroke: #ffffff;
+  stroke-width: 2.8;
+}
+
+/* Loop Direction Finder (DF) & Visual Truck/Compass Bearing Rig */
+.df-instrument-cabinet {
+  background: #171a1f;
+  color: #f3ede0;
+  border: 2.5px solid #484e59;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.df-controls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 12px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.df-station-panel {
+  background: #21262e;
+  border: 1.5px solid #3c424d;
+  border-radius: 6px;
+  padding: 9px;
+  text-align: center;
+}
+
+.df-signal-meter {
+  height: 10px;
+  background: #101215;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid #3b404a;
+  margin-top: 6px;
+}
+
+.df-signal-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #567d59, #fce18b);
+  transition: width 0.14s ease;
+}
+
+@media (max-width: 640px) {
+  .gasifier-top-row, .df-controls-grid { grid-template-columns: 1fr; }
+}
+
+/* === v38 Mission 1 True 50/50 Split & Connected Fitting Forest Map === */
+.fitting-map-node {
+  cursor: pointer;
+}
+
+.fitting-map-node:hover rect.track-pill-bg {
+  stroke: #ffffff;
+  stroke-width: 1.8;
 }

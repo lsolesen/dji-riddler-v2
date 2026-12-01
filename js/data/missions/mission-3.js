@@ -1,31 +1,69 @@
 export const mission3Data = {
   id: 3,
   banner: "./images/mission-3-tirsbaek.jpg",
-  period: { da: "AUGUST 1944 • TIRSBAEKDÆMNINGEN (KL. 20.00–22.00)", en: "AUGUST 1944 • TIRSBAEK EMBANKMENT (20:00–22:00)" },
-  title: { da: "Mission 3: Stenkisten, Slæden & Den Skårne Lunte", en: "Mission 3: The Culvert, The Sled & The Slit Fuse" },
+  period: {
+    da: "AUGUST 1944 • TIRSBAEKDÆMNINGEN (KL. 20.00–22.00)",
+    en: "AUGUST 1944 • TIRSBAEK EMBANKMENT (20:00–22:00)"
+  },
+  title: {
+    da: "Mission 3: Stenkisten, Slæden & Den Skårne Lunte",
+    en: "Mission 3: The Culvert, The Sled & The Slit Fuse"
+  },
   desc: {
-    da: "Gennemløbet under den ca. 7 meter høje dæmning er 40 meter langt. Sammen med konstruktøren Willy Steffensen trækkes sækkene på slæden med 20 meters reb i hver ende ind under sporet, og den dobbelte sortkrudtslunte gøres klar.",
-    en: "The culvert beneath the ~7-meter embankment is 40 meters long. Alongside constructor Willy Steffensen, sacks are hauled on the sled with 20-meter ropes at each end beneath the rails, and the doubled black-powder fuse is prepared."
+    da: "Gennemløbet under den ca. 7 meter høje dæmning ved Tirsbæk er 40 meter langt. Sammen med konstruktøren Willy Steffensen rigges slæden til fra bund til top, trækkes ind gennem det bælgmørke rør med 20 meters reb i hver ende, og gøres klar med dobbelt sortkrudtslunte.",
+    en: "The stone culvert beneath the ~7-meter Tirsbæk embankment is 40 meters long. Alongside constructor Willy Steffensen, the sled is rigged bottom-to-top, hauled through the pitch-black passage with 20-meter ropes at each end, and armed with a doubled black-powder fuse."
   },
   hints: {
     da: [
-      "Afstem Steffensens opbygning af slæden fra bund til top, og tjek dæmningens længdesnit for både brovagtens lyttepunkt og hovedsporets placering.",
-      "Slædelag: Bundramme -> Hovedsække (200 kg) -> Tværsække (150 kg) -> Slagkapsel-kile. Stands ved 12 m og kil fast ved 20 m. Lunte: Rulle B (1,5 s/cm) i 60 cm længde (= 90 sek.) ved Nordmundingen."
+      "Trin 1: Kobl værksteds-komponenterne (S-14, S-22, S-31, S-47) med Willy Steffensens skitse nedefra og op. Følg samtidig opmålingsprofilen gennem det 40 m lange rør fra Sydmundingen i den nøjagtige rækkefølge af forhindringer.",
+      "Trin 1 løsning: Lag 1 (Nederst) = S-22, Lag 2 = S-14, Lag 3 = S-47, Lag 4 (Øverst) = S-31. Rebtræk i røret: 8,0 m -> Løft over bundrist, 12,5 m -> Hold fuld stilstand, 20,0 m -> Kil ladning mod hvælving. Trin 2: Rulle B (1,5 s/cm) i 60 cm længde (= 90 sek.) ved Nordmundingen."
     ],
     en: [
-      "Match Steffensen's sled layers bottom-to-top, and check the embankment profile for both the sentry listening post and the main track.",
-      "Layers: Base frame -> Main sacks (200 kg) -> Cross sacks (150 kg) -> Detonator wedge. Pause at 12 m, wedge at 20 m. Fuse: Spool B (1.5 s/cm) cut to 60 cm (= 90 sec) at North Mouth."
+      "Stage 1: Match the workshop components (S-14, S-22, S-31, S-47) to Willy Steffensen's sketch from bottom to top. Follow the culvert survey profile from the South Mouth in the exact sequence of obstacles.",
+      "Stage 1 solution: Layer 1 (Bottom) = S-22, Layer 2 = S-14, Layer 3 = S-47, Layer 4 (Top) = S-31. Rope haul: 8.0 m -> Lift over floor grate, 12.5 m -> Hold dead quiet, 20.0 m -> Wedge charge against arch. Stage 2: Spool B (1.5 s/cm) cut to 60 cm (= 90 sec) at North Mouth."
     ]
   },
-  stackItems: [
-    { id: "S_TOP", label: { da: "Slagkapsel-kile & tændsnor-bøjle", en: "Detonator wedge & fuse clip" } },
-    { id: "S_MAIN", label: { da: "Hovedsække (200 kg tæt pakket)", en: "Main sacks (200 kg tightly packed)" } },
-    { id: "S_BASE", label: { da: "Steffensens smurte hjul- & bundramme", en: "Steffensen's greased wheel & base frame" } },
-    { id: "S_CROSS", label: { da: "Tværsække (150 kg mod hvælvingen)", en: "Cross sacks (150 kg against arch)" } }
+  sledParts: [
+    {
+      id: "S-14",
+      code: "Enhed S-14",
+      appearance: {
+        da: "Tjæret lærredspakke m. grøn sejlgarns-snøring",
+        en: "Tarred canvas bundle with green twine lacing"
+      }
+    },
+    {
+      id: "S-22",
+      code: "Enhed S-22",
+      appearance: {
+        da: "Kraftig egetræsvange m. smurte messingbøsninger",
+        en: "Heavy oak runner frame with greased brass bushings"
+      }
+    },
+    {
+      id: "S-31",
+      code: "Enhed S-31",
+      appearance: {
+        da: "Tilskåret bøgeklods m. kobberhylster & klembøjle",
+        en: "Shaped beech block with copper sleeve & clamp"
+      }
+    },
+    {
+      id: "S-47",
+      code: "Enhed S-47",
+      appearance: {
+        da: "Flade jutesække m. hvid krydsmærkning",
+        en: "Flat jute sacks with white cross markings"
+      }
+    }
   ],
-  correctStackOrder: ["S_BASE", "S_MAIN", "S_CROSS", "S_TOP"],
-  pauseMeter: 12,
-  targetMeter: 20,
+  // Index 0 = Lag 1 (Nederst mod stenbunden), Index 1 = Lag 2, Index 2 = Lag 3, Index 3 = Lag 4 (Øverst mod hvælvingen)
+  correctBottomUpOrder: ["S-22", "S-14", "S-47", "S-31"],
+  culvertCheckpoints: [
+    { action: "LIFT_GRATE", meter: 8.0, tolerance: 0.5 },
+    { action: "HOLD_QUIET", meter: 12.5, tolerance: 0.5 },
+    { action: "WEDGE_CHARGE", meter: 20.0, tolerance: 0.5 }
+  ],
   correctSpool: "B",
   correctCm: 60,
   correctMouth: "NORTH"
