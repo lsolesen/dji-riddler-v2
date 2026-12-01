@@ -1,4 +1,5 @@
 import { showNotice } from "../../app.js";
+import { addPenaltySeconds } from "../../game-timer.js";
 import { getLang, pick, matchesCode } from "../../i18n.js";
 import { deriveStageCode, renderStageLockCard, bindStageLockCard } from "../../stage-gate.js";
 
@@ -380,6 +381,7 @@ export function initMission5(container, char, missionData, onComplete) {
         state.myS1Solved = true;
         save();
       } else {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Togfølgen eller lokomotivets lanterneføring stemmer ikke med observationerne ved nødsporet."
           : "Train sequence or headlamp aspect does not match the trackside observations.");
@@ -401,6 +403,7 @@ export function initMission5(container, char, missionData, onComplete) {
         state.myS1Solved = true;
         save();
       } else {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Sikringskilen sidder på en forkert passage, eller militærtogets blokkode er ukorrekt."
           : "Safety wedge is on the wrong passage or the troop train block code is invalid.");
@@ -446,6 +449,7 @@ export function initMission5(container, char, missionData, onComplete) {
         state.myS2Solved = true;
         save();
       } else {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Den samlede modstand på rheostaten eller den valgte sprængkapsel passer ikke til opstillingen ved sporet."
           : "Total rheostat Ohms or selected detonator type does not match the trackside rig.");
@@ -492,10 +496,12 @@ export function initMission5(container, char, missionData, onComplete) {
       } else if (!pinsOk) {
         state.insertedPins = [];
         save();
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Forkert kombination af stålsplitter i trykskoen – enten udløses den under posttoget, eller også er den for stiv til lokomotivet. Splitterne er taget ud igen."
           : "Wrong combination of steel pins in the pressure shoe — pins reset.");
       } else {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Polklemmerne A og B har forkert tråd-polaritet til denne sprængkapsel."
           : "Terminals A and B have wrong lead polarity for this detonator.");

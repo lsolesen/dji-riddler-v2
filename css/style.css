@@ -2983,3 +2983,104 @@ h1, h2, h3, h4, .stamp {
   stroke: #ffffff;
   stroke-width: 1.8;
 }
+
+/* === v47 Live Mission Clock Pill (Left of 1/7), Red Penalty Flash & Victory Breakdown === */
+.overlay-right-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.overlay-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(24, 23, 20, 0.82);
+  color: #fce18b;
+  border: 1px solid rgba(255, 250, 235, 0.28);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  user-select: none;
+}
+
+.timer-clock-icon {
+  font-size: 0.78rem;
+  line-height: 1;
+}
+
+.overlay-timer-pill.penalty-flash {
+  background: rgba(178, 28, 28, 0.96);
+  border-color: #ffb3b3;
+  color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 120, 120, 0.35), 0 4px 14px rgba(178, 28, 28, 0.65);
+  animation: timerPenaltyShake 0.44s ease;
+}
+
+.timer-penalty-delta {
+  font-weight: bold;
+  color: #ffe38f;
+  font-size: 0.72rem;
+  margin-left: 2px;
+}
+
+.timer-penalty-delta:empty {
+  display: none;
+}
+
+@keyframes timerPenaltyShake {
+  0%, 100% { transform: translateX(0) scale(1); }
+  20% { transform: translateX(-4px) scale(1.06); }
+  45% { transform: translateX(4px) scale(1.06); }
+  70% { transform: translateX(-2px) scale(1.03); }
+}
+
+.calm-sub-btn.is-locked-sol {
+  opacity: 0.56;
+  cursor: not-allowed;
+  border-style: dashed;
+  background: rgba(59, 58, 54, 0.06);
+}
+
+#app:has(.victory-fullpage-view) .overlay-timer-pill,
+#app:has(.victory-fullpage-view) .overlay-right-cluster,
+#app.victory-page-mode .overlay-timer-pill,
+#app.victory-page-mode .overlay-right-cluster {
+  display: none !important;
+}
+
+.victory-breakdown-row {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid rgba(255, 250, 235, 0.16);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.77rem;
+  color: #dfd9c8;
+}
+
+.victory-clean-badge {
+  margin-top: 9px;
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(74, 222, 128, 0.14);
+  border: 1px solid rgba(74, 222, 128, 0.45);
+  color: #a7f3c1;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.74rem;
+}
+
+@media (max-width: 420px) {
+  .overlay-timer-pill,
+  .overlay-mission-pill {
+    padding: 4px 8px;
+    font-size: 0.72rem;
+  }
+}

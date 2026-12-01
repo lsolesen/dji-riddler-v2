@@ -15,12 +15,16 @@ export const mission5Data = {
   },
   hints: {
     da: [
-      "Trin 1: Lyt til de tre togpassager og sammenhold både akselrytmen og lokomotivets frontlanterne med blokpost-notatet. Trin 2: Trykskoen har 6 ton grundtryk og skal op på nøjagtigt 18 ton ved hjælp af stålsplitterne med indhuggede kærve, mens tændkredsløbets samlede Ohm og polklemmer sættes efter tråd og kapsel.",
-      "Trin 1 løsning: Løfting vælger Passage I (posttog), Passage III (militærtog) og Blændet dobbelt krigslys; Siegumfeldt spærrer Passage I og taster blokkode M-44. Trin 2 løsning: Løfting stiller rheostaten på 6,5 Ohm (4,5 + 2,0) og Messingkapsel (rød lak); Siegumfeldt isætter splitterne med 2 kærve (+4 t) og 4 kærve (+8 t) (= 18 ton) samt Klemme A = Sort tråd og Klemme B = Rød tråd."
+      "Trin 1 • Hint: Sammenhold akselrytme, tonehøjde og frontlanterne med banenotatet for at skelne det civile tog fra militærtransporten.",
+      "Trin 1 • Løsning: Passage I er det civile nat-posttog (sæt sikringskile her), og Passage III med blændet dobbelt krigslys er militærtransporten (blokkode M-44).",
+      "Trin 2 • Hint: Læg ledningsmodstand og sprængkapsel sammen til den samlede modstand, og sæt stålsplitterne til 18 ton tærskel med rigtig polaritet.",
+      "Trin 2 • Løsning: Rheostat på 6,5 Ω og Messingkapsel (rød lak); isæt splitterne med 2 kærve (+4 t) og 4 kærve (+8 t) (= 18 ton) samt Klemme A = Sort, Klemme B = Rød."
     ],
     en: [
-      "Stage 1: Listen to the three train passages and match both axle cadence and locomotive headlamp signal against the signal-box log. Stage 2: The pressure shoe has a 6-ton base load and must reach exactly 18 tons using the notched steel pins, while total circuit Ohms and terminal polarity match wire and detonator.",
-      "Stage 1 solution: Løfting picks Passage I (mail), Passage III (troop) and Slit double war-light; Siegumfeldt locks safety on Passage I and enters block code M-44. Stage 2 solution: Løfting sets rheostat to 6.5 Ohms (4.5 + 2.0) and Brass cap (red lacquer); Siegumfeldt inserts the 2-notch (+4 t) and 4-notch (+8 t) pins (= 18 tons) and wires Terminal A = Black, Terminal B = Red."
+      "Stage 1 • Hint: Match axle cadence, pitch, and headlamp signal with the rail note to separate the civilian train from the troop transport.",
+      "Stage 1 • Solution: Passage I is the civilian night mail train (set safety wedge here), and Passage III with slit double war-light is the troop train (block code M-44).",
+      "Stage 2 • Hint: Sum wire and detonator resistance for total Ohms, and set the steel pins for an 18-ton trip threshold with matching polarity.",
+      "Stage 2 • Solution: Rheostat at 6.5 Ω and Brass cap (red lacquer); insert 2-notch (+4 t) and 4-notch (+8 t) pins (= 18 tons) with Terminal A = Black, Terminal B = Red."
     ]
   },
   passages: [

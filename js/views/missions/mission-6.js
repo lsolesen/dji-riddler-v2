@@ -1,4 +1,5 @@
 import { showNotice } from "../../app.js";
+import { addPenaltySeconds } from "../../game-timer.js";
 import { getLang, pick, matchesCode } from "../../i18n.js";
 import { deriveStageCode, renderStageLockCard, bindStageLockCard } from "../../stage-gate.js";
 
@@ -508,6 +509,7 @@ export function initMission6(container, char, missionData, onComplete) {
         state.myS1Solved = true;
         save();
       } else {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "En eller flere mapper ligger forkert – kontrollér både rygfarve og laksegl-farve nøje!"
           : "One or more folders are misplaced — check both spine color and wax-seal color!");
@@ -547,6 +549,7 @@ export function initMission6(container, char, missionData, onComplete) {
       } else {
         state.routeNodes = [];
         save();
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Flugtruten blev blokeret af låst dør, hegn eller Gestapos vogn ved vejen – ruten er nulstillet."
           : "Escape route hit a stuck door, fence, or Gestapo car — path reset.");
@@ -572,6 +575,7 @@ export function initMission6(container, char, missionData, onComplete) {
         state.myS2Solved = true;
         save();
       } else {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Blanketserien eller det valgte foto-signalement stemmer ikke med værkstedet i Horsens."
           : "Form series or photo disguise does not match the Horsens workshop.");
@@ -619,14 +623,17 @@ export function initMission6(container, char, missionData, onComplete) {
         state.myS2Solved = true;
         save();
       } else if (!disguiseOk) {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Portrættets hovedbeklædning eller briller vil vække opsigt ved perronkontrollen!"
           : "Portrait headwear or glasses will trigger station inspection!");
       } else if (!roleOk || !aliasOk) {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Stilling eller dæknavn på kortet passer ikke med aftalen i Ørum Præstegård."
           : "Occupation or surname on the card does not match the Ørum Parsonage arrangement.");
       } else {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Det 3-cifrede kontrolstempel passer ikke til blanketserien og stillingen i matricen."
           : "The 3-digit control stamp does not match form series and occupation in the matrix.");

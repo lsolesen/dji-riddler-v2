@@ -15,12 +15,16 @@ export const mission6Data = {
   },
   hints: {
     da: [
-      "Trin 1: Se på både rygfarve og laksegl-prik på de fire mapper (to mapper har grøn ryg, men forskelligt laksegl!). Kobl samtidig havens spærringer med Gestapos placering udenfor. Trin 2: Krydstjek præstegårdsaftalen (dæknavn og erhverv) med trykkerens blanket-serie og optikerens forklædning i stempelmatricen.",
-      "Trin 1 løsning: Mappe I (grøn ryg + rød prik) -> Kurértaske til Bollerup; Mappe II (grøn ryg + gul prik) -> Skrivebordet; Mappe III (blå ryg + rød prik) og Mappe IV (rød ryg + blå prik) -> Kakkelovnen. Flugtrute på kortet: V1 (Nordvindue) -> H1 (Bøgehæk) -> U1 (Roms Hule). Trin 2 løsning: Løfting vælger Blanket-serie K + Blød filthat & klart vinduesglas; Siegumfeldt sætter Blød filthat + Hornstel m. vinduesglas + Handelsrejsende + Dæknavn CHRISTOFFERSEN + Stempel 472."
+      "Trin 1 • Hint: Se på både rygfarve og laksegl-farve på hver mappe, og vælg kun åbne, uovervågede veje fra huset ud mod skoven.",
+      "Trin 1 • Løsning: Mappe I (grøn + rød) -> Kurértaske; Mappe II (grøn + gul) -> Skrivebord; Mappe III (blå + rød) & Mappe IV (rød + blå) -> Kakkelovnen. Flugtrute: V1 -> H1 -> U1.",
+      "Trin 2 • Hint: Sammenhold dæknavn og stilling fra præstegårdsaftalen med blanketserie, forklædning og kontrolstempel i matricen.",
+      "Trin 2 • Løsning: Blanket-serie K, Blød filthat + Klart vinduesglas, stilling Handelsrejsende, dæknavn CHRISTOFFERSEN og kontrolstempel 472."
     ],
     en: [
-      "Stage 1: Check both spine color and wax-dot color on all four folders (two share a green spine with different dots!), and combine garden obstacles with Gestapo sentry positions. Stage 2: Cross-reference the parsonage cover role with the Horsens form series and disguise in the stamp matrix.",
-      "Stage 1 solution: Folder I (green spine + red dot) -> Bollerup's Briefcase; Folder II (green spine + yellow dot) -> Desk; Folder III (blue spine + red dot) & Folder IV (red spine + blue dot) -> Stove. Escape map: V1 -> H1 -> U1. Stage 2 solution: Løfting selects Series K + Soft felt hat & plain window-glass; Siegumfeldt sets Soft hat + Plain window-glass + Traveling Salesman + CHRISTOFFERSEN + Stamp 472."
+      "Stage 1 • Hint: Check both spine color and wax-seal color on each folder, and pick only clear, unwatched passages from house to woods.",
+      "Stage 1 • Solution: Folder I (green + red) -> Briefcase; Folder II (green + yellow) -> Desk; Folder III (blue + red) & Folder IV (red + blue) -> Stove. Escape path: V1 -> H1 -> U1.",
+      "Stage 2 • Hint: Match the parsonage alias and role against form series, disguise, and control stamp in the matrix.",
+      "Stage 2 • Solution: Form Series K, Soft felt hat + Plain window-glass, role Traveling Salesman, alias CHRISTOFFERSEN, and control stamp 472."
     ]
   },
   folders: [

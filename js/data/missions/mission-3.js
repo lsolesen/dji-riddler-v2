@@ -15,12 +15,16 @@ export const mission3Data = {
   },
   hints: {
     da: [
-      "Trin 1: Kobl værksteds-komponenterne (S-14, S-22, S-31, S-47) med Willy Steffensens skitse nedefra og op. Følg samtidig opmålingsprofilen gennem det 40 m lange rør fra Sydmundingen i den nøjagtige rækkefølge af forhindringer.",
-      "Trin 1 løsning: Lag 1 (Nederst) = S-22, Lag 2 = S-14, Lag 3 = S-47, Lag 4 (Øverst) = S-31. Rebtræk i røret: 8,0 m -> Løft over bundrist, 12,5 m -> Hold fuld stilstand, 20,0 m -> Kil ladning mod hvælving. Trin 2: Rulle B (1,5 s/cm) i 60 cm længde (= 90 sek.) ved Nordmundingen."
+      "Trin 1 • Hint: Kobl værkstedets komponenter med opbygningen nedefra og op, og følg afstanden fra Sydmundingen i stenkisten ved hver manøvre.",
+      "Trin 1 • Løsning: Lag 1 (Nederst) = S-22, Lag 2 = S-14, Lag 3 = S-47, Lag 4 (Øverst) = S-31. Rebtræk: 8,0 m -> Løft over bundrist, 12,5 m -> Hold fuld stilstand, 20,0 m -> Kil fast mod hvælving.",
+      "Trin 2 • Hint: Regn ud hvilken lunterulle og længde der giver præcis 90 sekunders brændetid, og vælg den rørmunding der fører sikkert bort fra patruljen.",
+      "Trin 2 • Løsning: Rulle B (1,5 sek./cm) skåret til 60 cm (= 90 sek.) med antænding ved Nordmundingen."
     ],
     en: [
-      "Stage 1: Match the workshop components (S-14, S-22, S-31, S-47) to Willy Steffensen's sketch from bottom to top. Follow the culvert survey profile from the South Mouth in the exact sequence of obstacles.",
-      "Stage 1 solution: Layer 1 (Bottom) = S-22, Layer 2 = S-14, Layer 3 = S-47, Layer 4 (Top) = S-31. Rope haul: 8.0 m -> Lift over floor grate, 12.5 m -> Hold dead quiet, 20.0 m -> Wedge charge against arch. Stage 2: Spool B (1.5 s/cm) cut to 60 cm (= 90 sec) at North Mouth."
+      "Stage 1 • Hint: Match the workshop units to the bottom-to-top stack, and follow the distance from the South Mouth inside the culvert for each maneuver.",
+      "Stage 1 • Solution: Tier 1 (Bottom) = S-22, Tier 2 = S-14, Tier 3 = S-47, Tier 4 (Top) = S-31. Rope haul: 8.0 m -> Lift over floor grate, 12.5 m -> Hold dead quiet, 20.0 m -> Wedge against arch.",
+      "Stage 2 • Hint: Calculate which fuse spool and cut length gives 90 seconds burn time, and pick the culvert mouth away from the patrol.",
+      "Stage 2 • Solution: Spool B (1.5 sec/cm) cut to 60 cm (= 90 sec) ignited at North Mouth."
     ]
   },
   sledParts: [

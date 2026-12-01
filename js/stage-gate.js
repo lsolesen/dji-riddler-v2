@@ -1,3 +1,5 @@
+import { addPenaltySeconds } from "./game-timer.js";
+
 export function deriveStageCode(missionNum, salt = "SVOVL") {
   const raw = `${missionNum}:${salt}:VEJLE1944`;
   let h = 2166136261;
@@ -51,6 +53,7 @@ export function bindStageLockCard(container, missionNum, myStage1Solved, stage2U
       onUnlock();
     } else {
       inp.value = "";
+      addPenaltySeconds(60, "wrong");
       if (onInvalid) onInvalid();
     }
   };

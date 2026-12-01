@@ -15,12 +15,16 @@ export const mission1Data = {
   },
   hints: {
     da: [
-      "Trin 1: Løfting og Siegumfeldt skal koble tørre kogler med en sammenhængende, patruljefri rute fra Fitting til Kolding på 110 km: Sæk 19 (62 km) og Sæk 27 (56 km) er begge tørre og giver 118 km samlet rækkevidde (56 + 44 = 100 km er for lidt). De to sammenhængende, frie spor fra Fitting til Kolding er Hjulsporet ved Stenhøj (58 km) + Gammel Tørvevej (52 km) = 110 km. Trin 2: Siegumfeldt finder toppe på 48° (Post A, næse mod vest) og 102° (Post B, næse mod sydøst) på 42,5 MHz; Løfting fratrækker misvisningen (+8° og -12° -> 40° og 114°) på kortet og aflæser kvadrat G4.",
-      "Trin 1 løsning: Løfting trækker Sæk 19 og Sæk 27 i generatorovnen; Siegumfeldt vælger Hjulsporet ved Stenhøj + Gammel Tørvevej på kortet. Trin 2 løsning: Frekvens 42,5 MHz; Post A = 48° -> 40°, Post B = 102° -> 114° -> Kvadrat G4."
+      "Trin 1 • Hint: Sammenhold fugtigheden i skovbunden (Siegumfeldt) med sækkenes brændværdi i km (Løfting) og find to tørre sække, der tilsammen når mindst 110 km. På skovkortet skal to sammenhængende spor føre fra Fitting til Kolding uden om de blokerede strækninger.",
+      "Trin 1 • Løsning: Løfting lægger Sæk 19 (62 km) og Sæk 27 (56 km) i generatorovnen (= 118 km). Siegumfeldt vælger Hjulsporet ved Stenhøj (58 km) og Gammel Tørvevej (52 km) på kortet (= 110 km).",
+      "Trin 2 • Hint: Siegumfeldt finder signal-toppen ved Post A og Post B og aflæser vinkel samt vognens retning. Løfting slår vognens retning op i misvisningstabellen og fratrækker misvisningen (husk at trække et negativt tal fra som +12°), før skæringspunktet aflæses på kortet.",
+      "Trin 2 • Løsning: Post A har top ved 48° (næse mod VEST -> 48° - 8° = 40°) og Post B ved 102° (næse mod SYDØST -> 102° - (-12°) = 114°). Strålerne skærer hinanden i kvadrat G4."
     ],
     en: [
-      "Stage 1: Løfting and Siegumfeldt pair dry cones with a connected, patrol-free route from Fitting to Kolding totaling 110 km: Sack 19 (62 km) and Sack 27 (56 km) are both dry and reach 118 km combined (56 + 44 = 100 km falls short). The two connected clear tracks from Fitting to Kolding are Stenhøj Wheel Track (58 km) + Old Peat Road (52 km) = 110 km. Stage 2: Siegumfeldt finds peaks at 48° (Post A, nose West) and 102° (Post B, nose Southeast) on 42.5 MHz; Løfting subtracts deviation (+8° and -12° -> 40° and 114°) on the map and reads grid G4.",
-      "Stage 1 solution: Løfting drags Sack 19 and Sack 27 into the gasifier; Siegumfeldt selects Stenhøj Wheel Track + Old Peat Road on the map. Stage 2 solution: Frequency 42.5 MHz; Post A = 48° -> 40°, Post B = 102° -> 114° -> Grid G4."
+      "Stage 1 • Hint: Combine forest-floor moisture (Siegumfeldt) with sack range in km (Løfting) to pick two dry sacks reaching at least 110 km. On the forest map, pick two connected tracks from Fitting to Kolding clear of patrols.",
+      "Stage 1 • Solution: Løfting loads Sack 19 (62 km) and Sack 27 (56 km) into the gasifier (= 118 km). Siegumfeldt picks Stenhøj Wheel Track (58 km) and Old Peat Road (52 km) on the map (= 110 km).",
+      "Stage 2 • Hint: Siegumfeldt finds peak signal at Post A and Post B and reports angle plus truck heading. Løfting looks up the heading in the deviation table and subtracts deviation (subtracting a negative number adds 12°) to find the map intersection.",
+      "Stage 2 • Solution: Post A peaks at 48° (nose WEST -> 48° - 8° = 40°) and Post B at 102° (nose SOUTHEAST -> 102° - (-12°) = 114°). Rays cross in grid G4."
     ]
   },
   coneSacks: [

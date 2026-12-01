@@ -1,4 +1,4 @@
-import "../../game-timer.js";
+import { addPenaltySeconds } from "../../game-timer.js";
 import { showNotice } from "../../app.js";
 import { getLang, pick, matchesCode } from "../../i18n.js";
 import { deriveStageCode, renderStageLockCard, bindStageLockCard } from "../../stage-gate.js";
@@ -216,7 +216,6 @@ export function initMission1(container, char, missionData, onComplete) {
         <div class="intel-dossier">
           <span class="intel-dossier-title">${lang === "da" ? "EFTERRETNINGSARK • FREKVENSER & VOGNMISVISNING" : "INTELLIGENCE SHEET • FREQUENCIES & TRUCK DEVIATION"}</span>
           <ul class="intel-list">
-            <li>${lang === "da" ? "<strong>39,5 MHz:</strong> Esbjerg Kystradio • <strong>42,5 MHz:</strong> Würzburg-radar (Fitting) • <strong>45,0 MHz:</strong> Flyvepladsens ledefyr." : "<strong>39.5 MHz:</strong> Esbjerg Coastal Radio • <strong>42.5 MHz:</strong> Würzburg Radar (Fitting) • <strong>45.0 MHz:</strong> Airfield Beacon."}</li>
             <li>${lang === "da" ? "<strong>Magnetisk misvisning</strong> (fratrækkes aflæst kompasvinkel):" : "<strong>Magnetic deviation</strong> (subtract from raw compass bearing):"}</li>
             ${missionData.deviationTable.map((r) => `<li>${pick(r.heading)}: <strong>${r.dev}</strong></li>`).join("")}
           </ul>
@@ -261,7 +260,7 @@ export function initMission1(container, char, missionData, onComplete) {
         </div>
       ` : `
         <p class="small-instrux">${lang === "da"
-          ? "Drej pejlerammen ved Post A og Post B for at finde signal-toppen, og meld kompasvinkler samt vognens retning videre til kortføreren."
+          ? "Drej pejlerammen ved Post A og Post B for at finde signal-toppen og find kompasvinklerne og vognes retning."
           : "Rotate the loop antenna at Post A and Post B to find the signal peak, and report compass bearings plus truck orientation to the map plotter."}</p>
 
         <div class="df-instrument-cabinet">
@@ -456,10 +455,12 @@ export function initMission1(container, char, missionData, onComplete) {
         state.myS1Solved = true;
         save();
       } else if (pickedObjs.length === 2 && !allDry) {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Mindst én af sækkene i ovnen er fugtig – generatorovnen soder til!"
           : "At least one sack in the hopper is damp — the gasifier tars up!");
       } else {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Vælg to tørre sække, hvis samlede rækkevidde når mindst 110 km til ruten."
           : "Select two dry sacks whose combined range reaches at least 110 km for the route.");
@@ -495,13 +496,15 @@ export function initMission1(container, char, missionData, onComplete) {
         state.myS1Solved = true;
         save();
       } else if (!reachesKolding) {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "De to valgte spor hænger ikke sammen hele vejen fra Fitting til Kolding."
           : "The two chosen tracks do not form a connected route from Fitting to Kolding.");
       } else {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
-          ? "Den valgte rute passerer forbi en tysk hundepatrulje – tjek notatet fra skovfogeden."
-          : "Selected route crosses a German dog patrol — check the forester's note.");
+          ? "Den valgte rute passerer forbi en tysk hundepatrulje."
+          : "Selected route crosses a German dog patrol.");
       }
     });
   }
@@ -557,6 +560,7 @@ export function initMission1(container, char, missionData, onComplete) {
         state.myS2Solved = true;
         save();
       } else {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Pejlestrålerne eller kortkvadratet rammer ved siden af målet."
           : "Bearings or grid square miss the target installation.");
@@ -623,6 +627,7 @@ export function initMission1(container, char, missionData, onComplete) {
               state.myS2Solved = true;
         save();
       } else {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Kontrollér pejlerammens top-vinkler ved Post A og Post B samt kortkvadratet."
           : "Check loop antenna peaks at Post A and Post B, and the grid square.");

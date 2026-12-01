@@ -1,4 +1,5 @@
 import { showNotice } from "../../app.js";
+import { addPenaltySeconds } from "../../game-timer.js";
 import { getLang, pick, matchesCode } from "../../i18n.js";
 import { deriveStageCode, renderStageLockCard, bindStageLockCard } from "../../stage-gate.js";
 
@@ -305,6 +306,7 @@ export function initMission4(container, char, missionData, onComplete) {
         state.myS1Solved = true;
         save();
       } else {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Dæknavnet fra morsesignalet eller skjulestedet ved Korning Kirkegård stemmer ikke."
           : "Decoded Morse alias or churchyard cache spot does not match.");
@@ -342,10 +344,12 @@ export function initMission4(container, char, missionData, onComplete) {
         state.myS1Solved = true;
         save();
       } else if (!kwOk) {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Stikordet passer ikke til den kontaktmand, der morsede fra grøftekanten."
           : "Spoken train password does not match the contact who flashed from the ditch.");
       } else {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Etapernes rækkefølge udsætter cykelholdet for tyskernes øvelse eller Tirsbæk-braget kl. 00.30."
           : "Stage sequence exposes the cyclists to the German drill or the 00:30 blast.");
@@ -370,6 +374,7 @@ export function initMission4(container, char, missionData, onComplete) {
         state.myS2Solved = true;
         save();
       } else {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Vejnavnet stemmer ikke med udgangen oven for Tirsbæk Skov."
           : "Road name does not match the exit above Tirsbæk Woods.");
@@ -384,6 +389,7 @@ export function initMission4(container, char, missionData, onComplete) {
       if (d === "S" || d === "W") {
         state.blindSteps = [];
         save();
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Skråningen gled under fødderne ned i brombærkrattet mod den osende lunte – tilbage ved Nordmundingen!"
           : "You slid downhill into the brambles toward the smoking fuse — back at North Mouth!");
@@ -401,6 +407,7 @@ export function initMission4(container, char, missionData, onComplete) {
     lampBtn.addEventListener("click", () => {
       state.blindSteps = [];
       save();
+      addPenaltySeconds(60);
       showNotice(lang === "da"
         ? "Lyskeglen røbede jer mellem stammerne – tyske vagtskud smældede! Tilbage ved Nordmundingen."
         : "The flashlight beam gave you away among the trees — German shots rang out! Back at North Mouth.");
@@ -421,6 +428,7 @@ export function initMission4(container, char, missionData, onComplete) {
       } else {
         state.blindSteps = [];
         save();
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "I ramte tæt underskov uden gennemslip i mørket – tilbage ved Nordmundingen."
           : "Blocked by dense undergrowth in the dark — back at North Mouth.");

@@ -2,8 +2,14 @@ import { showNotice } from "../../app.js";
 import { getLang, pick, matchesCode } from "../../i18n.js";
 import { deriveStageCode, renderStageLockCard, bindStageLockCard } from "../../stage-gate.js";
 import {
+  addPenaltySeconds,
   ensureCampaignStartTime,
   markCampaignFinished,
+  getPurePlayElapsedMs,
+  getWrongGuesses,
+  getHintsUsed,
+  getSolutionsUsed,
+  getPenaltySeconds,
   formatDurationMs,
   restartFullCampaign
 } from "../../game-timer.js";
@@ -197,6 +203,12 @@ export function initMission7(container, char, missionData, onComplete) {
   if (bothStagesDone) {
     const elapsedMs = markCampaignFinished();
     const formattedTime = formatDurationMs(elapsedMs);
+    const pureTimeStr = formatDurationMs(getPurePlayElapsedMs());
+    const wrongCount = getWrongGuesses();
+    const hintCount = getHintsUsed();
+    const solCount = getSolutionsUsed();
+    const penSec = getPenaltySeconds();
+    const spotlessRun = wrongCount === 0 && hintCount === 0 && solCount === 0;
 
     if (appRoot) {
       appRoot.classList.add("victory-page-mode");
@@ -212,7 +224,7 @@ export function initMission7(container, char, missionData, onComplete) {
     }
 
     requestAnimationFrame(() => {
-      document.querySelectorAll(".briefing-box, .banner-period-tag, .overlay-mission-pill, .epilogue-theatre-card, .sticky-mobile-next").forEach((el) => {
+      document.querySelectorAll(".briefing-box, .banner-period-tag, .overlay-mission-pill, .overlay-timer-pill, .overlay-right-cluster, .epilogue-theatre-card, .sticky-mobile-next").forEach((el) => {
         if (!container.contains(el)) {
           el.style.display = "none";
         }
@@ -231,13 +243,22 @@ export function initMission7(container, char, missionData, onComplete) {
       <p class="victory-story-lead">
         ${lang === "da"
           ? "Fra de første forberedelser og hemmelige depoter til aktionerne ved Tirsbæk-jernbanen, livet under jorden og majdagene 1945: Dannebrog går til tops over Den Jyske Idrætsskole i Vejle, og krigens mørke er endelig forbi."
-          : "From the hidden TNT sacks in the sand filter and the 40-meter culvert beneath Tirsbæk to the escape into Roms Hule and the BBC broadcast at Ørum Parsonage: Dannebrog flies high above Den Jyske Idrætsskole once more, and you step forward as free men."}
+          : "From the first preparations and hidden caches to the Tirsbæk railway strikes, life underground, and the May days of 1945: Dannebrog flies high above Den Jyske Idrætsskole in Vejle once more, and the darkness of the occupation is finally over."}
       </p>
 
       <div class="victory-stats-panel">
-        <span class="victory-time-label">${lang === "da" ? "SAMLET GENNEMFØRELSESTID" : "TOTAL COMPLETION TIME"}</span>
+        <span class="victory-time-label">${lang === "da" ? "SAMLET GENNEMFØRELSESTID (INKL. TILLÆG)" : "TOTAL COMPLETION TIME (INCL. PENALTIES)"}</span>
         <span class="victory-time-digits">⏱ ${formattedTime}</span>
-        <span class="victory-sub-meta">${lang === "da" ? "Alle 7 missioner fuldført • August 1944 – Maj 1945" : "All 7 missions completed • August 1944 – May 1945"}</span>
+        <div class="victory-breakdown-row">
+          <span>${lang === "da" ? `Ren spilletid: ${pureTimeStr}` : `Pure play time: ${pureTimeStr}`}</span>
+          <span>•</span>
+          <span>${lang === "da" ? `Fejlgæt: ${wrongCount}` : `Wrong guesses: ${wrongCount}`}</span>
+          <span>•</span>
+          <span>${lang === "da" ? `Hints / løsninger: ${hintCount} / ${solCount}` : `Hints / solutions: ${hintCount} / ${solCount}`}</span>
+          ${penSec > 0 ? `<span>•</span><span style="color:#ffb3b3;">+${formatDurationMs(penSec * 1000)}</span>` : ""}
+        </div>
+        ${spotlessRun ? `<div class="victory-clean-badge">★ ${lang === "da" ? "Fejlfrit gennemløb uden hjælp!" : "Flawless run without hints!"}</div>` : ""}
+        <span class="victory-sub-meta" style="display:block;margin-top:8px;">${lang === "da" ? "Alle 7 missioner fuldført • 1943 – Maj 1945" : "All 7 missions completed • 1943 – May 1945"}</span>
       </div>
 
       ${!state.confirmRestart ? `
@@ -632,6 +653,7 @@ export function initMission7(container, char, missionData, onComplete) {
         state.myS1Solved = true;
         save();
       } else {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Mødestedet eller klokkeslættet stemmer ikke med særmeldingen fra London."
           : "Gathering place or assembly hour does not match London's special message.");
@@ -710,6 +732,7 @@ export function initMission7(container, char, missionData, onComplete) {
       } else {
         state.probeResult = "STATIC";
         state.isPlayingAudio = false;
+        addPenaltySeconds(60);
         save();
         playShortwaveStaticBurst();
       }
@@ -838,6 +861,7 @@ export function initMission7(container, char, missionData, onComplete) {
         state.myS2Solved = true;
         save();
       } else {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Et eller flere navneskilte sidder under et forkert portræt – tjek påklædning og kendetegn igen."
           : "One or more nameplates sit beneath the wrong portrait — check appearance clues again.");
@@ -946,6 +970,7 @@ export function initMission7(container, char, missionData, onComplete) {
         state.myS2Solved = true;
         save();
       } else {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "De fem portrætters rækkefølge fra venstre mod højre stemmer endnu ikke med opstillingen ved flagstangen."
           : "The five portraits' left-to-right order does not yet match the flagpole lineup.");

@@ -1,5 +1,6 @@
 import "../../game-timer.js";
 import { showNotice } from "../../app.js";
+import { addPenaltySeconds } from "../../game-timer.js";
 import { getLang, pick, matchesCode } from "../../i18n.js";
 import { deriveStageCode, renderStageLockCard, bindStageLockCard } from "../../stage-gate.js";
 
@@ -519,10 +520,12 @@ export function initMission2(container, char, missionData, onComplete) {
         state.myS1Solved = true;
         save();
       } else if (curSlot && (curSlot.time === "17:30" || curSlot.time === "18:30")) {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Skolens egne folk er inden døre, men ude på Nørreskovstien går en tysk patrulje forbi dækslerne på dette tidspunkt!"
           : "School staff are indoors, but outside the fence a German patrol passes the hatches at this hour!");
       } else {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Tidsvinduet eller kridtkassens stempel stemmer ikke (to kasser vejer 150 kg på fragtbrevet – kun én af dem indeholder ægte hvidt kridt)."
           : "Time window or chalk crate code is wrong (two crates weigh 150 kg on the waybill — only one holds harmless white chalk).");
@@ -573,6 +576,7 @@ export function initMission2(container, char, missionData, onComplete) {
         state.valves = { LEFT: "DEG0", MID: "DEG0", RIGHT: "DEG60" };
         state.pitDrained = false;
         save();
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Tilbageslag i rørene! Forkert ventil-vinkel på et af de tre rør – hjulene slog tilbage i udgangsstilling."
           : "Water hammer in the pipes! Wrong valve angle on one of the pipes — wheels kicked back to start.");
@@ -681,14 +685,17 @@ export function initMission2(container, char, missionData, onComplete) {
       const cratesOk = missionData.crates.every((cr) => state.crateAssign[cr.id] === cr.target);
       const timeOk = state.siegTime === missionData.correctWindowTime;
       if (!state.pitDrained) {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Kamrene er ikke tørlagte endnu!"
           : "The basins are not drained yet!");
       } else if (!placedAll || !cratesOk) {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Kassernes placering i Syd-filteret, Øst-brønden og Materialeskuret stemmer ikke med vægtene og indholdet."
           : "Crate placement across South Filter, East Well and Tool Shed does not match weights and contents.");
       } else if (!timeOk) {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "På det valgte klokkeslæt er der enten folk ude på skolen eller tysk patrulje på skovstien!"
           : "At the chosen hour there is either school activity or a German patrol on the forest path!");
@@ -765,6 +772,7 @@ export function initMission2(container, char, missionData, onComplete) {
         state.myS2Solved = true;
         save();
       } else {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Fejlkobling på omstillingsbordet – tjek både rød kaldesnor, grøn afledningssnor og den sorte spærreprop."
           : "Switchboard mispatch — check the red call cord, green decoy cord, and black blocking plug.");
@@ -811,6 +819,7 @@ export function initMission2(container, char, missionData, onComplete) {
         state.signalSeq = [];
         state.lastFlash = "";
         save();
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Lygtesignalet eller udryknings-journalnummeret stemte ikke – blinkserien er nulstillet."
           : "Headlamp flash sequence or dispatch journal number did not match — sequence reset.");

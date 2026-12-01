@@ -15,12 +15,16 @@ export const mission7Data = {
   },
   hints: {
     da: [
-      "Trin 1: Kobl London-lytteplanens støjfrie meterbånd og krystal-tillæg med bølgelængde-tabellen på radioens bagplade (31 m = 9,30 MHz + 0,35 MHz = 9,65 MHz), og tryk Prøv frekvens. Trin 2: Træk navneskiltene ind under de fem portrætter hos Løfting, og træk de fem portrætter i rigtig rækkefølge ved flagstangen hos Siegumfeldt.",
-      "Trin 1 løsning: Drej Bølgebånd til 9,30 MHz og Fin-indstilling til +0,35 MHz (= 9,65 MHz) -> Prøv frekvens; Løfting indtaster IDRÆTSSKOLEN (eller NØRRESKOVEN) og kl. 08:30. Trin 2 løsning (fra venstre mod højre, Plads 1–5): 1. Willy Eisfeldt -> 2. Willy Steffensen -> 3. Ingrid Thomsen -> 4. Svend Aage Thomsen -> 5. Thormod Petersen."
+      "Trin 1 • Hint: Find den støjfrie bølgelængde på radioens bagplade og læg det angivne MHz-tillæg til for at høre særmeldingen.",
+      "Trin 1 • Løsning: Bølgebånd 31 m (9,30 MHz) + fin-indstilling +0,35 MHz = 9,65 MHz -> Prøv frekvens. Mødested: IDRÆTSSKOLEN (eller NØRRESKOVEN) kl. 08:30.",
+      "Trin 2 • Hint: Sammenhold kendetegn og påklædning med opstillingen fra venstre mod højre ved flagstangen.",
+      "Trin 2 • Løsning: Navneskilte under portrætterne og rækkefølge (1–5): 1. Willy Eisfeldt -> 2. Willy Steffensen -> 3. Ingrid Thomsen -> 4. Svend Aage Thomsen -> 5. Thormod Petersen."
     ],
     en: [
-      "Stage 1: Combine the unjammed meter band and crystal offset from the London schedule with the wavelength chart on the radio backplate (31 m = 9.30 MHz + 0.35 MHz = 9.65 MHz), then press Test Frequency. Stage 2: Drag the brass nameplates under the five portraits for Løfting, and line up the five portraits left-to-right beside the flagpole for Siegumfeldt.",
-      "Stage 1 solution: Set Waveband to 9.30 MHz and Fine-tune to +0.35 MHz (= 9.65 MHz) -> Test Frequency; Løfting logs IDRÆTSSKOLEN (or NØRRESKOVEN) and 08:30. Stage 2 solution (left to right, Pos 1–5): 1. Willy Eisfeldt -> 2. Willy Steffensen -> 3. Ingrid Thomsen -> 4. Svend Aage Thomsen -> 5. Thormod Petersen."
+      "Stage 1 • Hint: Look up the clear meter band on the backplate and add the stated MHz offset to hear the special message.",
+      "Stage 1 • Solution: Waveband 31 m (9.30 MHz) + fine-tune +0.35 MHz = 9.65 MHz -> Test Frequency. Assembly: IDRÆTSSKOLEN (or NØRRESKOVEN) at 08:30.",
+      "Stage 2 • Hint: Match appearance details with the left-to-right lineup by the flagpole.",
+      "Stage 2 • Solution: Nameplates under portraits and order (1–5): 1. Willy Eisfeldt -> 2. Willy Steffensen -> 3. Ingrid Thomsen -> 4. Svend Aage Thomsen -> 5. Thormod Petersen."
     ]
   },
   audioCandidates: ["./frihedsbudskabet.mp3", "./audio/frihedsbudskabet.mp3"],

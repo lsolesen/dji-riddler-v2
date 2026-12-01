@@ -15,12 +15,16 @@ export const mission4Data = {
   },
   hints: {
     da: [
-      "Trin 1: Afspil de 4 morsebostaver fra grøftekanten ét for ét eller samlet, og slå bogstaverne op i morse-nøglen for at finde kontaktmandens dæknavn, stikordet og nødordren.",
-      "Trin 1 løsning: Lygten morser B-Ø-G-H (-... / ---. / --. / ....). Løfting taster BØGH og vælger Gravstenen ved Nordmuren. Siegumfeldt taster tog-stikordet PØLSEPIND og rækkefølgen: 1. Afblæs ved Hatting -> 2. Skjul ved Korning Kirkegård -> 3. Forbi Bredal før kl. 00.30. Trin 2: N -> E -> N -> NE fører op til ASSENDRUPVEJEN."
+      "Trin 1 • Hint: Afkod de fire morsebostaver fra lygten for at finde kontaktmanden, stikordet og et mørklagt skjulested, og ordn etaperne i tidsfølge.",
+      "Trin 1 • Løsning: Lygten blinker B-Ø-G-H. Dæknavn: BØGH, skjulested: Gravstenen ved Nordmuren, stikord: PØLSEPIND. Rækkefølge: 1. Afblæs ved Hatting -> 2. Skjul 50 kg ved Korning Kirkegård -> 3. Forbi Bredal før braget kl. 00.30.",
+      "Trin 2 • Hint: Bevæg jer gennem terrænet uden lys mod højere og mere åbent terræn op til skovdiget, og find vejnavnet ovenfor.",
+      "Trin 2 • Løsning: Retninger: N -> E -> N -> NE; vejnavnet oven for diget er ASSENDRUPVEJ."
     ],
     en: [
-      "Stage 1: Play the 4 Morse letters from the roadside ditch together or letter-by-letter, decoding the contact's alias in the Morse table to find the spoken train password and emergency route.",
-      "Stage 1 solution: Lamp flashes B-Ø-G-H (-... / ---. / --. / ....). Løfting enters BØGH and picks Gravestone by North Wall. Siegumfeldt enters train password PØLSEPIND and sorts: 1. Abort at Hatting -> 2. Hide at Korning Churchyard -> 3. Past Bredal before 00:30. Stage 2: N -> E -> N -> NE leads to ASSENDRUPVEJ."
+      "Stage 1 • Hint: Decode the four Morse letters from the lamp to identify the contact, cue word, and shadowed cache spot, and sort the stages chronologically.",
+      "Stage 1 • Solution: Lamp flashes B-Ø-G-H. Alias: BØGH, cache: Gravestone by North Wall, cue: PØLSEPIND. Order: 1. Abort at Hatting -> 2. Hide 50 kg at Korning Churchyard -> 3. Past Bredal before the 00:30 blast.",
+      "Stage 2 • Hint: Move unlit toward higher ground up to the forest dike, and identify the road above it.",
+      "Stage 2 • Solution: Directions: N -> E -> N -> NE; road above the dike is ASSENDRUPVEJ."
     ]
   },
   // Ægte morsekode for B - Ø - G - H

@@ -2,6 +2,7 @@ import { showPoster } from "./views/poster.js";
 import { showIntro } from "./views/intro.js";
 import { showRoleChooser } from "./views/roles.js";
 import { showMission } from "./views/game.js";
+import { clearAllTimerStorage } from "./game-timer.js";
 
 window.addEventListener("error", (event) => {
   const app = document.getElementById("app");
@@ -54,6 +55,7 @@ export function resetGameStorage(targetChapter = 0) {
     if (k && k.startsWith("svovlkridt_m")) keys.push(k);
   }
   keys.forEach((k) => localStorage.removeItem(k));
+  clearAllTimerStorage();
   updateState({ ...defaultState, chapter: targetChapter, lang: currentLang });
 }
 

@@ -1,5 +1,6 @@
 import "../../game-timer.js";
 import { showNotice } from "../../app.js";
+import { addPenaltySeconds } from "../../game-timer.js";
 import { getLang, pick } from "../../i18n.js";
 import { deriveStageCode, renderStageLockCard, bindStageLockCard } from "../../stage-gate.js";
 
@@ -488,6 +489,7 @@ export function initMission3(container, char, missionData, onComplete) {
         state.myS1Solved = true;
         save();
       } else {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Slædens lag fra stenbund (Lag 1) til hvælving (Lag 4) stemmer ikke med konstruktionen."
           : "Sled tiers from floor base (Tier 1) to stone arch (Tier 4) do not match the workshop design.");
@@ -559,6 +561,7 @@ export function initMission3(container, char, missionData, onComplete) {
         state.sledMeters = 0;
         state.maneuvers = [];
         save();
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Manøvrernes rækkefølge eller metermål i tunnelen stemte ikke – slæden skurrede mod stenløbet og måtte trækkes ud til 0 m!"
           : "Maneuver sequence or meter marks in the culvert did not match — sled scraped the stone invert and was pulled back to 0 m!");
@@ -596,6 +599,7 @@ export function initMission3(container, char, missionData, onComplete) {
         state.myS2Solved = true;
         save();
       } else {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Lunterulle eller antændingsmunding stemmer ikke med forholdene ved dæmningen."
           : "Fuse spool or ignition mouth does not match field conditions.");
@@ -625,6 +629,7 @@ export function initMission3(container, char, missionData, onComplete) {
         state.myS2Solved = true;
         save();
       } else {
+        addPenaltySeconds(60);
         showNotice(lang === "da"
           ? "Den afskårne luntelængde eller valgte rørmunding giver ikke de krævede 90 sekunders sikker flugt."
           : "Cut fuse length or culvert mouth does not provide the required 90-second safe escape.");

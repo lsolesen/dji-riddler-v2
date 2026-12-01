@@ -15,12 +15,16 @@ export const mission2Data = {
   },
   hints: {
     da: [
-      "Trin 1: Kobl rørtyperne i brønden med forstanderens rørtegning for at tørlægge kamrene med hovedhåndtaget. Krydstjek derefter banefragtbrevets vægte med kassernes indhold (bemærk at to kasser vejer 150 kg!), og afstem skolens dagsprogram med patruljerne i Nørreskoven.",
-      "Trin 1 løsning: Venstre hjul = Lodret (120°), Midterste hjul = Skråt (60°), Højre hjul = Vandret (0°) -> Træk i håndtaget. Træk VN-41 + VN-58 i Syd-filteret, VN-63 i Øst-brønden, og kridtkassen VN-19 ind i Skuret. Tid: Kl. 19:30 på begge enheder + VN-19 på kvitteringen. Trin 2: Rød B2->L18, Grøn P4->L11, Sort T9; Journal 308 og Kort grøn -> Mørklagt pause -> Dobbelt hvid."
+      "Trin 1 • Hint: Kobl rørtyperne i brønden med forstanderens rørtegning for at tørlægge kamrene med hovedhåndtaget, og krydstjek derefter banefragtbrevets vægte med kassernes indhold.",
+      "Trin 1 • Løsning: Venstre hjul = Lodret (120°), Midterste hjul = Skråt (60°), Højre hjul = Vandret (0°) -> Træk i håndtaget. Træk VN-41 + VN-58 i Syd-filteret, VN-63 i Øst-brønden, og kridtkassen VN-19 ind i Skuret. Tid: Kl. 19:30 + VN-19 på kvitteringen.",
+      "Trin 2 • Hint: Afgør hvem der ringer ind, hvor vognen venter, hvordan vagtchefen holdes optaget og tysk medhør afbrydes, samt hvilket tre-trins lygtesignal der passer.",
+      "Trin 2 • Løsning: Rød snor B2 -> L18, Grøn snor P4 -> L11, Sort prop i Kreds T9; Journalnummer 308 og lygtesignal: Kort grøn -> Mørklagt pause -> Dobbelt hvid."
     ],
     en: [
-      "Stage 1: Match the pipe types in the pit with the blueprint to drain the basins using the main lever. Cross-check waybill weights against crate contents (two crates weigh 150 kg!), and align the school schedule with Nørreskoven patrols.",
-      "Stage 1 solution: Left wheel = Vertical (120°), Middle wheel = Angled (60°), Right wheel = Horizontal (0°) -> Pull lever. Drag VN-41 + VN-58 into South Filter, VN-63 into East Well, and chalk crate VN-19 into the Shed. Time: 19:30 on both devices + VN-19 on receipt. Stage 2: Red B2->L18, Green P4->L11, Black T9; Journal 308 and Short green -> Dark pause -> Double white."
+      "Stage 1 • Hint: Match the pipe types in the pit with the blueprint to drain the basins using the main lever, then cross-check waybill weights against crate contents.",
+      "Stage 1 • Solution: Left wheel = Vertical (120°), Middle wheel = Angled (60°), Right wheel = Horizontal (0°) -> Pull lever. Drag VN-41 + VN-58 into South Filter, VN-63 into East Well, and chalk crate VN-19 into the Shed. Time: 19:30 + VN-19 on receipt.",
+      "Stage 2 • Hint: Determine who calls in, where the van waits, how to keep the duty chief busy and block German tapping, and match the 3-step flash signal.",
+      "Stage 2 • Solution: Red cord B2 -> L18, Green cord P4 -> L11, Black plug in Relay T9; Journal number 308 and flash sequence: Short green -> Dark pause -> Double white."
     ]
   },
   schoolSchedule: [
