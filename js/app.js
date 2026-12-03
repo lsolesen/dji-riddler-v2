@@ -3,6 +3,7 @@ import { showIntro } from "./views/intro.js";
 import { showRoleChooser } from "./views/roles.js";
 import { showMission } from "./views/game.js";
 import { clearAllTimerStorage } from "./game-timer.js";
+import "./dev-bar.js";
 
 window.addEventListener("error", (event) => {
   const app = document.getElementById("app");

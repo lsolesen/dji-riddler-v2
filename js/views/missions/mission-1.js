@@ -9,7 +9,7 @@ export function initMission1(container, char, missionData, onComplete) {
   const isLofting = char.id === "lofting";
   const storageKey = `svovlkridt_m1_v41_${char.id}`;
 
-  const state = JSON.parse(localStorage.getItem(storageKey) || JSON.stringify({
+  const defaultState = {
     hopperIds: [],
     selectedSackId: null,
     pickedTracks: [],
@@ -22,7 +22,22 @@ export function initMission1(container, char, missionData, onComplete) {
     bearingB: 90,
     gridInput: "",
     myS2Solved: false
-  }));
+  };
+  let parsedState = {};
+  try {
+    const rawSaved = localStorage.getItem(storageKey);
+    if (rawSaved) parsedState = JSON.parse(rawSaved) || {};
+  } catch {}
+  const state = {
+    ...defaultState,
+    ...parsedState,
+    hopperIds: Array.isArray(parsedState.hopperIds) ? parsedState.hopperIds : [],
+    pickedTracks: Array.isArray(parsedState.pickedTracks) ? parsedState.pickedTracks : [],
+    loopAngleA: Number.isFinite(Number(parsedState.loopAngleA)) ? Number(parsedState.loopAngleA) : 25,
+    loopAngleB: Number.isFinite(Number(parsedState.loopAngleB)) ? Number(parsedState.loopAngleB) : 65,
+    bearingA: Number.isFinite(Number(parsedState.bearingA)) ? Number(parsedState.bearingA) : 55,
+    bearingB: Number.isFinite(Number(parsedState.bearingB)) ? Number(parsedState.bearingB) : 90
+  };
 
   const save = () => {
     localStorage.setItem(storageKey, JSON.stringify(state));
@@ -42,11 +57,14 @@ export function initMission1(container, char, missionData, onComplete) {
 
   const activePostKey = state.dfPost === "B" ? "B" : "A";
   const activePostSpec = missionData.dfPosts[activePostKey] || missionData.dfPosts.A;
+  const truckHeadingDeg = activePostKey === "B" ? 135 : 270; // 270° = VEST (venstre), 135° = SYDØST (nederst th.)
   const peakAzA = 48;
   const peakAzB = 102;
   const activePeakAz = activePostKey === "B" ? peakAzB : peakAzA;
   const rawAngle = activePostKey === "B" ? Number(state.loopAngleB) : Number(state.loopAngleA);
-  const curLoopAngle = Number.isFinite(rawAngle) ? rawAngle : 0;
+  const curLoopAngle = Number.isFinite(rawAngle) ? Math.max(0, Math.min(179, Math.round(rawAngle))) : 0;
+  const safeBearingA = Number.isFinite(Number(state.bearingA)) ? Number(state.bearingA) : 55;
+  const safeBearingB = Number.isFinite(Number(state.bearingB)) ? Number(state.bearingB) : 90;
   const angleDiff = Math.abs(curLoopAngle - activePeakAz);
   const alignedRatio = Math.max(0, Math.min(1, 1 - angleDiff / 45));
   const signalPct = Math.round(alignedRatio * 100);
@@ -226,11 +244,25 @@ export function initMission1(container, char, missionData, onComplete) {
           : "Drag the bearing rays for Post A and Post B on the staff map to their deviation-corrected angles, and enter the grid square where they cross."}</p>
 
         <div class="slider-pair">
-          <label>Post A: <strong id="m1-ba-readout">${state.bearingA}°</strong>
-            <input type="range" id="m1-ba" class="culvert-range-slider" min="15" max="155" value="${state.bearingA}">
+          <label>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <span>Post A: <strong id="m1-ba-readout">${safeBearingA}°</strong></span>
+              <span style="display:inline-flex;gap:4px;">
+                <button type="button" class="btn btn-sm btn-muted" data-step-ba="-1" style="padding:2px 8px;">−1°</button>
+                <button type="button" class="btn btn-sm btn-muted" data-step-ba="1" style="padding:2px 8px;">+1°</button>
+              </span>
+            </div>
+            <input type="range" id="m1-ba" class="culvert-range-slider" min="15" max="155" value="${safeBearingA}">
           </label>
-          <label>Post B: <strong id="m1-bb-readout">${state.bearingB}°</strong>
-            <input type="range" id="m1-bb" class="culvert-range-slider" min="15" max="155" value="${state.bearingB}">
+          <label>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <span>Post B: <strong id="m1-bb-readout">${safeBearingB}°</strong></span>
+              <span style="display:inline-flex;gap:4px;">
+                <button type="button" class="btn btn-sm btn-muted" data-step-bb="-1" style="padding:2px 8px;">−1°</button>
+                <button type="button" class="btn btn-sm btn-muted" data-step-bb="1" style="padding:2px 8px;">+1°</button>
+              </span>
+            </div>
+            <input type="range" id="m1-bb" class="culvert-range-slider" min="15" max="155" value="${safeBearingB}">
           </label>
         </div>
 
@@ -245,8 +277,8 @@ export function initMission1(container, char, missionData, onComplete) {
               <line x1="0" y1="${idx * 60}" x2="540" y2="${idx * 60}" stroke="rgba(59,58,54,0.18)" stroke-width="1"/>
               <text x="5" y="${idx * 60 + 34}" font-size="11" fill="#5a5548" font-family="monospace">${r}</text>
             </g>`).join("")}
-            <line id="m1-ray-a" x1="258" y1="335" x2="${258 + Math.sin(Number(state.bearingA) * Math.PI / 180) * 380}" y2="${335 - Math.cos(Number(state.bearingA) * Math.PI / 180) * 380}" stroke="#2b3d54" stroke-width="2.8" stroke-dasharray="6 4"/>
-            <line id="m1-ray-b" x1="125" y1="88" x2="${125 + Math.sin(Number(state.bearingB) * Math.PI / 180) * 380}" y2="${88 - Math.cos(Number(state.bearingB) * Math.PI / 180) * 380}" stroke="#8a241c" stroke-width="2.8" stroke-dasharray="6 4"/>
+            <line id="m1-ray-a" x1="258" y1="335" x2="${258 + Math.sin(safeBearingA * Math.PI / 180) * 380}" y2="${335 - Math.cos(safeBearingA * Math.PI / 180) * 380}" stroke="#2b3d54" stroke-width="2.8" stroke-dasharray="6 4"/>
+            <line id="m1-ray-b" x1="125" y1="88" x2="${125 + Math.sin(safeBearingB * Math.PI / 180) * 380}" y2="${88 - Math.cos(safeBearingB * Math.PI / 180) * 380}" stroke="#8a241c" stroke-width="2.8" stroke-dasharray="6 4"/>
             <circle cx="258" cy="335" r="6" fill="#2b3d54"/>
             <text x="268" y="339" font-size="11" font-weight="bold" fill="#2b3d54" font-family="monospace">Post A</text>
             <circle cx="125" cy="88" r="6" fill="#8a241c"/>
@@ -260,7 +292,7 @@ export function initMission1(container, char, missionData, onComplete) {
         </div>
       ` : `
         <p class="small-instrux">${lang === "da"
-          ? "Drej pejlerammen ved Post A og Post B for at finde signal-toppen og find kompasvinklerne og vognes retning."
+          ? "Drej pejlerammen ved Post A og Post B for at finde signal-toppen og find kompasvinklerne og vognens retning."
           : "Rotate the loop antenna at Post A and Post B to find the signal peak, and report compass bearings plus truck orientation to the map plotter."}</p>
 
         <div class="df-instrument-cabinet">
@@ -270,57 +302,113 @@ export function initMission1(container, char, missionData, onComplete) {
               <button type="button" class="btn btn-sm ${activePostKey === "B" ? "btn-primary" : "btn-muted"}" data-df-post="B">Post B</button>
             </div>
             <span style="font-family:'Special Elite',monospace;font-size:0.75rem;color:#cfd6ca;">
-              ${lang === "da" ? "WÜRZBURG-RADAR • PEJLERAMME" : "WÜRZBURG RADAR • LOOP DF"}
+              ${lang === "da" ? "WÜRZBURG-RADAR • PEJLERAMME (0–179°)" : "WÜRZBURG RADAR • LOOP DF (0–179°)"}
             </span>
           </div>
 
           <div class="df-controls-grid">
             <div class="df-station-panel">
-              <svg viewBox="0 0 150 132" style="width:136px;height:120px;display:block;margin:0 auto;">
-                <circle cx="75" cy="64" r="46" fill="#14171b" stroke="#5b6270" stroke-width="2"/>
-                <text x="75" y="13" text-anchor="middle" font-size="8.5" fill="#c8c2b2" font-family="monospace">N</text>
-                <text x="75" y="122" text-anchor="middle" font-size="8.5" fill="#c8c2b2" font-family="monospace">S</text>
-                <text x="134" y="67" text-anchor="middle" font-size="8.5" fill="#c8c2b2" font-family="monospace">Ø</text>
-                <text x="16" y="67" text-anchor="middle" font-size="8.5" fill="#c8c2b2" font-family="monospace">V</text>
+              <svg viewBox="0 0 176 164" style="width:166px;height:154px;display:block;margin:0 auto;">
+                <!-- Ydre kompasring -->
+                <circle cx="88" cy="82" r="62" fill="#14171b" stroke="#5b6270" stroke-width="2"/>
+                <circle cx="88" cy="82" r="52" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="2 4"/>
+                <text x="88" y="14" text-anchor="middle" font-size="10" font-weight="bold" fill="#e6e0d0" font-family="monospace">N</text>
+                <text x="88" y="157" text-anchor="middle" font-size="10" font-weight="bold" fill="#e6e0d0" font-family="monospace">S</text>
+                <text x="162" y="86" text-anchor="middle" font-size="10" font-weight="bold" fill="#e6e0d0" font-family="monospace">Ø</text>
+                <text x="14" y="86" text-anchor="middle" font-size="10" font-weight="bold" fill="#e6e0d0" font-family="monospace">V</text>
 
-                <g id="m1-loop-svg-group" transform="translate(75,64) rotate(${curLoopAngle})">
-                  <rect x="-22" y="-15" width="44" height="30" rx="3" fill="none" stroke="${lockedPeak ? "#4ade80" : "#fce18b"}" stroke-width="3"/>
-                  <line x1="0" y1="-26" x2="0" y2="26" stroke="${lockedPeak ? "#4ade80" : "#fce18b"}" stroke-width="1.8" stroke-dasharray="3 2"/>
+                <!-- Generatorbil set oppefra: kølerhjelm + forlygter + pil peger i vognens kørselsretning -->
+                <g transform="translate(88,82) rotate(${truckHeadingDeg})">
+                  <rect x="-11" y="2" width="22" height="24" rx="2.5" fill="#2d3b2e" stroke="#7c967e" stroke-width="1.4"/>
+                  <rect x="-9.5" y="-15" width="19" height="17" rx="2" fill="#3d523f" stroke="#9ec4a1" stroke-width="1.4"/>
+                  <rect x="-7" y="-22" width="14" height="7" rx="2" fill="#546e56" stroke="#b9e0bc" stroke-width="1.3"/>
+                  <circle cx="-5.5" cy="-22.5" r="2" fill="#fce18b"/>
+                  <circle cx="5.5" cy="-22.5" r="2" fill="#fce18b"/>
+                  <line x1="0" y1="-25" x2="0" y2="-45" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round"/>
+                  <polygon points="0,-50 -4.5,-42 4.5,-42" fill="#60a5fa"/>
                 </g>
-                <circle cx="75" cy="64" r="4" fill="#e05347"/>
+
+                <!-- Drejbar pejleramme oven på vognen (neutral guld/rav farve, så spilleren selv aflæser toppen på signalmåleren) -->
+                <g id="m1-loop-svg-group" transform="translate(88,82) rotate(${curLoopAngle})">
+                  <rect x="-25" y="-14" width="50" height="28" rx="3" fill="none" stroke="#fce18b" stroke-width="2.8"/>
+                  <line x1="0" y1="-34" x2="0" y2="34" stroke="#fce18b" stroke-width="1.8" stroke-dasharray="3 2"/>
+                  <polygon points="0,-38 -4,-30 4,-30" fill="#fce18b"/>
+                </g>
+                <circle cx="88" cy="82" r="3.5" fill="#e05347"/>
               </svg>
-              <div style="font-family:'Special Elite',monospace;font-size:0.78rem;color:#fce18b;">
-                ${lang === "da" ? "Kompaspejling:" : "Compass bearing:"} <span id="m1-loop-deg-txt">${curLoopAngle}°</span>
+
+              <div style="font-family:'Special Elite',monospace;font-size:0.82rem;color:#fce18b;margin-top:2px;">
+                ${lang === "da" ? "Pejlevinkel:" : "Bearing:"} <strong id="m1-loop-deg-txt">${curLoopAngle}°</strong>
               </div>
-              <div style="font-size:0.76rem;color:#d6d0c0;margin-top:3px;">
-                ${lang === "da" ? activePostSpec.noseDa : activePostSpec.noseEn}
+              <div style="display:inline-block;margin-top:4px;padding:3px 8px;border-radius:4px;background:rgba(96,165,250,0.16);border:1px solid rgba(96,165,250,0.45);font-size:0.75rem;color:#bfdbfe;">
+                🚛 ${lang === "da" ? activePostSpec.noseDa : activePostSpec.noseEn}
               </div>
             </div>
 
-            <div style="min-height:132px;display:flex;flex-direction:column;justify-content:space-between;">
-              <div>
-                <label style="font-family:'Special Elite',monospace;font-size:0.78rem;display:block;margin-bottom:4px;">
-                  ${lang === "da" ? `Drej pejlerammen ved Post ${activePostKey}:` : `Rotate loop at Post ${activePostKey}:`}
-                </label>
-                <input type="range" id="m1-loop-slider" class="culvert-range-slider" min="0" max="175" step="1" value="${curLoopAngle}">
+            <div style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+              <div style="background:rgba(0,0,0,0.24);border:1px solid rgba(255,255,255,0.12);border-radius:6px;padding:10px 8px;">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;text-align:center;">
+                  <div>
+                    <span style="font-family:'Special Elite',monospace;font-size:0.71rem;color:#d6d0c0;display:block;margin-bottom:5px;">
+                      ${lang === "da" ? "GROV (10°)" : "COARSE (10°)"}
+                    </span>
+                    <button type="button" id="m1-coarse-knob" class="bakelite-knob-btn" style="touch-action:none;padding:4px;" title="${lang === "da" ? "Drej med fingeren (10° trin) eller tryk" : "Drag with finger (10° steps) or tap"}">
+                      <svg viewBox="0 0 112 112" style="width:104px;height:104px;display:block;margin:0 auto;">
+                        <circle cx="56" cy="56" r="50" fill="#171210" stroke="#8a6d4f" stroke-width="2.5"/>
+                        ${Array.from({ length: 18 }, (_, i) => i * 20).map((tick) => {
+                          const rad = ((tick - 90) * Math.PI) / 180;
+                          const isMajor = tick % 60 === 0;
+                          const x1 = 56 + Math.cos(rad) * (isMajor ? 39 : 41.5);
+                          const y1 = 56 + Math.sin(rad) * (isMajor ? 39 : 41.5);
+                          const x2 = 56 + Math.cos(rad) * 47.5;
+                          const y2 = 56 + Math.sin(rad) * 47.5;
+                          return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${isMajor ? "#fce18b" : "#b8a88a"}" stroke-width="${isMajor ? "2.1" : "1.4"}"/>`;
+                        }).join("")}
+                        <circle cx="56" cy="56" r="36" fill="#2b211c" stroke="#524138" stroke-width="1.5"/>
+                        <g id="m1-coarse-pointer" transform="translate(56,56) rotate(${curLoopAngle * 2})">
+                          <line x1="0" y1="-34" x2="0" y2="-13" stroke="#fce18b" stroke-width="4" stroke-linecap="round"/>
+                          <circle cx="0" cy="-28" r="3" fill="#fce18b"/>
+                        </g>
+                        <text id="m1-coarse-txt" x="56" y="60" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#f3ebd8" font-family="monospace">${Math.floor(curLoopAngle / 10) * 10}°</text>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div>
+                    <span style="font-family:'Special Elite',monospace;font-size:0.71rem;color:#d6d0c0;display:block;margin-bottom:5px;">
+                      ${lang === "da" ? "FINTUNING (1°)" : "FINE-TUNE (1°)"}
+                    </span>
+                    <button type="button" id="m1-fine-knob" class="bakelite-knob-btn" style="touch-action:none;padding:4px;" title="${lang === "da" ? "Drej med fingeren (1° trin) eller tryk" : "Drag with finger (1° steps) or tap"}">
+                      <svg viewBox="0 0 112 112" style="width:104px;height:104px;display:block;margin:0 auto;">
+                        <circle cx="56" cy="56" r="50" fill="#171210" stroke="#6c7a89" stroke-width="2.5"/>
+                        ${[0, 36, 72, 108, 144, 180, 216, 252, 288, 324].map((tick) => {
+                          const rad = ((tick - 90) * Math.PI) / 180;
+                          const x1 = 56 + Math.cos(rad) * 41;
+                          const y1 = 56 + Math.sin(rad) * 41;
+                          const x2 = 56 + Math.cos(rad) * 47;
+                          const y2 = 56 + Math.sin(rad) * 47;
+                          return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#9cb0c4" stroke-width="1.6"/>`;
+                        }).join("")}
+                        <circle cx="56" cy="56" r="36" fill="#222830" stroke="#465261" stroke-width="1.5"/>
+                        <g id="m1-fine-pointer" transform="translate(56,56) rotate(${(curLoopAngle % 10) * 36})">
+                          <line x1="0" y1="-34" x2="0" y2="-13" stroke="#93c5fd" stroke-width="4" stroke-linecap="round"/>
+                          <circle cx="0" cy="-28" r="3" fill="#93c5fd"/>
+                        </g>
+                        <text id="m1-fine-txt" x="56" y="60" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#dbeafe" font-family="monospace">+${curLoopAngle % 10}°</text>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
               </div>
 
-              <div style="margin-top:8px;">
-                <div style="display:flex;justify-content:space-between;font-family:'Special Elite',monospace;font-size:0.74rem;">
-                  <span>${lang === "da" ? "SIGNALSTYRKE:" : "SIGNAL PEAK:"}</span>
-                  <span id="m1-sig-pct" style="color:${lockedPeak ? "#4ade80" : "#fce18b"};">${signalPct}%</span>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-family:'Special Elite',monospace;font-size:0.78rem;margin-bottom:4px;">
+                  <span>${lang === "da" ? "SIGNALSTYRKE:" : "SIGNAL STRENGTH:"}</span>
+                  <strong id="m1-sig-pct" style="color:#fce18b;">${signalPct}%</strong>
                 </div>
                 <div class="df-signal-meter">
                   <div id="m1-sig-bar" class="df-signal-fill" style="width:${signalPct}%;"></div>
                 </div>
-              </div>
-
-              <div id="m1-df-readout" style="margin-top:8px;min-height:38px;font-size:0.8rem;line-height:1.35;color:#e6e0d0;">
-                ${lockedPeak
-                  ? `<strong style="color:#9ee8a6;">✓ ${lang === "da" ? "Kraftigt pejlesignal – aflæs vinkel & vognretning" : "Strong bearing peak — read angle & truck nose"}</strong>`
-                  : (lang === "da"
-                    ? "Drej pejlerammen og find signal-toppen for hver post."
-                    : "Turn the loop antenna to find the signal peak for each post.")}
               </div>
             </div>
           </div>
@@ -523,31 +611,49 @@ export function initMission1(container, char, missionData, onComplete) {
   const rayA = container.querySelector("#m1-ray-a");
   const rayB = container.querySelector("#m1-ray-b");
 
+  const applyBearingA = (raw) => {
+    const val = Math.max(15, Math.min(155, Math.round(Number(raw) || 55)));
+    state.bearingA = val;
+    if (ba) ba.value = String(val);
+    if (baReadout) baReadout.textContent = `${val}°`;
+    if (rayA) {
+      rayA.setAttribute("x2", String(258 + Math.sin((val * Math.PI) / 180) * 380));
+      rayA.setAttribute("y2", String(335 - Math.cos((val * Math.PI) / 180) * 380));
+    }
+  };
+
+  const applyBearingB = (raw) => {
+    const val = Math.max(15, Math.min(155, Math.round(Number(raw) || 90)));
+    state.bearingB = val;
+    if (bb) bb.value = String(val);
+    if (bbReadout) bbReadout.textContent = `${val}°`;
+    if (rayB) {
+      rayB.setAttribute("x2", String(125 + Math.sin((val * Math.PI) / 180) * 380));
+      rayB.setAttribute("y2", String(88 - Math.cos((val * Math.PI) / 180) * 380));
+    }
+  };
+
   if (ba) {
-    ba.addEventListener("input", () => {
-      const val = Number(ba.value);
-      state.bearingA = val;
-      if (baReadout) baReadout.textContent = `${val}°`;
-      if (rayA) {
-        rayA.setAttribute("x2", String(258 + Math.sin((val * Math.PI) / 180) * 380));
-        rayA.setAttribute("y2", String(335 - Math.cos((val * Math.PI) / 180) * 380));
-      }
-    });
+    ba.addEventListener("input", () => applyBearingA(ba.value));
     ba.addEventListener("change", () => saveQuiet());
   }
+  container.querySelectorAll("[data-step-ba]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyBearingA(Number(state.bearingA) + Number(btn.getAttribute("data-step-ba")));
+      saveQuiet();
+    });
+  });
 
   if (bb) {
-    bb.addEventListener("input", () => {
-      const val = Number(bb.value);
-      state.bearingB = val;
-      if (bbReadout) bbReadout.textContent = `${val}°`;
-      if (rayB) {
-        rayB.setAttribute("x2", String(125 + Math.sin((val * Math.PI) / 180) * 380));
-        rayB.setAttribute("y2", String(88 - Math.cos((val * Math.PI) / 180) * 380));
-      }
-    });
+    bb.addEventListener("input", () => applyBearingB(bb.value));
     bb.addEventListener("change", () => saveQuiet());
   }
+  container.querySelectorAll("[data-step-bb]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyBearingB(Number(state.bearingB) + Number(btn.getAttribute("data-step-bb")));
+      saveQuiet();
+    });
+  });
 
   const s2LoftBtn = container.querySelector("#btn-m1-s2-loft");
   if (s2LoftBtn) {
@@ -578,43 +684,93 @@ export function initMission1(container, char, missionData, onComplete) {
   });
 
 
-  const loopSlider = container.querySelector("#m1-loop-slider");
-  const loopGroup = container.querySelector("#m1-loop-svg-group");
-  const loopDegTxt = container.querySelector("#m1-loop-deg-txt");
-  const sigPctEl = container.querySelector("#m1-sig-pct");
-  const sigBarEl = container.querySelector("#m1-sig-bar");
-  const dfReadoutEl = container.querySelector("#m1-df-readout");
+  const updateLoopLiveUi = (rawDeg) => {
+    const deg = ((Math.round(Number(rawDeg) || 0) % 180) + 180) % 180;
+    if (activePostKey === "B") state.loopAngleB = deg;
+    else state.loopAngleA = deg;
 
-  if (loopSlider) {
-    loopSlider.addEventListener("input", () => {
-      const deg = Number(loopSlider.value);
-      const safeDeg = Number.isFinite(deg) ? deg : 0;
-      if (activePostKey === "B") state.loopAngleB = safeDeg;
-      else state.loopAngleA = safeDeg;
+    const targetAz = activePostKey === "B" ? 102 : 48;
+    const diff = Math.abs(deg - targetAz);
+    const pct = Math.max(0, Math.min(100, Math.round((1 - diff / 45) * 100)));
 
-      if (loopGroup) loopGroup.setAttribute("transform", `translate(75,64) rotate(${safeDeg})`);
-      if (loopDegTxt) loopDegTxt.textContent = `${safeDeg}°`;
+    const loopGrp = container.querySelector("#m1-loop-svg-group");
+    const loopDeg = container.querySelector("#m1-loop-deg-txt");
+    const coarsePtr = container.querySelector("#m1-coarse-pointer");
+    const coarseTxt = container.querySelector("#m1-coarse-txt");
+    const finePtr = container.querySelector("#m1-fine-pointer");
+    const fineTxt = container.querySelector("#m1-fine-txt");
+    const sigPctEl = container.querySelector("#m1-sig-pct");
+    const sigBarEl = container.querySelector("#m1-sig-bar");
 
-      const targetAz = activePostKey === "B" ? 102 : 48;
-      const diff = Math.abs(safeDeg - targetAz);
-      const pct = Math.max(0, Math.min(100, Math.round((1 - diff / 45) * 100)));
-      const isPeak = diff <= 2;
+    if (loopGrp) loopGrp.setAttribute("transform", `translate(88,82) rotate(${deg})`);
+    if (loopDeg) loopDeg.textContent = `${deg}°`;
+    if (coarsePtr) coarsePtr.setAttribute("transform", `translate(56,56) rotate(${deg * 2})`);
+    if (coarseTxt) coarseTxt.textContent = `${Math.floor(deg / 10) * 10}°`;
+    if (finePtr) finePtr.setAttribute("transform", `translate(56,56) rotate(${(deg % 10) * 36})`);
+    if (fineTxt) fineTxt.textContent = `+${deg % 10}°`;
+    if (sigPctEl) sigPctEl.textContent = `${pct}%`;
+    if (sigBarEl) sigBarEl.style.width = `${pct}%`;
+    return deg;
+  };
 
-      if (sigPctEl) {
-        sigPctEl.textContent = `${pct}%`;
-        sigPctEl.style.color = isPeak ? "#4ade80" : "#fce18b";
+  const bindRotaryKnob = (knobEl, mode) => {
+    if (!knobEl) return;
+    knobEl.addEventListener("pointerdown", (e) => {
+      if (e.button && e.button !== 0) return;
+      const gEl = container.querySelector("#m1-grid-sieg");
+      if (gEl) state.gridInput = gEl.value;
+      if (knobEl.setPointerCapture && e.pointerId !== undefined) {
+        try { knobEl.setPointerCapture(e.pointerId); } catch {}
       }
-      if (sigBarEl) sigBarEl.style.width = `${pct}%`;
-      if (dfReadoutEl) {
-        dfReadoutEl.innerHTML = isPeak
-          ? `<strong style="color:#9ee8a6;">✓ ${lang === "da" ? "Kraftigt pejlesignal – aflæs vinkel & vognretning" : "Strong bearing peak — read angle & truck nose"}</strong>`
-          : (lang === "da"
-            ? "Drej pejlerammen og find signal-toppen for hver post."
-            : "Turn the loop antenna to find the signal peak for each post.");
-      }
+
+      const rect = knobEl.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const startDeg = activePostKey === "B" ? Number(state.loopAngleB) : Number(state.loopAngleA);
+      const startPointerDeg = (Math.atan2(e.clientY - cy, e.clientX - cx) * 180) / Math.PI;
+      let moved = false;
+
+      const onMove = (ev) => {
+        const curPointerDeg = (Math.atan2(ev.clientY - cy, ev.clientX - cx) * 180) / Math.PI;
+        let delta = curPointerDeg - startPointerDeg;
+        if (delta > 180) delta -= 360;
+        if (delta < -180) delta += 360;
+        if (!moved && Math.abs(delta) < 3) return;
+        moved = true;
+        ev.preventDefault();
+
+        if (mode === "COARSE") {
+          // 360° finger sweep = 180° full antenna sweep, snapped to 10° steps + current fine offset
+          const fineOffset = ((Math.round(startDeg) % 10) + 10) % 10;
+          const baseTens = Math.floor(startDeg / 10) * 10;
+          const steppedTens = baseTens + Math.round(delta / 20) * 10;
+          updateLoopLiveUi(steppedTens + fineOffset);
+        } else {
+          // 36° finger sweep = 1° fine-tune step
+          const stepped = Math.round(startDeg) + Math.round(delta / 24);
+          updateLoopLiveUi(stepped);
+        }
+      };
+
+      const onUp = () => {
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+        window.removeEventListener("pointercancel", onUp);
+        if (!moved) {
+          const cur = activePostKey === "B" ? Number(state.loopAngleB) : Number(state.loopAngleA);
+          updateLoopLiveUi(cur + (mode === "COARSE" ? 10 : 1));
+        }
+        saveQuiet();
+      };
+
+      window.addEventListener("pointermove", onMove, { passive: false });
+      window.addEventListener("pointerup", onUp);
+      window.addEventListener("pointercancel", onUp);
     });
-    loopSlider.addEventListener("change", () => saveQuiet());
-  }
+  };
+
+  bindRotaryKnob(container.querySelector("#m1-coarse-knob"), "COARSE");
+  bindRotaryKnob(container.querySelector("#m1-fine-knob"), "FINE");
 
   const s2SiegBtn = container.querySelector("#btn-m1-s2-sieg");
   if (s2SiegBtn) {

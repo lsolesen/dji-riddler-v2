@@ -143,9 +143,7 @@ export function formatClockMmSs(ms) {
   const mins = Math.floor((totalSec % 3600) / 60);
   const secs = totalSec % 60;
   const pad = (n) => String(n).padStart(2, "0");
-  return hrs > 0
-    ? `${pad(hrs)}:${pad(mins)}:${pad(secs)}`
-    : `${pad(mins)}:${pad(secs)}`;
+  return hrs > 0 ? `${pad(hrs)}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
 }
 
 export function formatDurationMs(ms) {
